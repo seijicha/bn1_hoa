@@ -1,0 +1,33 @@
+/**
+ * Component: Public Gate Pass Request Form
+ * View Mirror: resources/views/components/public/gate-pass/request-form.blade.php
+ */
+
+.guest-form-card {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-sm);
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.form-section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.25rem;
+}
+
+.form-section-subtitle {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    margin-bottom: 1.75rem;
+}
+
+@media (max-width: 768px) {
+    .guest-form-card {
+        padding: 1.5rem;
+    }
+}

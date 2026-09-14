@@ -1,0 +1,20 @@
+/**
+ * Component: Public Contact FAQ Accordion
+ * View Mirror: resources/views/components/public/contact/faq-accordion.blade.php
+ */
+
+.faq-toggle-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color var(--transition-fast);
+}
+
+.faq-toggle-btn:hover {
+    background: #f1f5f9;
+}
+
+.faq-icon {
+    font-size: 1.25rem;
+    color: var(--color-secondary);
+}

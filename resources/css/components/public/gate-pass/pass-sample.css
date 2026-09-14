@@ -1,0 +1,105 @@
+/**
+ * Component: Public Gate Pass Sample
+ * View Mirror: resources/views/components/public/gate-pass/pass-sample.blade.php
+ */
+
+.digital-pass-card {
+    max-width: 540px;
+    background: #ffffff;
+    border: 2px solid var(--color-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.digital-pass-header {
+    background: var(--color-primary);
+    padding: 1rem 1.25rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.digital-pass-status {
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: var(--radius-full);
+    letter-spacing: 0.05em;
+}
+
+.digital-pass-status.verified {
+    background: #22c55e;
+    color: #ffffff;
+}
+
+.digital-pass-ref-bar {
+    background: var(--color-surface);
+    padding: 0.5rem 1.25rem;
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.digital-pass-ref-bar strong {
+    font-family: monospace;
+    font-size: 1rem;
+    color: var(--color-primary);
+}
+
+.digital-pass-body {
+    padding: 1.25rem;
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 1.25rem;
+    align-items: center;
+}
+
+@media (max-width: 600px) {
+    .digital-pass-body {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pass-info-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pass-field .field-label {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.pass-field .field-val {
+    font-size: 0.85rem;
+    color: var(--color-primary);
+}
+
+.pass-qr-box {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.digital-pass-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 0.75rem 1.25rem;
+    font-size: 0.75rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}

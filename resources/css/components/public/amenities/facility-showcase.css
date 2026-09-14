@@ -1,0 +1,47 @@
+/**
+ * Component: Public Amenities Facility Showcase
+ * View Mirror: resources/views/components/public/amenities/facility-showcase.blade.php
+ */
+
+.facility-type-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+    letter-spacing: 0.05em;
+}
+
+.facility-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.facility-status-badge.available {
+    background: #ecfdf5;
+    color: #059669;
+    border: 1px solid #a7f3d0;
+}
+
+.spec-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+}
+
+.spec-val {
+    font-size: 0.95rem;
+    color: var(--color-primary);
+}
+
+.list-check {
+    padding-left: 1.25rem;
+    margin: 0;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}

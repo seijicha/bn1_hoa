@@ -1,0 +1,54 @@
+/**
+ * Component: Public Services Grid
+ * View Mirror: resources/views/components/public/services-grid.blade.php
+ */
+
+.services-section {
+    padding: 3.5rem 0;
+}
+
+.service-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    box-shadow: var(--shadow-xs);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.service-card:hover {
+    border-color: var(--color-secondary);
+    box-shadow: var(--shadow-md);
+}
+
+.service-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.service-desc {
+    color: var(--color-text-muted);
+    font-size: 0.925rem;
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 1.25rem;
+}
+
+.service-link {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--color-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.service-link:hover {
+    color: var(--color-secondary-hover);
+    text-decoration: underline;
+}

@@ -36,6 +36,13 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
 
+## CSS Architecture & View Mirroring
+
+- Always mirror the `resources/views/` folder structure in `resources/css/`. Never lump all styles into a single monolithic file.
+- Component CSS must be placed in respective subdirectories matching `resources/views/components/`. For example, UI components (input, button, card, badge, modal, alert, table) must reside in `resources/css/components/ui/` (e.g. `resources/css/components/ui/input.css`).
+- Public and domain-specific components must mirror their view paths (e.g. `resources/css/components/public/home/overview.css`).
+- Import modular component stylesheets in `resources/css/app.css`.
+
 ## Documentation Files
 
 - You must only create documentation files if explicitly requested by the user or required by the session protocols below.
@@ -156,6 +163,16 @@ Never place test files in flat dumps or split them into single-action subdirecto
 
 - Laravel can be deployed using [Laravel Cloud](https://cloud.laravel.com/), which is the fastest way to deploy and scale production Laravel applications.
 - Activate the `deploying-to-cloud` skill whenever deploying to Laravel Cloud, configuring Cloud environments or resources, using the Cloud CLI, or troubleshooting Cloud deployments.
+
+=== tests rules ===
+
+# Test Enforcement
+
+- Add or update tests for behavior and logic changes when a test provides meaningful regression coverage.
+- Pure copy, styling, and layout-only changes do not require new or updated tests.
+- When test coverage applies, run the affected tests and ensure they pass.
+- Test the changed behavior and its important failure modes, but do not add tests beyond them.
+- Read the `testing-best-practices` skill before writing tests.
 
 === laravel/core rules ===
 

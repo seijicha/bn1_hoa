@@ -1,0 +1,94 @@
+/**
+ * Component: Public About Officers
+ * View Mirror: resources/views/components/public/about/officers.blade.php
+ */
+
+.officers-mockup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.officer-card-box {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.officer-card-box:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.06);
+}
+
+.officer-initial-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-md);
+    background-color: #e8f0e9;
+    color: #2D5A3A;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.officer-role-tag {
+    font-size: 0.725rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2D5A3A;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+}
+
+.officer-name-clean {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.25rem;
+    color: #111827;
+    margin: 0 0 0.35rem;
+    font-weight: 400;
+}
+
+.officer-term-text {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.officer-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(91, 140, 103, 0.15);
+    color: var(--color-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 0.75rem;
+}
+
+.officer-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0;
+}
+
+@media (max-width: 900px) {
+    .officers-mockup-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .officers-mockup-grid {
+        grid-template-columns: 1fr;
+    }
+}

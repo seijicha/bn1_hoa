@@ -1,10 +1,10 @@
 # Test Results: [Target Controller / Service / Class]
 
-**Target Under Test:** `[e.g., app/Http/Controllers/Api/IncidentController.php]`  
-**Test File:** `[e.g., tests/Feature/Api/IncidentControllerTest.php]`  
+**Target Under Test:** `[e.g., app/Http/Controllers/IncidentController.php]`  
+**Test File:** `[e.g., tests/Feature/IncidentControllerTest.php]`  
 **Execution Timestamp:** YYYY-MM-DD HH:MM:SS (UTC+X)  
 **Environment:** PHP [Version] | Laravel [Version] | DB: [MySQL/SQLite]  
-**Test Type:** [Feature (API / Controller) / Unit (Service / Model / Helper)]
+**Test Type:** [Feature (Web / Controller) / Unit (Service / Model / Helper)]
 
 ---
 

@@ -1,0 +1,94 @@
+/**
+ * Component: Form Inputs & Textareas
+ * View Mirror: resources/views/components/ui/input.blade.php
+ */
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.form-control, .form-textarea {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--color-text-main);
+    background-color: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+    box-shadow: 0 0 0 3px rgba(14, 134, 212, 0.15);
+}
+
+.form-control::placeholder, .form-textarea::placeholder {
+    color: var(--color-text-light);
+}
+
+.form-textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-feedback {
+    display: block;
+    font-size: 0.8rem;
+    margin-top: var(--space-1);
+}
+
+.form-feedback.invalid-feedback {
+    color: var(--color-danger);
+}
+
+.form-feedback.valid-feedback {
+    color: var(--color-success);
+}
+
+.form-control.is-invalid, .form-textarea.is-invalid {
+    border-color: var(--color-danger);
+}
+
+.form-control.is-invalid:focus, .form-textarea.is-invalid:focus {
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.form-text {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+}
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.form-row > .col {
+    flex: 1 1 0%;
+}
+
+.file-upload-dropzone {
+    border: 2px dashed var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    padding: var(--space-8) var(--space-4);
+    text-align: center;
+    background-color: var(--color-surface-subtle);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.file-upload-dropzone:hover {
+    border-color: var(--color-secondary);
+    background-color: var(--color-secondary-light);
+}
+
+.file-upload-icon {
+    font-size: 2rem;
+    color: var(--color-secondary);
+    margin-bottom: var(--space-2);
+}

@@ -1,0 +1,9 @@
+/**
+ * Page: Public Guest Gate Pass Application Page
+ * View Mirror: resources/views/public/guest-gate-pass.blade.php
+ */
+
+.guest-gate-pass-page {
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}

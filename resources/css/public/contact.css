@@ -1,0 +1,9 @@
+/**
+ * Page: Public Contact & Secretariat Page
+ * View Mirror: resources/views/public/contact.blade.php
+ */
+
+.contact-page-content {
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}

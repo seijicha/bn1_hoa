@@ -3,11 +3,11 @@
 ---
 
 Phase 1: Project Setup & Environment
-- [ ] Initialize Laravel 12 project and connect to Git repository
-- [ ] Configure `.env` files for local, staging, and production environments
-- [ ] Set up MySQL 8 database (or SQLite in local dev) and confirm connection
-- [ ] Set up modular Custom CSS architecture and jQuery client-side assets
-- [ ] Set up base Blade layout with role-aware navigation shell
+- [x] Initialize Laravel 12 project and connect to Git repository
+- [x] Configure `.env` files for local, staging, and production environments
+- [x] Set up MySQL 8 database (or SQLite in local dev) and confirm connection
+- [x] Set up modular Custom CSS architecture and jQuery client-side assets
+- [x] Set up base Blade layout with role-aware navigation shell
 
 Phase 2: Authentication & Role-Based Access Control
 - [ ] Install Laravel Breeze / session auth scaffolding (login, register, password reset)
@@ -135,6 +135,8 @@ Install Dependencies:
 - [ ] `composer require laravel/sanctum` — token auth for future API/mobile
 - [ ] `composer require barryvdh/laravel-dompdf` — PDF generation
 - [ ] `composer require intervention/image` — image resizing/optimization
-- [ ] Include jQuery 3.x and Chart.js for client-side interactivity and visualizations
-- [ ] Set up Semaphore API account and store API key in `.env`
+- [x] `composer require mallardduck/blade-lucide-icons` — server-side Blade Lucide icons
+- [x] Include jQuery 3.x and client-side interactivity assets
+- [ ] Include Chart.js for visualizations
+- [x] Set up Semaphore API placeholders and store settings in `.env`
 - [ ] Configure Supervisor for queue worker process management

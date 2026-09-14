@@ -1,0 +1,23 @@
+/**
+ * Component: Resident Status Metrics Grid
+ * View Mirror: resources/views/components/resident/metrics.blade.php
+ */
+
+.resident-metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+}
+
+@media (max-width: 900px) {
+    .resident-metrics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .resident-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,10 @@
+/**
+ * Component: Public Recent Advisories
+ * View Mirror: resources/views/components/public/recent-advisories.blade.php
+ */
+
+.recent-advisories-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}

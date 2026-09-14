@@ -1,11 +1,103 @@
-@import 'tailwindcss';
+/**
+ * Barangay Bagong Nayon 1 HOA Service Portal
+ * Master Stylesheet
+ */
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* 1. Base Variables, Tokens & Reset */
+@import './base/variables.css';
+@import './base/reset.css';
+@import './base/utilities.css';
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-}
+/* 2. Layout Shell Styles (Mirrors resources/views/layouts) */
+@import './layouts/guest.css';
+@import './layouts/app.css';
+@import './layouts/admin.css';
+
+/* 3. UI Component Styles (Mirrors resources/views/components/ui) */
+@import './components/ui/alert.css';
+@import './components/ui/badge.css';
+@import './components/ui/button.css';
+@import './components/ui/card.css';
+@import './components/ui/checkbox.css';
+@import './components/ui/icon.css';
+@import './components/ui/input.css';
+@import './components/ui/label.css';
+@import './components/ui/modal.css';
+@import './components/ui/select.css';
+@import './components/ui/stat-card.css';
+@import './components/ui/toggle.css';
+
+/* 4. Shared Component Styles (Mirrors resources/views/components/flash-messages.blade.php) */
+@import './components/flash-messages.css';
+
+/* 5. Layout Component Styles (Mirrors resources/views/components/layout) */
+@import './components/layout/guest-navbar.css';
+@import './components/layout/navbar.css';
+@import './components/layout/sidebar.css';
+@import './components/layout/footer.css';
+
+/* 6. Admin Component Styles (Mirrors resources/views/components/admin) */
+@import './components/admin/metrics.css';
+
+/* 7. Resident Component Styles (Mirrors resources/views/components/resident) */
+@import './components/resident/metrics.css';
+@import './components/resident/quick-actions.css';
+
+/* 8. Public Component Styles (Mirrors resources/views/components/public) */
+/* 8.1 Public Home Components */
+@import './components/public/home/hero.css';
+@import './components/public/home/overview.css';
+@import './components/public/home/quick-access.css';
+@import './components/public/home/featured-advisory.css';
+@import './components/public/home/featured-amenities.css';
+@import './components/public/home/gate-pass-teaser.css';
+@import './components/public/home/portal-teaser.css';
+@import './components/public/home/office-snippet.css';
+
+/* 8.2 Public About Components */
+@import './components/public/about/history.css';
+@import './components/public/about/mission-vision.css';
+@import './components/public/about/officers.css';
+@import './components/public/about/organization.css';
+
+/* 8.3 Public Advisories Components */
+@import './components/public/advisories/advisory-filter.css';
+@import './components/public/advisories/advisory-list.css';
+@import './components/public/advisories/advisory-modal.css';
+
+/* 8.4 Public Amenities Components */
+@import './components/public/amenities/facility-showcase.css';
+@import './components/public/amenities/fee-table.css';
+@import './components/public/amenities/reservation-checker.css';
+
+/* 8.5 Public Contact Components */
+@import './components/public/contact/inquiry-form.css';
+@import './components/public/contact/hotlines.css';
+@import './components/public/contact/office-info.css';
+@import './components/public/contact/faq-accordion.css';
+
+/* 8.6 Public Gate Pass Components */
+@import './components/public/gate-pass/process-steps.css';
+@import './components/public/gate-pass/pass-sample.css';
+@import './components/public/gate-pass/request-form.css';
+@import './components/public/gate-pass/rules-guidelines.css';
+
+/* 8.7 Public Shared Components */
+@import './components/public/emergency-contacts.css';
+@import './components/public/guideline-rules.css';
+@import './components/public/hero.css';
+@import './components/public/rate-table.css';
+@import './components/public/recent-advisories.css';
+@import './components/public/services-grid.css';
+
+/* 9. Page View Styles (Mirrors resources/views/public, admin, resident) */
+@import './public/landing.css';
+@import './public/about.css';
+@import './public/advisories.css';
+@import './public/amenities.css';
+@import './public/contact.css';
+@import './public/guest-gate-pass.css';
+@import './public/guidelines.css';
+@import './public/login.css';
+@import './admin/dashboard.css';
+@import './resident/dashboard.css';

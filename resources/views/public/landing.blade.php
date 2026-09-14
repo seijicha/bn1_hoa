@@ -1,0 +1,18 @@
+@extends('layouts.guest')
+
+@section('title', 'Welcome — Barangay Bagong Nayon 1 HOA Portal')
+
+@section('content')
+<!-- 1. Centered Hero Section with Video Background Support -->
+<x-public.home.hero />
+
+<!-- 2. Who We Are (Image 2) -->
+<x-public.home.overview />
+
+<!-- 3. Latest Advisories (Image 4) -->
+<x-public.home.featured-advisory />
+
+<!-- 4. Featured Facilities & Amenities (Image 5) -->
+<x-public.home.featured-amenities />
+@endsection
+

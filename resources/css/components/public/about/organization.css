@@ -1,0 +1,129 @@
+/**
+ * Component: Public About Organization & Committees
+ * View Mirror: resources/views/components/public/about/organization.blade.php
+ */
+
+.standing-committees-section {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    padding: 2rem 2.25rem;
+}
+
+.committee-card-simple {
+    background: #f9fafb;
+    border: 1px solid #f3f4f6;
+    border-radius: var(--radius-md);
+    padding: 1.25rem;
+}
+
+.service-feature-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-lg);
+    padding: 2rem 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.service-feature-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px -2px rgba(0, 0, 0, 0.06);
+}
+
+.service-feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    background-color: #fef3c7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.service-feature-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.3rem;
+    color: #163220;
+    margin-bottom: 0.5rem;
+    font-weight: 400;
+}
+
+.service-feature-text {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: #4b5563;
+    margin: 0;
+}
+
+.about-split-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: var(--radius-xl);
+}
+
+.services-two-col-bullets {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.about-bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.about-bullet-list li {
+    font-size: 0.875rem;
+    color: #374151;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    line-height: 1.45;
+}
+
+.bullet-dot-amber {
+    color: #D97706;
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.glance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+}
+
+.glance-table tr {
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.glance-table tr:last-child {
+    border-bottom: none;
+}
+
+.glance-label {
+    padding: 0.75rem 0;
+    color: #6b7280;
+    font-weight: 500;
+}
+
+.glance-val {
+    padding: 0.75rem 0;
+    color: #111827;
+    text-align: right;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .services-two-col-bullets {
+        grid-template-columns: 1fr;
+    }
+}

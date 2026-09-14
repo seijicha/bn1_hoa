@@ -1,0 +1,8 @@
+/**
+ * Component: Public Rate Table
+ * View Mirror: resources/views/components/public/rate-table.blade.php
+ */
+
+.rate-table-wrapper {
+    overflow-x: auto;
+}

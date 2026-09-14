@@ -1,0 +1,104 @@
+/**
+ * Component: Public Home Featured Advisory
+ * View Mirror: resources/views/components/public/home/featured-advisory.blade.php
+ */
+
+.section-latest-advisories {
+    padding: 5.5rem 0 5rem;
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf2ee;
+}
+
+.advisory-bulletin-card {
+    background: #ffffff;
+    border: 1px solid #dae5dc;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.pill-category-mint {
+    display: inline-block;
+    background: #e8f3eb;
+    color: #2D5A3A;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    margin-bottom: 0.75rem;
+}
+
+.advisory-card-heading {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: #182C1D;
+    line-height: 1.35;
+    margin-bottom: 0.75rem;
+}
+
+.advisory-card-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.55;
+    margin-bottom: 1.25rem;
+}
+
+.advisory-card-meta {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+.featured-advisory-banner {
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-left: 5px solid var(--color-secondary);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    box-shadow: var(--shadow-xs);
+}
+
+@media (max-width: 800px) {
+    .featured-advisory-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.advisory-dept-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--color-secondary);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+.advisory-headline {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin: 0 0 6px;
+}
+
+.advisory-excerpt {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    margin: 0 0 8px;
+    line-height: 1.5;
+}
+
+.advisory-meta-tags {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.8rem;
+    color: var(--color-text-main);
+}

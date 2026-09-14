@@ -1,0 +1,9 @@
+/**
+ * Page: Public Amenities & Facilities Page
+ * View Mirror: resources/views/public/amenities.blade.php
+ */
+
+.amenities-page-content {
+    padding-top: 3.5rem;
+    padding-bottom: 5rem;
+}

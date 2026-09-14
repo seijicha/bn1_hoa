@@ -283,38 +283,28 @@ Immutable trail of every approval, rejection, and status change across modules.
 
 ---
 
-## Route / API Design
+## Route Design (Web & AJAX)
 
-Since the app is server-rendered with Blade and uses jQuery for dynamic client-side interactions and AJAX requests, most interactions are standard web routes (session auth, CSRF-protected) paired with JSON/partial endpoints for asynchronous operations. A versioned JSON API (Sanctum token auth) is included in the architectural plan so that the Future Expansion mobile app doesn't require a backend rework.
+The application is built exclusively as a server-rendered web platform with Blade templates, custom CSS, and jQuery. All endpoints are defined in `routes/web.php`, protected by standard Laravel session authentication and CSRF validation, and segmented by role-based middleware.
 
-### Web Routes (session auth)
+### Web & AJAX Routes (Session Auth & CSRF Protected)
 
 | Method | Route | Purpose |
 |---|---|---|
 | GET | `/`, `/advisories`, `/amenities/guidelines` | Public landing, advisories, rental guidelines |
 | GET/POST | `/gate-pass/request` | Public visitor gate pass request form |
-| GET/POST | `/register`, `/login` | Resident/staff authentication |
+| GET/POST | `/register`, `/login`, `/logout` | Resident/staff authentication & session lifecycle |
 | GET | `/dashboard` | Role-aware dashboard (resident/admin/board/guard) |
 | GET/POST | `/bookings`, `/bookings/{facility}` | Booking calendar view & AJAX reservation submission |
 | GET | `/bookings/check-availability` | AJAX endpoint returning unavailable slots for a date |
-| GET/POST | `/gate-passes` | Resident gate pass management |
+| GET/POST | `/gate-passes` | Resident gate pass management & pass generation |
 | GET/POST | `/vehicles`, `/pets` | Household vehicle & pet registration |
-| GET/POST | `/incidents` | Incident/violation reporting & tracking |
-| GET | `/documents` | Document repository (scoped by visibility) |
+| GET/POST | `/incidents` | Incident/violation reporting & photo uploads |
+| GET | `/documents`, `/documents/{id}/download`| Document repository (signed temporary download URLs) |
 | GET/PATCH | `/admin/applications/{id}` | Staff review & approval workflow |
-| GET/PATCH | `/admin/incidents/{id}` | Staff case tracking dashboard |
-| GET | `/board/reports`, `/board/contracts` | Board dashboards & contract approvals |
+| GET/PATCH | `/admin/incidents/{id}` | Staff case tracking & resolution notes |
+| GET | `/board/reports`, `/board/contracts` | Board reporting views (Chart.js) & contract approvals |
 | POST | `/guard/verify` | Guard kiosk QR/PIN lookup and check-in |
-
-### API Routes (Sanctum token auth — future mobile app)
-
-| Method | Route | Purpose |
-|---|---|---|
-| POST | `/api/v1/auth/login` | Token issuance |
-| GET | `/api/v1/bookings` | List/create reservations |
-| GET | `/api/v1/gate-passes` | List/create gate passes |
-| GET | `/api/v1/incidents` | List/create incident reports |
-| GET | `/api/v1/notifications` | In-app notification feed |
 
 ---
 
@@ -411,15 +401,14 @@ If budget or ops experience is a constraint, a managed platform like Cloudways o
 
 ## Future Expansion
 
-Once the fully-developed v1 above is live, the architecture is intentionally built (versioned API, service-layer separation, polymorphic notification log) so the following can be added without re-architecting:
+Once the fully-developed web portal is live, the architecture is intentionally built with clean service-layer separation and polymorphic notifications so the following can be added smoothly:
 
-- **Native Mobile App:** Resident and Guard apps (Flutter or React Native) consuming the existing `/api/v1` endpoints via Sanctum tokens
 - **Online Payment Gateway:** GCash / Maya / PayMongo integration to automate reservation fees and monthly HOA dues collection, replacing the manual receipt-upload flow
 - **Automated Dues Billing:** Recurring monthly invoicing per household with SMS payment reminders and overdue escalation
 - **Gate Hardware Integration:** RFID reader / automated barrier integration at the guardhouse, and optional license-plate recognition (LPR) for vehicle logging
 - **Visitor Self-Check-In Kiosk:** A dedicated tablet/kiosk UI with a QR scanner for walk-up visitor verification
 - **AI-Assisted Analytics:** Incident auto-categorization and a Board-facing analytics suite — dues collection trends, facility utilization, incident hotspots
 - **E-Signature Integration:** Digital signing for vendor contracts and resident applications (e.g. DocuSign-style flow)
-- **Push Notifications:** Web Push and mobile push as an additional channel alongside SMS and email
+- **Web Push Notifications:** Browser-based Web Push as an additional notification channel alongside SMS and email
 - **Government e-Services Integration:** Cross-verification with barangay clearance / local government records
-- **Multi-HOA / Multi-Tenant SaaS:** Generalizing the architecture (agency-style tenant isolation, as in a multi-property model) to offer the same portal as a subscription product to other homeowners' associations
+- **Multi-HOA / Multi-Tenant SaaS:** Generalizing the architecture (multi-property tenant isolation) to offer the same portal as a subscription product to other homeowners' associations

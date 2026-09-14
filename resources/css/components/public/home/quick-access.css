@@ -1,0 +1,84 @@
+/**
+ * Component: Public Home Quick Access
+ * View Mirror: resources/views/components/public/home/quick-access.blade.php
+ */
+
+.bg-mint-subtle {
+    background-color: #f1f6f2;
+}
+
+.quick-access-3x2-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .quick-access-3x2-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .quick-access-3x2-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.service-tile-card {
+    background: #ffffff;
+    border: 1px solid #dae5dc;
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+}
+
+.tile-card-highlighted {
+    background-color: #f7f1e7; /* Warm cream/amber tint */
+    border-color: #ebdcc9;
+}
+
+.tile-icon-orange {
+    color: #D97706;
+    margin-bottom: 1rem;
+}
+
+.tile-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #182C1D;
+    margin: 0 0 0.5rem;
+}
+
+.tile-card-highlighted .tile-title {
+    color: #92400e;
+}
+
+.tile-desc {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.55;
+    flex: 1;
+    margin-bottom: 1.25rem;
+}
+
+.tile-action-link {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #2D5A3A;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tile-card-highlighted .tile-action-link {
+    color: #b45309;
+}
+
+.tile-action-link:hover {
+    text-decoration: underline;
+}

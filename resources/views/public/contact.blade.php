@@ -1,48 +1,47 @@
 @extends('layouts.guest')
 
-@section('title', 'Contact Us & Emergency Hotlines — Barangay Bagong Nayon 1 HOA')
+@section('title', 'Reach the HOA Office, Guardhouse, or Department — Barangay Bagong Nayon 1 HOA')
 
 @section('content')
-<div class="container py-8">
-    <div class="section-header text-center mb-8">
-        <div class="section-badge">Help Desk &amp; Inquiries</div>
-        <h1 class="section-title">Contact Barangay Bagong Nayon 1 HOA</h1>
-        <p class="section-subtitle max-w-2xl mx-auto">
-            Connect with our administration office, access round-the-clock emergency numbers, browse frequent community questions, or send us a message online
-        </p>
-    </div>
+<!-- Hero Header Banner -->
+<x-ui.page-hero
+    tag="CONTACT US"
+    title="Reach the HOA office, the<br>guardhouse, or a specific<br>department"
+    subtitle="Walk in during office hours, call the hotlines, or send an inquiry online. Emergency and security lines are answered 24 hours a day."
+/>
 
-    <!-- 1. HOA Physical Office & Schedule -->
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20">
+    <!-- 1. 4-Column Quick Contact Cards -->
     <x-public.contact.office-info />
 
-    <!-- 2. Emergency & Security Hotlines -->
-    <x-public.contact.hotlines />
-
-    <!-- 3. Frequently Asked Questions (Accordion) -->
-    <x-public.contact.faq-accordion />
-
-    <!-- 4. Public Inquiry Form -->
-    <x-public.contact.inquiry-form />
+    <!-- 2. Split 2-Column Section: Inquiry Form & FAQs -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+        <x-public.contact.inquiry-form />
+        <x-public.contact.faq-accordion />
+    </div>
 </div>
 @endsection
 
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // FAQ Accordion Toggle
-        const faqToggles = document.querySelectorAll('.faq-toggle-btn');
+        // FAQ Accordion Toggle (using data-* attributes and Tailwind 'hidden' utility)
+        const faqToggles = document.querySelectorAll('[data-accordion-trigger]');
         faqToggles.forEach(btn => {
             btn.addEventListener('click', function () {
-                const content = this.nextElementSibling;
-                const icon = this.querySelector('.faq-icon');
-                const isExpanded = content.style.display === 'block';
+                const item = this.closest('[data-accordion-item]');
+                const content = item ? item.querySelector('[data-accordion-content]') : this.nextElementSibling;
+                const icon = this.querySelector('[data-accordion-icon]');
+                const isExpanded = content && !content.classList.contains('hidden');
 
                 // Close all other FAQs
-                document.querySelectorAll('.faq-content').forEach(c => c.style.display = 'none');
-                document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+                document.querySelectorAll('[data-accordion-content]').forEach(c => c.classList.add('hidden'));
+                document.querySelectorAll('[data-accordion-icon]').forEach(i => i.textContent = '+');
+                document.querySelectorAll('[data-accordion-trigger]').forEach(b => b.setAttribute('aria-expanded', 'false'));
 
-                if (!isExpanded) {
-                    content.style.display = 'block';
+                if (!isExpanded && content) {
+                    content.classList.remove('hidden');
+                    this.setAttribute('aria-expanded', 'true');
                     if (icon) icon.textContent = '−';
                 }
             });
@@ -59,25 +58,26 @@
             submitInquiryBtn.addEventListener('click', function () {
                 const name = document.getElementById('inq_name').value.trim();
                 const email = document.getElementById('inq_email').value.trim();
-                const subject = document.getElementById('inq_subject').value.trim();
                 const message = document.getElementById('inq_message').value.trim();
 
-                if (!name || !email || !subject || !message) {
-                    alert('Please complete all required fields (Name, Email, Subject, and Message).');
+                if (!name || !email || !message) {
+                    alert('Please complete all required fields (Full name, Email address, and Message).');
                     return;
                 }
 
                 if (inquiryModal) {
-                    inquiryModal.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
+                    inquiryModal.classList.remove('hidden');
+                    inquiryModal.classList.add('flex');
+                    document.body.classList.add('overflow-hidden');
                 }
             });
         }
 
         function closeInquiryModal() {
             if (inquiryModal) {
-                inquiryModal.style.display = 'none';
-                document.body.style.overflow = '';
+                inquiryModal.classList.add('hidden');
+                inquiryModal.classList.remove('flex');
+                document.body.classList.remove('overflow-hidden');
                 if (inquiryForm) inquiryForm.reset();
             }
         }

@@ -16,20 +16,20 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
-<body class="portal-layout">
+<body class="min-h-screen flex bg-slate-50 text-slate-800 antialiased font-sans" data-layout="admin">
     <!-- Sidebar -->
     <x-layout.sidebar />
 
     <!-- Admin Content Area -->
-    <div class="portal-main">
+    <div class="flex-1 flex flex-col min-w-0 transition-all duration-200" data-portal-main>
         <!-- Top Navigation Bar -->
         <x-layout.navbar />
 
         <!-- Page Content -->
-        <main class="portal-content">
-            <div class="d-flex items-center justify-between mb-4">
+        <main class="flex-1 p-4 md:p-6 w-full max-w-full" data-portal-content>
+            <div class="flex items-center justify-between mb-4">
                 <x-ui.badge variant="primary" icon="shield">Staff & Board Console</x-ui.badge>
-                <span class="text-sm text-muted">System Time: {{ now()->format('M d, Y h:i A') }}</span>
+                <span class="text-sm text-slate-500">System Time: {{ now()->format('M d, Y h:i A') }}</span>
             </div>
 
             @include('components.flash-messages')
@@ -37,7 +37,7 @@
         </main>
     </div>
 
-    <div class="toast-container"></div>
+    <div class="toast-container fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container></div>
 
     @stack('scripts')
 </body>

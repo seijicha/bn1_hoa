@@ -6,16 +6,21 @@
     'headerAction' => null,
 ])
 
-<div {{ $attributes->merge(['class' => 'card' . ($hover ? ' card-hover' : '') . ($glass ? ' card-glass' : '')]) }}>
+@php
+    $hoverClass = $hover ? 'hover:-translate-y-1 hover:shadow-lg hover:border-slate-400' : '';
+    $glassClass = $glass ? 'bg-white/85 backdrop-blur-md border-white/30' : 'bg-white border-slate-200';
+@endphp
+
+<div {{ $attributes->merge(['class' => "border rounded-xl shadow-sm flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
     @if ($title || isset($header))
-        <div class="card-header">
+        <div class="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3" data-card-header>
             @if (isset($header))
                 {{ $header }}
             @else
                 <div>
-                    <h3 class="card-title">{{ $title }}</h3>
+                    <h3 class="text-lg font-bold text-primary m-0">{{ $title }}</h3>
                     @if ($subtitle)
-                        <div class="card-subtitle">{{ $subtitle }}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">{{ $subtitle }}</div>
                     @endif
                 </div>
             @endif
@@ -25,12 +30,12 @@
         </div>
     @endif
 
-    <div class="card-body">
+    <div class="p-6 flex-1" data-card-body>
         {{ $slot }}
     </div>
 
     @if (isset($footer))
-        <div class="card-footer">
+        <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between" data-card-footer>
             {{ $footer }}
         </div>
     @endif

@@ -3,25 +3,25 @@
  */
 
 export function initSidebar() {
-    $(document).on('click', '.sidebar-toggle-btn, [data-toggle="sidebar"]', function(e) {
+    $(document).on('click', '[data-toggle="sidebar"]', function(e) {
         e.preventDefault();
-        const $sidebar = $('.portal-sidebar');
-        const $overlay = $('.sidebar-overlay');
+        const $sidebar = $('[data-sidebar]');
+        const $overlay = $('[data-sidebar-overlay]');
 
-        $sidebar.toggleClass('open');
-        $overlay.toggleClass('active');
+        $sidebar.toggleClass('-translate-x-full translate-x-0');
+        $overlay.toggleClass('hidden');
     });
 
-    $(document).on('click', '.sidebar-overlay', function() {
-        $('.portal-sidebar').removeClass('open');
-        $(this).removeClass('active');
+    $(document).on('click', '[data-sidebar-overlay]', function() {
+        $('[data-sidebar]').addClass('-translate-x-full').removeClass('translate-x-0');
+        $(this).addClass('hidden');
     });
 
     // Close on ESC key
     $(document).on('keydown', function(e) {
-        if (e.key === 'Escape' && $('.portal-sidebar').hasClass('open')) {
-            $('.portal-sidebar').removeClass('open');
-            $('.sidebar-overlay').removeClass('active');
+        if (e.key === 'Escape' && $('[data-sidebar]').hasClass('translate-x-0')) {
+            $('[data-sidebar]').addClass('-translate-x-full').removeClass('translate-x-0');
+            $('[data-sidebar-overlay]').addClass('hidden');
         }
     });
 }

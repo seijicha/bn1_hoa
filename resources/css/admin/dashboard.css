@@ -1,9 +1,0 @@
-/**
- * Page: Admin Dashboard
- * View Mirror: resources/views/admin/dashboard.blade.php
- */
-
-.admin-dashboard-container {
-    display: flex;
-    flex-direction: column;
-}

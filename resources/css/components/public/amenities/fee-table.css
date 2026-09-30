@@ -1,9 +1,0 @@
-/**
- * Component: Public Amenities Fee Schedule Table
- * View Mirror: resources/views/components/public/amenities/fee-table.blade.php
- */
-
-.fee-schedule-table {
-    width: 100%;
-    border-collapse: collapse;
-}

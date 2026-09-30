@@ -1,58 +1,43 @@
-<div class="d-grid grid-2 gap-8 mb-8">
-    <!-- Purpose & Explanation -->
-    <div class="card p-6">
-        <div class="d-flex items-center gap-3 mb-3">
-            <div class="brand-logo-icon" style="width: 36px; height: 36px;">
-                <x-ui.icon name="shield-check" :size="20" />
-            </div>
-            <h3 class="card-title m-0">Purpose of the Digital Gate Pass System</h3>
+<section class="mb-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <!-- Card 1: Visitor Requirements -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 md:p-8 shadow-sm flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">
+            <x-ui.icon name="check-circle" :size="24" class="text-accent mb-4 shrink-0" />
+            <h3 class="font-serif text-lg md:text-xl font-bold text-slate-900 m-0 mb-4">Visitor requirements</h3>
+            <ul class="list-disc pl-5 space-y-3.5 m-0 marker:text-accent text-sm text-slate-600 leading-relaxed">
+                <li>One valid government-issued ID per adult visitor</li>
+                <li>A gate pass registered by the host resident before arrival</li>
+                <li>For vehicles: plate number, make, and colour declared in the request</li>
+                <li>Delivery riders and service crews must show a company ID or booking slip</li>
+                <li>Minors must be accompanied by an adult listed on the same pass</li>
+            </ul>
         </div>
-        <p class="text-sm text-muted mb-4">
-            The Barangay Bagong Nayon 1 Digital Gate Pass system was instituted to protect community peace, prevent unauthorized solicitors, expedite visitor entry queues during peak hours, and keep an immutable digital audit log of all non-resident entries.
-        </p>
 
-        <h4 class="font-bold text-sm mb-2 text-primary">Visitor Identification Requirements:</h4>
-        <ul class="styled-checklist text-xs mb-0">
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Valid Government ID:</strong> Driver's License, PhilID, Passport, UMID, or Postal ID presented upon arrival.</div>
-            </li>
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Host Resident Confirmation:</strong> Security guards will cross-reference the registered household before entry.</div>
-            </li>
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Vehicle Registration:</strong> Plate number and vehicle model must correspond with the generated pass details.</div>
-            </li>
-        </ul>
-    </div>
-
-    <!-- Village Traffic & Security Rules -->
-    <div class="card p-6">
-        <div class="d-flex items-center gap-3 mb-3">
-            <div class="brand-logo-icon" style="width: 36px; height: 36px;">
-                <x-ui.icon name="alert-triangle" :size="20" />
-            </div>
-            <h3 class="card-title m-0">Village Traffic &amp; Security Regulations</h3>
+        <!-- Card 2: Gate Pass Rules -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 md:p-8 shadow-sm flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">
+            <x-ui.icon name="shield-check" :size="24" class="text-accent mb-4 shrink-0" />
+            <h3 class="font-serif text-lg md:text-xl font-bold text-slate-900 m-0 mb-4">Gate pass rules</h3>
+            <ul class="list-disc pl-5 space-y-3.5 m-0 marker:text-accent text-sm text-slate-600 leading-relaxed">
+                <li>A gate pass is valid only on the declared visit date and expires at 11:59 PM of that day.</li>
+                <li>Passes are non-transferable. The name on the pass must match the visitor's ID.</li>
+                <li>Overnight guests must be declared in advance; stays beyond three nights require HOA notice.</li>
+                <li>Visitor vehicles must park at the designated visitor parking or inside the host's property.</li>
+                <li>The 20 KPH community speed limit applies to all visitor vehicles.</li>
+                <li>Security may deny entry when details cannot be verified or the host cannot be reached.</li>
+            </ul>
         </div>
-        <ul class="styled-checklist text-xs mb-0">
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Strict Speed Limit:</strong> Maximum speed of <strong>20 km/h</strong> along all village streets and intersections. Pedestrians and children have absolute right of way.</div>
-            </li>
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>No Blowing of Horns:</strong> Honking is strictly prohibited inside residential blocks except in true emergencies.</div>
-            </li>
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Parking Regulations:</strong> Visitors must park parallel only in designated visitor slots or within host driveways. Blocking neighbor driveways or fire hydrants results in immediate towing and fines.</div>
-            </li>
-            <li>
-                <x-ui.icon name="check" :size="16" class="text-secondary" />
-                <div><strong>Delivery &amp; Contractor Windows:</strong> Heavy delivery trucks and construction contractors are permitted entry only between <strong>8:00 AM and 5:00 PM</strong>, Monday through Saturday.</div>
-            </li>
-        </ul>
+
+        <!-- Card 3: Visitor Guidelines -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-7 md:p-8 shadow-sm flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">
+            <x-ui.icon name="users" :size="24" class="text-accent mb-4 shrink-0" />
+            <h3 class="font-serif text-lg md:text-xl font-bold text-slate-900 m-0 mb-4">Visitor guidelines</h3>
+            <ul class="list-disc pl-5 space-y-3.5 m-0 marker:text-accent text-sm text-slate-600 leading-relaxed">
+                <li>Arrive within the declared time window to avoid re-verification at the gate.</li>
+                <li>Keep the QR code ready before reaching the guardhouse to keep the lane moving.</li>
+                <li>Observe quiet hours from 10:00 PM to 6:00 AM inside the community.</li>
+                <li>Do not bring unregistered additional visitors; ask the host to update the pass instead.</li>
+                <li>Follow the guard's instructions on parking, routing, and exit logging.</li>
+            </ul>
+        </div>
     </div>
-</div>
+</section>

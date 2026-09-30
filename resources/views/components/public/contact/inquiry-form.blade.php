@@ -1,90 +1,91 @@
-<div class="card p-8 inquiry-form-card" id="contact-inquiry">
-    <div class="section-header mb-6">
-        <div class="section-badge">Send a Message</div>
-        <h3 class="subsection-title m-0">Public Contact &amp; Inquiry Desk</h3>
-        <p class="text-xs text-muted m-0">Send an inquiry directly to the HOA Administration Secretariat. We respond within 1–2 business days.</p>
+<div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 shadow-sm" id="contact-inquiry">
+    <div class="mb-6">
+        <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">SEND AN INQUIRY</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 mb-2 leading-tight">Message the HOA office</h2>
+        <p class="text-sm leading-normal text-slate-500 m-0">
+            Inquiries are answered within two working days. For urgent matters, please call the guardhouse hotline instead.
+        </p>
     </div>
 
-    <form id="publicInquiryForm" onsubmit="return false;">
+    <form id="publicInquiryForm" onsubmit="return false;" class="flex flex-col gap-5">
         @csrf
 
-        <div class="form-row d-grid grid-2 gap-4 mb-4">
-            <div class="form-group">
-                <label for="inq_name" class="form-label required">Your Full Name</label>
-                <input type="text" id="inq_name" name="name" class="form-control" placeholder="e.g. Juan Dela Cruz" required>
+        <div class="flex flex-col gap-1.5">
+            <label for="inq_name" class="text-xs sm:text-sm font-semibold text-slate-700">Full name <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
+            <input type="text" id="inq_name" name="name" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+                <label for="inq_email" class="text-xs sm:text-sm font-semibold text-slate-700">Email address <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
+                <input type="email" id="inq_email" name="email" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
             </div>
 
-            <div class="form-group">
-                <label for="inq_email" class="form-label required">Email Address</label>
-                <input type="email" id="inq_email" name="email" class="form-control" placeholder="juan@example.com" required>
+            <div class="flex flex-col gap-1.5">
+                <label for="inq_phone" class="text-xs sm:text-sm font-semibold text-slate-700">Contact number</label>
+                <input type="tel" id="inq_phone" name="phone" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
             </div>
         </div>
 
-        <div class="form-row d-grid grid-2 gap-4 mb-4">
-            <div class="form-group">
-                <label for="inq_phone" class="form-label">Contact Mobile Number</label>
-                <input type="tel" id="inq_phone" name="phone" class="form-control" placeholder="09171234567">
-            </div>
-
-            <div class="form-group">
-                <label for="inq_category" class="form-label required">Inquiry Category</label>
-                <select id="inq_category" name="category" class="form-select" required>
-                    <option value="general">General Community Inquiry</option>
-                    <option value="amenity">Amenity &amp; Venue Rental</option>
-                    <option value="dues">Monthly Dues &amp; Billing Verification</option>
-                    <option value="stickers">HOA ID &amp; Vehicle RFID Sticker</option>
-                    <option value="maintenance">Neighborhood Maintenance &amp; Public Works</option>
-                    <option value="security">Security &amp; Traffic Concern</option>
-                    <option value="feedback">Resident Feedback / Suggestion</option>
+        <div class="flex flex-col gap-1.5">
+            <label for="inq_topic" class="text-xs sm:text-sm font-semibold text-slate-700">Topic <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
+            <div class="relative w-full">
+                <select id="inq_topic" name="topic" class="w-full px-3.5 py-2.5 pr-10 text-sm text-slate-900 bg-white border border-slate-300 rounded-md appearance-none cursor-pointer transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
+                    <option value="General inquiry" selected>General inquiry</option>
+                    <option value="Dues & billing">Dues &amp; billing</option>
+                    <option value="Facility rental">Facility rental</option>
+                    <option value="Gate pass assistance">Gate pass assistance</option>
+                    <option value="Maintenance / public works">Maintenance / public works</option>
+                    <option value="Complaint / dispute">Complaint / dispute</option>
                 </select>
+                <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 flex items-center">
+                    <x-ui.icon name="chevron-down" :size="16" />
+                </div>
             </div>
         </div>
 
-        <div class="form-group mb-4">
-            <label for="inq_subject" class="form-label required">Subject / Purpose</label>
-            <input type="text" id="inq_subject" name="subject" class="form-control" placeholder="Brief summary of your inquiry..." required>
+        <div class="flex flex-col gap-1.5">
+            <x-ui.textarea
+                id="inq_message"
+                name="message"
+                label="Message"
+                rows="5"
+                required
+            />
         </div>
 
-        <div class="form-group mb-6">
-            <label for="inq_message" class="form-label required">Message / Inquiries Details</label>
-            <textarea id="inq_message" name="message" class="form-textarea" rows="4" placeholder="Please provide complete details so we can assist you appropriately..." required></textarea>
-        </div>
-
-        <div class="d-flex items-center justify-between flex-wrap gap-4">
-            <span class="text-xs text-muted">
-                Your privacy is protected. Communications are handled in accordance with the Data Privacy Act of 2012.
-            </span>
-            <button type="button" class="btn btn-primary btn-lg" id="submitInquiryBtn">
-                Send Message to HOA Office &rarr;
-            </button>
+        <div class="mt-2">
+            <x-ui.button type="button" variant="primary" icon="send" id="submitInquiryBtn">
+                Send inquiry
+            </x-ui.button>
         </div>
     </form>
 </div>
 
 <!-- Modal: Inquiry Submitted Acknowledgment -->
-<div id="inquirySubmittedModal" class="modal-backdrop-custom" style="display: none;">
-    <div class="modal-dialog-custom" style="max-width: 480px;">
-        <div class="modal-header-custom">
-            <div class="d-flex items-center gap-2">
-                <div class="brand-logo-icon" style="width: 32px; height: 32px;">
-                    <x-ui.icon name="mail-check" :size="20" />
+<div id="inquirySubmittedModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4 sm:p-6 hidden" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-primary text-white inline-flex items-center justify-center shrink-0">
+                    <x-ui.icon name="mail-check" :size="18" />
                 </div>
-                <h3 class="modal-title-custom m-0">Inquiry Received</h3>
+                <h3 class="m-0 font-bold text-base text-slate-900">Inquiry Received</h3>
             </div>
-            <button type="button" class="modal-close-btn" id="closeInquiryModalBtn">
+            <button type="button" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-md transition inline-flex items-center justify-center cursor-pointer" id="closeInquiryModalBtn" aria-label="Close modal">
                 <x-ui.icon name="x" :size="20" />
             </button>
         </div>
-        <div class="modal-body-custom py-6 text-center">
-            <p class="text-sm text-muted mb-4">
-                Thank you for reaching out to Barangay Bagong Nayon 1 HOA! Your inquiry ticket has been logged with the Secretariat desk. A representative will contact you via email or phone within 1–2 business days.
+        <div class="py-6 text-center">
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Thank you for reaching out to Barangay Bagong Nayon 1 HOA! Your inquiry ticket has been logged with the Secretariat desk. A representative will contact you via email or phone within 2 business days.
             </p>
-            <div class="p-3 rounded bg-surface border text-xs text-muted mb-4">
-                Ticket Reference: <strong class="font-mono text-secondary">INQ-BN1-{{ rand(10000, 99999) }}</strong>
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-500 mb-6">
+                Ticket Reference: <strong class="font-mono text-primary font-bold">INQ-BN1-{{ rand(10000, 99999) }}</strong>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" id="dismissInquiryModalBtn">
+            <x-ui.button type="button" variant="primary" size="sm" id="dismissInquiryModalBtn">
                 Return to Contact Page
-            </button>
+            </x-ui.button>
         </div>
     </div>
 </div>

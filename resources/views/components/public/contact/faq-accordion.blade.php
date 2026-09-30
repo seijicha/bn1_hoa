@@ -1,66 +1,43 @@
-<div class="card p-6 mb-8 faq-section-card">
-    <div class="section-header-row mb-6">
-        <div>
-            <div class="section-badge">Frequently Asked Questions</div>
-            <h3 class="subsection-title m-0">Community FAQs</h3>
-            <p class="text-xs text-muted m-0">Common questions about HOA dues, stickers, facility bookings, and village policies</p>
-        </div>
+<div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 shadow-sm" id="community-faqs">
+    <div class="mb-5">
+        <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">FAQ</div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 leading-tight">Frequently asked questions</h2>
     </div>
 
-    <div class="faq-accordion" id="faqAccordion">
-        <!-- FAQ 1 -->
-        <div class="faq-item border rounded mb-3">
-            <button type="button" class="faq-toggle-btn w-full p-4 text-left d-flex justify-between items-center bg-surface">
-                <span class="font-bold text-sm">How do I apply for an HOA ID or Vehicle RFID Sticker?</span>
-                <span class="faq-icon font-bold">+</span>
-            </button>
-            <div class="faq-content p-4 text-xs text-muted border-t" style="display: none;">
-                Homeowners and certified tenants may apply in person at the HOA Administration Office (Monday to Saturday, 8:00 AM – 12:00 NN). Please present: (1) Vehicle OR/CR photocopy, (2) Valid government ID showing your Bagong Nayon 1 address, (3) HOA Certificate of Updated Monthly Dues. The standard RFID processing fee is &#8369;150.00 per vehicle.
-            </div>
-        </div>
+    <div class="flex flex-col mt-2 divide-y divide-slate-200" id="faqAccordion">
+        <!-- Item 1 -->
+        <x-ui.accordion-item question="Who may become a member of the association?">
+            All registered homeowners, title holders, and legitimate long-term residents of Barangay Bagong Nayon 1 are eligible for association membership upon submission of property documentation and registration with the HOA Secretariat.
+        </x-ui.accordion-item>
 
-        <!-- FAQ 2 -->
-        <div class="faq-item border rounded mb-3">
-            <button type="button" class="faq-toggle-btn w-full p-4 text-left d-flex justify-between items-center bg-surface">
-                <span class="font-bold text-sm">How much are monthly association dues and what payment methods are accepted?</span>
-                <span class="faq-icon font-bold">+</span>
-            </button>
-            <div class="faq-content p-4 text-xs text-muted border-t" style="display: none;">
-                Monthly association dues are currently <strong>&#8369;350.00 per residential household</strong>, due on the 15th day of every calendar month. Dues cover 24/7 security guard forces, street light electric bills, weekly garbage collection assistance, drainage clearing, and clubhouse maintenance. Payments can be settled over the counter at the HOA Office or via Land Bank bank transfer through the <a href="{{ route('login') }}" class="text-secondary font-bold">Resident Portal</a>.
-            </div>
-        </div>
+        <!-- Item 2 -->
+        <x-ui.accordion-item question="How much are the monthly association dues and where do I pay?">
+            Monthly association dues are &#8369;350.00 per residential household, due on or before the 15th of each month. Payments can be made directly at the HOA administration office or via online bank transfer through the resident portal.
+        </x-ui.accordion-item>
 
-        <!-- FAQ 3 -->
-        <div class="faq-item border rounded mb-3">
-            <button type="button" class="faq-toggle-btn w-full p-4 text-left d-flex justify-between items-center bg-surface">
-                <span class="font-bold text-sm">Can non-residents rent the Main Clubhouse or Covered Court?</span>
-                <span class="faq-icon font-bold">+</span>
-            </button>
-            <div class="faq-content p-4 text-xs text-muted border-t" style="display: none;">
-                Yes! Non-residents are welcome to rent the Main Clubhouse Banquet Hall and Covered Basketball Court subject to availability and non-resident fee schedules. Priority scheduling is always given to homeowners. Non-resident bookings require a formal rental agreement and security deposit submitted at least 10 days before the event. Please see our <a href="{{ route('public.amenities') }}" class="text-secondary font-bold">Amenities &amp; Rental Rates</a> page.
-            </div>
-        </div>
+        <!-- Item 3 -->
+        <x-ui.accordion-item question="How do I request a guest gate pass?">
+            Residents can generate a digital Guest Gate Pass online through the <a href="{{ route('public.guest-gate-pass') }}" class="text-primary font-semibold underline hover:text-primary-hover">Guest Gate Pass</a> page or Resident Portal with a valid QR code, or have their guests register at the gatehouse upon arrival.
+        </x-ui.accordion-item>
 
-        <!-- FAQ 4 -->
-        <div class="faq-item border rounded mb-3">
-            <button type="button" class="faq-toggle-btn w-full p-4 text-left d-flex justify-between items-center bg-surface">
-                <span class="font-bold text-sm">What are the village quiet hours and construction permit requirements?</span>
-                <span class="faq-icon font-bold">+</span>
-            </button>
-            <div class="faq-content p-4 text-xs text-muted border-t" style="display: none;">
-                Village quiet hours begin promptly at <strong>10:00 PM until 6:00 AM daily</strong>. Amplified sound systems, karaoke machines, and noisy gatherings must be turned off or moved indoors by 10:00 PM. For household construction, renovations, or heavy deliveries, contractors must secure an HOA Construction Clearance Permit. Work hours for construction are strictly Monday to Saturday, 8:00 AM – 5:00 PM; no noisy construction work is permitted on Sundays.
-            </div>
-        </div>
+        <!-- Item 4 -->
+        <x-ui.accordion-item question="How far in advance should I reserve a facility?">
+            Facility reservations (Clubhouse, Basketball Court, Function Hall) should be booked at least 7 to 14 days in advance to ensure availability and proper scheduling confirmation.
+        </x-ui.accordion-item>
 
-        <!-- FAQ 5 -->
-        <div class="faq-item border rounded mb-3">
-            <button type="button" class="faq-toggle-btn w-full p-4 text-left d-flex justify-between items-center bg-surface">
-                <span class="font-bold text-sm">How do I report a security incident, streetlight outage, or neighbor dispute?</span>
-                <span class="faq-icon font-bold">+</span>
-            </button>
-            <div class="faq-content p-4 text-xs text-muted border-t" style="display: none;">
-                For immediate security emergencies or suspicious activities, call the 24/7 Gate 1 Guardhouse at <strong>0918-552-1981</strong> right away. For non-urgent maintenance issues (like blown street lamps or clogged perimeter gutters), submit an incident report through the Resident Portal or send a message via our online contact form below. Neighbor grievances are handled confidentially by our HOA Grievance &amp; Mediation Committee.
-            </div>
-        </div>
+        <!-- Item 5 -->
+        <x-ui.accordion-item question="What do I do during an emergency inside the community?">
+            Immediately contact the 24/7 Guardhouse hotline at 0917 845 2210 / (02) 8123 4567, or call the local Antipolo emergency dispatch and barangay security outposts for rapid response.
+        </x-ui.accordion-item>
+
+        <!-- Item 6 -->
+        <x-ui.accordion-item question="How are complaints between neighbors handled?">
+            Neighbor disputes and grievances can be filed formally through the HOA Grievance Committee via the inquiry desk or in person at the office, where confidential mediation sessions are arranged.
+        </x-ui.accordion-item>
+
+        <!-- Item 7 -->
+        <x-ui.accordion-item question="Can non-residents rent the community facilities?">
+            Yes, non-residents may rent designated community facilities subject to standard non-resident rates, advance scheduling, and approval from the HOA administrative board. Please visit our <a href="{{ route('public.amenities') }}" class="text-primary font-semibold underline hover:text-primary-hover">Amenities</a> page for details.
+        </x-ui.accordion-item>
     </div>
 </div>

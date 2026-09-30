@@ -1,85 +1,39 @@
 /**
  * Barangay Bagong Nayon 1 HOA Design System
- * Base Variables & Tokens — Lightened Heritage Forest & Luminous Sage Green Palette
+ * Tailwind Theme Tokens & Brand Configuration
+ *
+ * Authentic customizable theme tokens matching official Tailwind CSS specs:
+ * - Brand Theme Colors: Official Emblem (Vibrant Emerald, Medium Emerald, Sunburst Gold)
+ * - Typography Font Stacks: sans, serif, mono
+ * - Application Layout Dimensions: header, sidebar, and container geometry
  */
 
 :root {
-    /* Brand Colors (Fresh, Lightened Sage & Forest Green) */
-    --color-primary: #2d5a3a;         /* Fresh Heritage Forest Green */
-    --color-primary-hover: #22462d;
-    --color-primary-light: #eaf2eb;
-    --color-secondary: #5b8c67;       /* Luminous Sage Green */
-    --color-secondary-hover: #487253;
-    --color-secondary-light: #eff6f0;
-    --color-accent: #d97706;          /* Antipolo Sunrise Amber Gold */
-    --color-accent-hover: #b45309;
+    /* ----------------------------------------------------------------------
+     * Brand Theme Colors (Tailwind theme.extend.colors)
+     * Derived from Official Emblem: Vibrant Philippine Emerald & Sunburst Gold
+     * ---------------------------------------------------------------------- */
+    --color-primary: #0f764a;         /* Vibrant Emblem Emerald Green */
+    --color-primary-hover: #065f46;   /* Deep Emerald (emerald-800) */
+    --color-primary-light: #ecfdf5;   /* Light Emerald Wash (emerald-50) */
 
-    /* Semantic Status Colors */
-    --color-success: #357a50;
-    --color-success-light: #ebf6ee;
-    --color-success-dark: #1f4d30;
+    --color-secondary: #059669;       /* Medium Lush Emerald (emerald-600) */
+    --color-secondary-hover: #047857; /* Forest Emerald (emerald-700) */
+    --color-secondary-light: #f0fdf4; /* Pale Mint Wash (green-50) */
 
-    --color-warning: #d97706;
-    --color-warning-light: #fffbeb;
-    --color-warning-dark: #92400e;
+    --color-accent: #f59e0b;          /* Antipolo Sunrise Sunburst Gold (amber-500) */
+    --color-accent-hover: #d97706;    /* Amber 600 */
 
-    --color-danger: #c93b2b;
-    --color-danger-light: #fef2f2;
-    --color-danger-dark: #991b1b;
+    /* ----------------------------------------------------------------------
+     * Typography Font Stacks (Tailwind theme.fontFamily)
+     * ---------------------------------------------------------------------- */
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'DM Serif Display', Georgia, Cambria, 'Times New Roman', Times, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
-    --color-info: #3b7a8c;
-    --color-info-light: #f0f7fa;
-    --color-info-dark: #1f4e5b;
-
-    /* Neutrals & Surfaces (Clean, Airy Sage Slate) */
-    --color-bg: #f8faf8;
-    --color-surface: #ffffff;
-    --color-surface-subtle: #f0f5f1;
-    --color-border: #dae5dc;
-    --color-border-strong: #bfd2c2;
-
-    /* Typography */
-    --color-text-main: #182c1d;
-    --color-text-muted: #526a57;
-    --color-text-light: #8da392;
-    --color-text-inverse: #ffffff;
-
-    --font-heading: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-
-    /* Shadows & Elevation */
-    --shadow-xs: 0 1px 2px 0 rgba(24, 44, 29, 0.04);
-    --shadow-sm: 0 1px 3px 0 rgba(24, 44, 29, 0.06), 0 1px 2px -1px rgba(24, 44, 29, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(24, 44, 29, 0.07), 0 2px 4px -2px rgba(24, 44, 29, 0.05);
-    --shadow-lg: 0 10px 15px -3px rgba(24, 44, 29, 0.08), 0 4px 6px -4px rgba(24, 44, 29, 0.05);
-    --shadow-xl: 0 20px 25px -5px rgba(24, 44, 29, 0.09), 0 8px 10px -6px rgba(24, 44, 29, 0.07);
-
-    /* Radii */
-    --radius-sm: 6px;
-    --radius-md: 10px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --radius-full: 9999px;
-
-    /* Spacing Scale */
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
-    --space-4: 1rem;
-    --space-5: 1.25rem;
-    --space-6: 1.5rem;
-    --space-8: 2rem;
-    --space-10: 2.5rem;
-    --space-12: 3rem;
-    --space-16: 4rem;
-
-    /* Transitions */
-    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
-
-    /* Layout Dimensions */
+    /* ----------------------------------------------------------------------
+     * Application Layout Dimensions (Portal Viewport Geometry)
+     * ---------------------------------------------------------------------- */
     --header-height: 70px;
     --sidebar-width: 260px;
     --sidebar-collapsed-width: 80px;

@@ -20,13 +20,13 @@
     @stack('styles')
 </head>
 
-<body class="page-wrapper">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased font-sans">
     <!-- Public Header Navigation -->
     <x-layout.guest-navbar />
 
     <!-- Main Content -->
     <main class="flex-1">
-        <div class="container">
+        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
             @include('components.flash-messages')
         </div>
         @yield('content')

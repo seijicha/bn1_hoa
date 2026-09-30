@@ -1,277 +1,269 @@
-<div class="facility-showcase-grid mb-10">
-    <!-- Facility 1: Main Clubhouse -->
-    <div class="facility-card card mb-6" id="facility-clubhouse">
-        <div class="facility-card-body p-6">
-            <div class="d-flex justify-between items-start flex-wrap gap-3 mb-3">
-                <div>
-                    <span class="facility-type-tag">Premier Indoor Venue</span>
-                    <h3 class="facility-title mt-1 mb-1">Main Clubhouse Banquet Hall</h3>
-                    <p class="text-sm text-muted">Phase 1 Central Complex, Main Avenue</p>
-                </div>
-                <div class="facility-status-badge available">
-                    <x-ui.icon name="check-circle" :size="16" />
-                    <span>Available for Booking</span>
-                </div>
-            </div>
+<section class="mt-14 mb-18">
+    <div class="mb-8">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-2 tracking-tight">Our facilities</h2>
+        <p class="text-sm sm:text-base text-slate-500 m-0">Rates shown are per four-hour block. Member rates apply to homeowners in good standing.</p>
+    </div>
 
-            <p class="facility-desc mb-4">
-                The flagship venue of Barangay Bagong Nayon 1, fully air-conditioned and designed for high-capacity social gatherings, wedding receptions, birthday celebrations, company seminars, and general assembly meetings. Features elevated stage, preparation pantry, and adjacent parking.
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <!-- Facility 1: Main Clubhouse -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-clubhouse">
+            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Main Clubhouse</h3>
+                <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                The heart of community life in Bagong Nayon 1. An air-conditioned venue ideal for birthdays, christenings, small receptions, and association meetings.
             </p>
 
-            <div class="d-grid grid-3 gap-4 mb-4 bg-surface p-4 rounded border">
-                <div>
-                    <span class="spec-label">Seating Capacity:</span>
-                    <strong class="spec-val">Up to 200 Guests</strong>
+            <div class="flex flex-col gap-2 mb-5">
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="users" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>150 seated / 220 standing</span>
                 </div>
-                <div>
-                    <span class="spec-label">Operating Hours:</span>
-                    <strong class="spec-val">8:00 AM &ndash; 10:00 PM</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="clock" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>7:00 AM &ndash; 10:00 PM daily</span>
                 </div>
-                <div>
-                    <span class="spec-label">Air-Conditioning:</span>
-                    <strong class="spec-val">Central Inverter Units</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="tag" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>PHP 3,500 per 4 hours (members) &bull; PHP 5,500 (non-members)</span>
                 </div>
-            </div>
-
-            <div class="facility-details-columns d-grid grid-2 gap-6 mb-4">
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Available Amenities &amp; Inclusions:</h4>
-                    <ul class="text-xs list-check">
-                        <li>Heavy-duty banquet tables and monobloc chairs (up to 150 sets)</li>
-                        <li>Built-in stage platform with spotlights and lectern</li>
-                        <li>PA sound system with 2 wireless microphones and Bluetooth connectivity</li>
-                        <li>Food catering prep room with industrial sink and counter space</li>
-                        <li>Dedicated male and female comfort rooms</li>
-                        <li>Parking for up to 35 vehicles</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Facility Rental Rates:</h4>
-                    <table class="table-mini text-xs w-full">
-                        <tr>
-                            <td>Resident Rate (First 4 Hours):</td>
-                            <td class="font-bold text-right">&#8369;4,500</td>
-                        </tr>
-                        <tr>
-                            <td>Resident Succeeding Hour:</td>
-                            <td class="font-bold text-right">&#8369;1,000 / hr</td>
-                        </tr>
-                        <tr>
-                            <td>Non-Resident Rate (First 4 Hours):</td>
-                            <td class="font-bold text-right">&#8369;7,500</td>
-                        </tr>
-                        <tr>
-                            <td>Refundable Security Deposit:</td>
-                            <td class="font-bold text-right">&#8369;3,000</td>
-                        </tr>
-                    </table>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>Availability: Open slots on weekdays; weekends booked until October 5</span>
                 </div>
             </div>
 
-            <div class="facility-rules-alert p-3 rounded bg-subtle border text-xs text-muted mb-4">
-                <strong>Specific Rules:</strong> Strict 10:00 PM village sound curfew applies. Outside caterers must provide their own trash disposal bags and haul all food waste off-site. Confetti, open flames, and pyrotechnics are strictly prohibited.
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">AVAILABLE AMENITIES</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Air-conditioned main hall</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Sound system and projector</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Prep kitchen and pantry</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Male and female restrooms</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">20 parking slots</span>
+                </div>
             </div>
 
-            <div class="d-flex justify-between items-center flex-wrap gap-3">
-                <span class="text-xs text-muted">Facility Code: <strong>FAC-CLUB-01</strong></span>
-                <a href="#reservation-checker" class="btn btn-primary btn-sm reserve-facility-btn" data-facility="FAC-CLUB-01" data-facility-name="Main Clubhouse Banquet Hall">
-                    Check Availability &amp; Reserve &rarr;
-                </a>
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">RENTAL RULES</div>
+                <ul class="list-none p-0 m-0 flex flex-col gap-2">
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Reservation must be filed at least 5 days before the event.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Refundable damage deposit of PHP 2,000 is required.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Music and amplified sound must be turned off by 10:00 PM.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Venue must be cleared and cleaned within one hour after the event.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <x-ui.button type="button" variant="primary" class="w-full btn-check-facility" data-action="check-facility" data-facility="clubhouse">
+                    Check availability
+                </x-ui.button>
             </div>
         </div>
-    </div>
 
-    <!-- Facility 2: Covered Basketball Court -->
-    <div class="facility-card card mb-6" id="facility-court">
-        <div class="facility-card-body p-6">
-            <div class="d-flex justify-between items-start flex-wrap gap-3 mb-3">
-                <div>
-                    <span class="facility-type-tag">Sports &amp; Athletics</span>
-                    <h3 class="facility-title mt-1 mb-1">Covered Basketball &amp; Sports Court</h3>
-                    <p class="text-sm text-muted">Phase 1 Sports Complex, beside Main Clubhouse</p>
-                </div>
-                <div class="facility-status-badge available">
-                    <x-ui.icon name="check-circle" :size="16" />
-                    <span>Available for Booking</span>
-                </div>
+        <!-- Facility 2: Function Hall -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-function-hall">
+            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Function Hall</h3>
+                <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
             </div>
-
-            <p class="facility-desc mb-4">
-                Full-size covered court featuring FIBA regulation hardwood-epoxy court flooring, fiberglass backboards with breakaway rims, high-intensity LED night lighting, electronic scoreboard, and concrete spectator bleachers.
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                A flexible, well-lit hall attached to the clubhouse for seminars, trainings, showers, and intimate gatherings.
             </p>
 
-            <div class="d-grid grid-3 gap-4 mb-4 bg-surface p-4 rounded border">
-                <div>
-                    <span class="spec-label">Spectator Capacity:</span>
-                    <strong class="spec-val">Up to 300 Bleacher Seats</strong>
+            <div class="flex flex-col gap-2 mb-5">
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="users" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>80 seated</span>
                 </div>
-                <div>
-                    <span class="spec-label">Operating Hours:</span>
-                    <strong class="spec-val">6:00 AM &ndash; 10:00 PM</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="clock" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>8:00 AM &ndash; 9:00 PM daily</span>
                 </div>
-                <div>
-                    <span class="spec-label">Lighting System:</span>
-                    <strong class="spec-val">High-Bay LED Floodlights</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="tag" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>PHP 1,800 per 4 hours (members) &bull; PHP 3,000 (non-members)</span>
                 </div>
-            </div>
-
-            <div class="facility-details-columns d-grid grid-2 gap-6 mb-4">
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Available Amenities &amp; Inclusions:</h4>
-                    <ul class="text-xs list-check">
-                        <li>FIBA standard court lines and acrylic non-slip floor coating</li>
-                        <li>Electronic digital scoreboard with wireless controller</li>
-                        <li>Elevated referee platform and scoring table with chairs</li>
-                        <li>Volleyball net post mounts and standard badminton lines</li>
-                        <li>Perimeter netting and shaded players' benches</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Facility Rental Rates:</h4>
-                    <table class="table-mini text-xs w-full">
-                        <tr>
-                            <td>Daytime (6:00 AM – 5:00 PM):</td>
-                            <td class="font-bold text-right">&#8369;300 / hr</td>
-                        </tr>
-                        <tr>
-                            <td>Nighttime with LED Lights (5:00 PM – 10:00 PM):</td>
-                            <td class="font-bold text-right">&#8369;550 / hr</td>
-                        </tr>
-                        <tr>
-                            <td>Non-Resident Rate (with Lights):</td>
-                            <td class="font-bold text-right">&#8369;850 / hr</td>
-                        </tr>
-                        <tr>
-                            <td>Scoreboard Operator Add-on:</td>
-                            <td class="font-bold text-right">&#8369;150 / game</td>
-                        </tr>
-                    </table>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>Availability: Open slots throughout the month</span>
                 </div>
             </div>
 
-            <div class="facility-rules-alert p-3 rounded bg-subtle border text-xs text-muted mb-4">
-                <strong>Specific Rules:</strong> Non-marking rubber-soled athletic shoes required at all times. No eating, drinking sweetened beverages, or smoking on the playing surface. Water and sports drinks permitted in player bench areas only.
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">AVAILABLE AMENITIES</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Air-conditioning</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Folding tables and monobloc chairs</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Whiteboard and podium</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Wi-Fi access</span>
+                </div>
             </div>
 
-            <div class="d-flex justify-between items-center flex-wrap gap-3">
-                <span class="text-xs text-muted">Facility Code: <strong>FAC-COURT-02</strong></span>
-                <a href="#reservation-checker" class="btn btn-primary btn-sm reserve-facility-btn" data-facility="FAC-COURT-02" data-facility-name="Covered Basketball Court">
-                    Check Availability &amp; Reserve &rarr;
-                </a>
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">RENTAL RULES</div>
+                <ul class="list-none p-0 m-0 flex flex-col gap-2">
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>No cooking inside the hall; use the clubhouse pantry.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Decorations must not be nailed or taped to the painted walls.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Maximum of 80 guests strictly enforced.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <x-ui.button type="button" variant="primary" class="w-full btn-check-facility" data-action="check-facility" data-facility="function-hall">
+                    Check availability
+                </x-ui.button>
             </div>
         </div>
-    </div>
 
-    <!-- Facility 3: Multi-Purpose Function Hall -->
-    <div class="facility-card card mb-6" id="facility-hall">
-        <div class="facility-card-body p-6">
-            <div class="d-flex justify-between items-start flex-wrap gap-3 mb-3">
-                <div>
-                    <span class="facility-type-tag">Multi-Purpose Space</span>
-                    <h3 class="facility-title mt-1 mb-1">Multi-Purpose Function Hall</h3>
-                    <p class="text-sm text-muted">Phase 2 Annex Building, 2nd Floor</p>
-                </div>
-                <div class="facility-status-badge available">
-                    <x-ui.icon name="check-circle" :size="16" />
-                    <span>Available for Booking</span>
-                </div>
+        <!-- Facility 3: Basketball Court -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-basketball-court">
+            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Basketball Court</h3>
+                <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
             </div>
-
-            <p class="facility-desc mb-4">
-                An airy, open-layout hall suitable for intimate family occasions, christenings, children's birthday parties, HOA committee assemblies, group fitness/zumba sessions, and educational workshops.
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Open-air regulation court used for barangay leagues, youth training, and daily neighborhood games.
             </p>
 
-            <div class="d-grid grid-3 gap-4 mb-4 bg-surface p-4 rounded border">
-                <div>
-                    <span class="spec-label">Seating Capacity:</span>
-                    <strong class="spec-val">Up to 100 Guests</strong>
+            <div class="flex flex-col gap-2 mb-5">
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="users" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>2 teams plus 120 spectators</span>
                 </div>
-                <div>
-                    <span class="spec-label">Operating Hours:</span>
-                    <strong class="spec-val">8:00 AM &ndash; 9:00 PM</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="clock" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>5:00 AM &ndash; 9:00 PM daily</span>
                 </div>
-                <div>
-                    <span class="spec-label">Ventilation:</span>
-                    <strong class="spec-val">Heavy-duty Ceiling Fans &amp; Natural Breeze</strong>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="tag" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>Free for residents &bull; PHP 500 per hour for exclusive league use</span>
                 </div>
-            </div>
-
-            <div class="facility-details-columns d-grid grid-2 gap-6 mb-4">
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Available Amenities &amp; Inclusions:</h4>
-                    <ul class="text-xs list-check">
-                        <li>Folding buffet tables and 80 monobloc chairs</li>
-                        <li>Whiteboard and pull-down projection screen for presentations</li>
-                        <li>Compact wireless PA speaker with microphone</li>
-                        <li>Restrooms located on the same floor level</li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="font-bold text-sm mb-2 text-primary">Facility Rental Rates:</h4>
-                    <table class="table-mini text-xs w-full">
-                        <tr>
-                            <td>Resident Rate (First 3 Hours):</td>
-                            <td class="font-bold text-right">&#8369;1,800</td>
-                        </tr>
-                        <tr>
-                            <td>Resident Succeeding Hour:</td>
-                            <td class="font-bold text-right">&#8369;500 / hr</td>
-                        </tr>
-                        <tr>
-                            <td>Non-Resident Rate (First 3 Hours):</td>
-                            <td class="font-bold text-right">&#8369;3,200</td>
-                        </tr>
-                        <tr>
-                            <td>Refundable Security Deposit:</td>
-                            <td class="font-bold text-right">&#8369;1,500</td>
-                        </tr>
-                    </table>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>Availability: Open play daily; night games require advance booking</span>
                 </div>
             </div>
 
-            <div class="facility-rules-alert p-3 rounded bg-subtle border text-xs text-muted mb-4">
-                <strong>Specific Rules:</strong> Event music must remain at conversational levels to avoid disturbance to adjacent Phase 2 households. Hall must be swept and tables wiped before end of rental period.
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">AVAILABLE AMENITIES</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Fiberglass backboards</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Electronic scoreboard</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Covered bleachers</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">LED floodlights for night games</span>
+                </div>
             </div>
 
-            <div class="d-flex justify-between items-center flex-wrap gap-3">
-                <span class="text-xs text-muted">Facility Code: <strong>FAC-HALL-03</strong></span>
-                <a href="#reservation-checker" class="btn btn-primary btn-sm reserve-facility-btn" data-facility="FAC-HALL-03" data-facility-name="Multi-Purpose Function Hall">
-                    Check Availability &amp; Reserve &rarr;
-                </a>
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">RENTAL RULES</div>
+                <ul class="list-none p-0 m-0 flex flex-col gap-2">
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Non-marking rubber shoes required at all times.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Night lighting fee of PHP 150/hr applies after 6:00 PM.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Tournament bookings require Barangay &amp; HOA Sports Committee permit.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <x-ui.button type="button" variant="primary" class="w-full btn-check-facility" data-action="check-facility" data-facility="basketball-court">
+                    Check availability
+                </x-ui.button>
+            </div>
+        </div>
+
+        <!-- Facility 4: Covered Court -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-covered-court">
+            <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
+                <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Covered Court</h3>
+                <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Roofed multi-use court for fiestas, general assemblies, fun runs, medical missions, and rainy-day sports.
+            </p>
+
+            <div class="flex flex-col gap-2 mb-5">
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="users" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>400 standing / 250 seated</span>
+                </div>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="clock" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>6:00 AM &ndash; 10:00 PM daily</span>
+                </div>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="tag" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>PHP 2,500 per 4 hours (members) &bull; PHP 4,000 (non-members)</span>
+                </div>
+                <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
+                    <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
+                    <span>Availability: Open for community and private event bookings</span>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">AVAILABLE AMENITIES</div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">High-ceiling roof with industrial fans</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Stage platform with podium</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Sound system hookup</span>
+                    <span class="bg-slate-100 text-slate-700 text-xs px-2.5 py-1 rounded-full font-medium">Dedicated parking lot</span>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <div class="text-xs font-bold text-secondary uppercase tracking-wider mb-2.5">RENTAL RULES</div>
+                <ul class="list-none p-0 m-0 flex flex-col gap-2">
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Stage decorations must be free-standing; no wall drilling.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Large assemblies (&gt;200 pax) require coordination with Security Office.</span>
+                    </li>
+                    <li class="flex items-baseline gap-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <x-ui.icon name="check-circle" :size="14" class="text-accent shrink-0 relative top-0.5" />
+                        <span>Sound level must not exceed 85dB after 9:00 PM.</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="mt-auto pt-4">
+                <x-ui.button type="button" variant="primary" class="w-full btn-check-facility" data-action="check-facility" data-facility="covered-court">
+                    Check availability
+                </x-ui.button>
             </div>
         </div>
     </div>
-
-    <!-- Additional Community Facilities Grid -->
-    <div class="d-grid grid-3 gap-6">
-        <!-- Facility 4: Community Gazebo -->
-        <div class="card p-6">
-            <span class="facility-type-tag">Open-Air Park Venue</span>
-            <h4 class="font-bold mt-2 mb-1">Community Gazebo &amp; Picnic Park</h4>
-            <p class="text-xs text-muted mb-3">Phase 1 Linear Park</p>
-            <p class="text-xs mb-3">Shaded octagonal pavilion surrounded by trees, with barbecue grills and picnic bench tables. Perfect for small family cookouts.</p>
-            <div class="text-xs font-semibold text-secondary mb-3">Capacity: 40–50 Pax &bull; Rate: &#8369;250/hr</div>
-            <div class="text-xs text-muted">Status: <strong class="text-success">Available for Day Use</strong></div>
-        </div>
-
-        <!-- Facility 5: Outdoor Half-Court -->
-        <div class="card p-6">
-            <span class="facility-type-tag">Casual Recreation</span>
-            <h4 class="font-bold mt-2 mb-1">Outdoor Half-Court &amp; Volleyball</h4>
-            <p class="text-xs text-muted mb-3">Phase 2 Open Grounds</p>
-            <p class="text-xs mb-3">Open-air concrete half-court for casual neighborhood shootarounds, 3x3 play, and recreational volleyball.</p>
-            <div class="text-xs font-semibold text-secondary mb-3">Open Play: Free for Residents (Daytime)</div>
-            <div class="text-xs text-muted">Status: <strong class="text-success">Open for Walk-In Play</strong></div>
-        </div>
-
-        <!-- Facility 6: Children's Playground -->
-        <div class="card p-6">
-            <span class="facility-type-tag">Family &amp; Toddlers</span>
-            <h4 class="font-bold mt-2 mb-1">Children's Playground &amp; Green Park</h4>
-            <p class="text-xs text-muted mb-3">Central Park Complex</p>
-            <p class="text-xs mb-3">Safety-certified swing sets, slides, see-saws, and shaded benches for parents and children under 12 years old.</p>
-            <div class="text-xs font-semibold text-secondary mb-3">Hours: 6:00 AM – 7:00 PM Daily</div>
-            <div class="text-xs text-muted">Status: <strong class="text-success">Open Public Facility</strong></div>
-        </div>
-    </div>
-</div>
+</section>

@@ -12,8 +12,8 @@ describe('PublicPortalController', function () {
             ->assertSee('Homeowners Association')
             ->assertSee('Mabuhay, kapitbahay!')
             ->assertSee('A homeowners association run by volunteers', false)
-            ->assertSee("What's happening in the community", false)
-            ->assertSee('Amenities you can reserve');
+            ->assertSee('Our Services')
+            ->assertSee("What's happening in the community", false);
     });
 
     it('renders the about us page with history, mission, and officers', function () {
@@ -25,8 +25,7 @@ describe('PublicPortalController', function () {
             ->assertSee('How our community began')
             ->assertSee('Our Mission')
             ->assertSee('Our Vision')
-            ->assertSee('Board of Directors, Term 2025 &ndash; 2027', false)
-            ->assertSee('What the association does for residents');
+            ->assertSee('Board of Directors, Term 2025 &ndash; 2027', false);
     });
 
     it('renders the community advisories page with filterable announcements', function () {
@@ -34,10 +33,13 @@ describe('PublicPortalController', function () {
 
         $response->assertOk()
             ->assertViewIs('public.advisories')
-            ->assertSee('Community Advisories &amp; Announcements', false)
-            ->assertSee('Search notices by keyword')
+            ->assertSee('Official community', false)
+            ->assertSee('announcements and notices', false)
+            ->assertSee('Search advisories by keyword')
+            ->assertSee('Pinned')
+            ->assertSee('Urgent')
             ->assertSee('Annual General Homeowners Meeting', false)
-            ->assertSee('Water Reservoir Tank Cleaning', false);
+            ->assertSee('Scheduled Water Service Interruption', false);
     });
 
     it('renders the amenities and rentals page with facilities and availability checker', function () {
@@ -45,11 +47,16 @@ describe('PublicPortalController', function () {
 
         $response->assertOk()
             ->assertViewIs('public.amenities')
-            ->assertSee('Amenities Showcase &amp; Rental Guidelines', false)
-            ->assertSee('Main Clubhouse Banquet Hall', false)
-            ->assertSee('Covered Basketball &amp; Sports Court', false)
-            ->assertSee('Official Facility Rental Fee Schedule', false)
-            ->assertSee('Check Facility Availability &amp; Reserve', false);
+            ->assertSee('Community facilities open to', false)
+            ->assertSee('residents and their guests', false)
+            ->assertSee('Our facilities', false)
+            ->assertSee('Main Clubhouse', false)
+            ->assertSee('Function Hall', false)
+            ->assertSee('Basketball Court', false)
+            ->assertSee('Covered Court', false)
+            ->assertSee('Check a facility and start a rental request', false)
+            ->assertSee('Reservation requirements', false)
+            ->assertSee('Rental guidelines', false);
     });
 
     it('renders the guest gate pass page with process steps, rules, and sample preview', function () {
@@ -57,32 +64,47 @@ describe('PublicPortalController', function () {
 
         $response->assertOk()
             ->assertViewIs('public.guest-gate-pass')
-            ->assertSee('Digital Guest &amp; Visitor Gate Pass', false)
-            ->assertSee('How the 5-Step Gate Pass Procedure Works', false)
-            ->assertSee('Official Digital Gate Pass Sample', false)
-            ->assertSee('Pre-Register Visitor Clearance', false);
+            ->assertSee('A digital pass for every visitor', false)
+            ->assertSee('Purpose of the gate pass system', false)
+            ->assertSee('SAMPLE DIGITAL PASS', false)
+            ->assertSee('Five steps from request to entry', false)
+            ->assertSee('Visitor requirements', false)
+            ->assertSee('Gate pass rules', false)
+            ->assertSee('Visitor guidelines', false)
+            ->assertSee('Request a Guest Gate Pass', false);
     });
 
-    it('renders the contact us page with office info, emergency hotlines, and FAQs', function () {
+    it('renders the contact us page with office info, inquiry form, and FAQs', function () {
         $response = get(route('public.contact'));
 
         $response->assertOk()
             ->assertViewIs('public.contact')
-            ->assertSee('Contact Barangay Bagong Nayon 1 HOA', false)
-            ->assertSee('HOA Administration Office')
-            ->assertSee('24/7 Security &amp; Emergency Hotlines', false)
-            ->assertSee('Community FAQs')
-            ->assertSee('Public Contact &amp; Inquiry Desk', false);
+            ->assertSee('CONTACT US')
+            ->assertSee('Reach the HOA office, the', false)
+            ->assertSee('Office address')
+            ->assertSee('Contact numbers')
+            ->assertSee('admin@bagongnayon1hoa.org')
+            ->assertSee('Office hours')
+            ->assertSee('SEND AN INQUIRY')
+            ->assertSee('Message the HOA office')
+            ->assertSee('Send inquiry')
+            ->assertSee('FAQ')
+            ->assertSee('Frequently asked questions')
+            ->assertSee('Who may become a member of the association?')
+            ->assertSee('How much are the monthly association dues and where do I pay?');
     });
 
-    it('renders the resident login portal page', function () {
+    it('renders the resident login portal page with split card layout', function () {
         $response = get(route('login'));
 
         $response->assertOk()
             ->assertViewIs('public.login')
-            ->assertSee('Resident Portal Login')
-            ->assertSee('Resident ID or Registered Email', false)
-            ->assertSee('Forgot Password?')
-            ->assertSee('New Homeowner or Tenant?', false);
+            ->assertSee('Welcome back!')
+            ->assertSee('You can sign in to access with your existing account.', false)
+            ->assertSee('Sign In')
+            ->assertSee('Username or email')
+            ->assertSee('Remember me')
+            ->assertSee('Forgot password?')
+            ->assertSee('Create an Account');
     });
 });

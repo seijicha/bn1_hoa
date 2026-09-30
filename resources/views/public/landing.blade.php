@@ -9,10 +9,13 @@
 <!-- 2. Who We Are (Image 2) -->
 <x-public.home.overview />
 
-<!-- 3. Latest Advisories (Image 4) -->
-<x-public.home.featured-advisory />
+<!-- 3. Our Services (Image Reference) -->
+<x-public.home.services />
 
-<!-- 4. Featured Facilities & Amenities (Image 5) -->
-<x-public.home.featured-amenities />
+<!-- 4. Homeowner Testimonial & Contact CTA (Image Reference) -->
+<x-public.home.testimonial />
+
+<!-- 5. Latest Advisories (Image 4) -->
+<x-public.home.featured-advisory />
 @endsection
 

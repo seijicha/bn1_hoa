@@ -1,0 +1,208 @@
+/**
+ * Layout Utilities
+ * Display, Positioning, Insets, Z-Index, Overflow, Object Fit, Floats, Visibility
+ */
+
+/* Display */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline { display: inline; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.grid { display: grid; }
+.inline-grid { display: inline-grid; }
+.hidden { display: none; }
+.contents { display: contents; }
+.table { display: table; }
+.table-row { display: table-row; }
+.table-cell { display: table-cell; }
+
+/* Positioning */
+.static { position: static; }
+.fixed { position: fixed; }
+.absolute { position: absolute; }
+.relative { position: relative; }
+.sticky { position: sticky; }
+
+/* Insets (Coordinates) */
+.inset-0 { inset: 0; }
+.inset-x-0 { left: 0; right: 0; }
+.inset-y-0 { top: 0; bottom: 0; }
+.inset-auto { inset: auto; }
+
+.top-0 { top: 0; }
+.top-0\.5 { top: 0.125rem; }
+.top-1 { top: 0.25rem; }
+.top-1\.5 { top: 0.375rem; }
+.top-2 { top: 0.5rem; }
+.top-3 { top: 0.75rem; }
+.top-4 { top: 1rem; }
+.top-5 { top: 1.25rem; }
+.top-6 { top: 1.5rem; }
+.top-8 { top: 2rem; }
+.top-16 { top: 4rem; }
+.top-18 { top: 4.5rem; }
+.top-1\/2 { top: 50%; }
+.top-full { top: 100%; }
+.top-auto { top: auto; }
+
+.right-0 { right: 0; }
+.right-0\.5 { right: 0.125rem; }
+.right-1 { right: 0.25rem; }
+.right-1\.5 { right: 0.375rem; }
+.right-2 { right: 0.5rem; }
+.right-3 { right: 0.75rem; }
+.right-4 { right: 1rem; }
+.right-5 { right: 1.25rem; }
+.right-6 { right: 1.5rem; }
+.right-8 { right: 2rem; }
+.right-1\/2 { right: 50%; }
+.right-full { right: 100%; }
+.right-auto { right: auto; }
+
+.bottom-0 { bottom: 0; }
+.bottom-0\.5 { bottom: 0.125rem; }
+.bottom-1 { bottom: 0.25rem; }
+.bottom-1\.5 { bottom: 0.375rem; }
+.bottom-2 { bottom: 0.5rem; }
+.bottom-3 { bottom: 0.75rem; }
+.bottom-4 { bottom: 1rem; }
+.bottom-5 { bottom: 1.25rem; }
+.bottom-6 { bottom: 1.5rem; }
+.bottom-8 { bottom: 2rem; }
+.bottom-1\/2 { bottom: 50%; }
+.bottom-full { bottom: 100%; }
+.bottom-auto { bottom: auto; }
+
+.left-0 { left: 0; }
+.left-0\.5 { left: 0.125rem; }
+.left-1 { left: 0.25rem; }
+.left-1\.5 { left: 0.375rem; }
+.left-2 { left: 0.5rem; }
+.left-3 { left: 0.75rem; }
+.left-4 { left: 1rem; }
+.left-5 { left: 1.25rem; }
+.left-6 { left: 1.5rem; }
+.left-8 { left: 2rem; }
+.left-1\/2 { left: 50%; }
+.left-full { left: 100%; }
+.left-auto { left: auto; }
+
+/* Negative Insets */
+.-top-1 { top: -0.25rem; }
+.-top-2 { top: -0.5rem; }
+.-top-3 { top: -0.75rem; }
+.-top-4 { top: -1rem; }
+.-top-16 { top: -4rem; }
+.-right-1 { right: -0.25rem; }
+.-right-2 { right: -0.5rem; }
+.-right-3 { right: -0.75rem; }
+.-right-4 { right: -1rem; }
+.-right-16 { right: -4rem; }
+.-bottom-1 { bottom: -0.25rem; }
+.-bottom-2 { bottom: -0.5rem; }
+.-bottom-3 { bottom: -0.75rem; }
+.-bottom-4 { bottom: -1rem; }
+.-bottom-16 { bottom: -4rem; }
+.-left-1 { left: -0.25rem; }
+.-left-2 { left: -0.5rem; }
+.-left-3 { left: -0.75rem; }
+.-left-4 { left: -1rem; }
+.-left-16 { left: -4rem; }
+
+/* Z-Index */
+.z-0 { z-index: 0; }
+.z-10 { z-index: 10; }
+.z-20 { z-index: 20; }
+.z-30 { z-index: 30; }
+.z-40 { z-index: 40; }
+.z-50 { z-index: 50; }
+.z-auto { z-index: auto; }
+
+/* Overflow */
+.overflow-auto { overflow: auto; }
+.overflow-hidden { overflow: hidden; }
+.overflow-clip { overflow: clip; }
+.overflow-visible { overflow: visible; }
+.overflow-scroll { overflow: scroll; }
+.overflow-x-auto { overflow-x: auto; }
+.overflow-y-auto { overflow-y: auto; }
+.overflow-x-hidden { overflow-x: hidden; }
+.overflow-y-hidden { overflow-y: hidden; }
+
+/* Object Fit & Position */
+.object-contain { object-fit: contain; }
+.object-cover { object-fit: cover; }
+.object-fill { object-fit: fill; }
+.object-none { object-fit: none; }
+.object-scale-down { object-fit: scale-down; }
+.object-center { object-position: center; }
+.object-top { object-position: top; }
+.object-bottom { object-position: bottom; }
+.object-left { object-position: left; }
+.object-right { object-position: right; }
+
+/* Floats & Clear */
+.float-left { float: left; }
+.float-right { float: right; }
+.float-none { float: none; }
+.clear-left { clear: left; }
+.clear-right { clear: right; }
+.clear-both { clear: both; }
+.clear-none { clear: none; }
+
+/* Visibility & Isolation */
+.visible { visibility: visible; }
+.invisible { visibility: hidden; }
+.isolate { isolation: isolate; }
+.isolation-auto { isolation: auto; }
+
+/* Vertical Alignment */
+.align-baseline { vertical-align: baseline; }
+.align-top { vertical-align: top; }
+.align-middle { vertical-align: middle; }
+.align-bottom { vertical-align: bottom; }
+.align-text-top { vertical-align: text-top; }
+.align-text-bottom { vertical-align: text-bottom; }
+.align-sub { vertical-align: sub; }
+.align-super { vertical-align: super; }
+
+/* Accessibility */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+.not-sr-only {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* Appearance */
+.appearance-none {
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* Container */
+.container {
+    width: 100%;
+}
+@media (min-width: 640px) { .container { max-width: 640px; } }
+@media (min-width: 768px) { .container { max-width: 768px; } }
+@media (min-width: 1024px) { .container { max-width: 1024px; } }
+@media (min-width: 1280px) { .container { max-width: 1280px; } }
+@media (min-width: 1536px) { .container { max-width: 1536px; } }
+

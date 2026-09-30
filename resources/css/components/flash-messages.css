@@ -1,8 +1,0 @@
-/**
- * Component: Flash Messages & Session Alerts
- * View Mirror: resources/views/components/flash-messages.blade.php
- */
-
-.flash-alert {
-    animation: alertSlideIn 200ms ease-out forwards;
-}

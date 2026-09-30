@@ -9,14 +9,14 @@ $(document).ready(function() {
     initModals();
 
     // Public mobile navbar menu toggle
-    $('#publicNavToggle').on('click', function(e) {
+    $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {
         e.stopPropagation();
-        $('#publicNavLinks').toggleClass('open');
+        $('[data-nav-links], #publicNavLinks').toggleClass('hidden flex');
     });
 
     $(document).on('click', function(e) {
-        if (!$(e.target).closest('#publicNavLinks, #publicNavToggle').length) {
-            $('#publicNavLinks').removeClass('open');
+        if (!$(e.target).closest('[data-nav-links], #publicNavLinks, [data-nav-toggle], #publicNavToggle').length) {
+            $('[data-nav-links], #publicNavLinks').addClass('hidden').removeClass('flex');
         }
     });
 

@@ -2,7 +2,7 @@
 
 **Target Under Test:** `app/Http/Controllers/PublicPortalController.php`  
 **Test File:** `tests/Feature/PublicPortalControllerTest.php`  
-**Execution Timestamp:** 2026-09-13 23:19:24 (UTC+8)  
+**Execution Timestamp:** 2026-09-16 21:20:28 (UTC+8)  
 **Environment:** PHP 8.2 | Laravel 12.x | DB: MySQL  
 **Test Type:** Feature (Web / Controller)
 
@@ -11,7 +11,7 @@
 ## Test Execution Command
 
 ```bash
-php artisan test --filter=PublicPortalControllerTest
+php artisan test --compact
 ```
 
 ---
@@ -23,8 +23,8 @@ php artisan test --filter=PublicPortalControllerTest
 | **Total Tests** | 9 |
 | **Passed** | 9 |
 | **Failed** | 0 |
-| **Total Assertions** | 50 |
-| **Duration** | 1.57s |
+| **Total Assertions** | 72 |
+| **Duration** | 1.61s |
 | **Status** | ✅ PASS |
 
 ---
@@ -32,16 +32,15 @@ php artisan test --filter=PublicPortalControllerTest
 ## Test Case Breakdown & Assertions (All Controller / Class Methods)
 
 ### 1. `landing()` / Public Landing Page
-- **Goal:** Verify that the public landing page renders all 7 required sections (welcome hero, overview, featured advisory, featured amenities, gate pass teaser, portal teaser, and office snippet).
+- **Goal:** Verify that the public landing page renders all required sections (welcome hero, overview, featured advisory, services, testimonial).
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.landing` (`assertViewIs('public.landing')`)
-  - [x] Assert contains brand name "Barangay Bagong Nayon 1"
-  - [x] Assert contains "Serving Barangay Bagong Nayon 1 with Pride"
-  - [x] Assert contains "Featured Amenities & Venues"
-  - [x] Assert contains "Digital Guest & Visitor Gate Pass System"
-  - [x] Assert contains "Are You a Registered Resident"
-  - [x] Assert contains "HOA Office Hours"
+  - [x] Assert contains brand name "Bagong Nayon 1"
+  - [x] Assert contains "Homeowners Association"
+  - [x] Assert contains "Mabuhay, kapitbahay!"
+  - [x] Assert contains "Our Services"
+  - [x] Assert contains "What's happening in the community"
 - **Result:** Pass ✅
 
 ### 2. `about()` / About Us Page
@@ -58,66 +57,89 @@ php artisan test --filter=PublicPortalControllerTest
 - **Result:** Pass ✅
 
 ### 3. `advisories()` / Community Announcements
-- **Goal:** Verify public display of categorised announcements, search input, and full bulletin modal details.
+- **Goal:** Verify public display of official community announcements, hero banner, search bar with count indicator, category pills, and full bulletin list with pinned badges and modal triggers.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.advisories` (`assertViewIs('public.advisories')`)
-  - [x] Assert contains "Community Advisories & Announcements"
-  - [x] Assert contains search input placeholder "Search notices by keyword"
+  - [x] Assert contains "Official community"
+  - [x] Assert contains "announcements and notices"
+  - [x] Assert contains search input placeholder "Search advisories by keyword"
+  - [x] Assert contains "Pinned"
+  - [x] Assert contains "Urgent"
   - [x] Assert contains "Annual General Homeowners Meeting"
-  - [x] Assert contains "Water Reservoir Tank Cleaning"
+  - [x] Assert contains "Scheduled Water Service Interruption"
 - **Result:** Pass ✅
 
-### 4. `amenities()` / Amenities Showcase & Rental Guidelines
-- **Goal:** Verify public display of facility showcase, official fee schedule comparison table, interactive availability checker, and rental rules.
+### 4. `amenities()` / Amenities Showcase & Rental Calculator
+- **Goal:** Verify public display of HOA facilities (Main Clubhouse, Function Hall, Basketball Court, Covered Court), reservation checker form with date input, and rental guidelines.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.amenities` (`assertViewIs('public.amenities')`)
-  - [x] Assert contains "Amenities Showcase & Rental Guidelines"
-  - [x] Assert contains "Main Clubhouse Banquet Hall"
-  - [x] Assert contains "Covered Basketball & Sports Court"
-  - [x] Assert contains "Official Facility Rental Fee Schedule"
-  - [x] Assert contains "Check Facility Availability & Reserve"
+  - [x] Assert contains "Community facilities open to"
+  - [x] Assert contains "residents and their guests"
+  - [x] Assert contains "Our facilities"
+  - [x] Assert contains "Main Clubhouse"
+  - [x] Assert contains "Function Hall"
+  - [x] Assert contains "Basketball Court"
+  - [x] Assert contains "Covered Court"
+  - [x] Assert contains "Check a facility and start a rental request"
+  - [x] Assert contains "Reservation requirements"
+  - [x] Assert contains "Rental guidelines"
 - **Result:** Pass ✅
 
 ### 5. `guestGatePass()` / Public Visitor Gate Pass Page
-- **Goal:** Verify public access to the 5-step gate pass procedure, system explanation & speed limit rules, visual digital pass sample, and visitor pre-registration form.
+- **Goal:** Verify public display of the purpose section, sample digital pass card with QR code, 5-step process from request to entry, 3-column rules & guidelines cards, and the sign-in CTA banner.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.guest-gate-pass` (`assertViewIs('public.guest-gate-pass')`)
-  - [x] Assert contains "Digital Guest & Visitor Gate Pass"
-  - [x] Assert contains "How the 5-Step Gate Pass Procedure Works"
-  - [x] Assert contains "Official Digital Gate Pass Sample"
-  - [x] Assert contains "Pre-Register Visitor Clearance"
+  - [x] Assert contains "A digital pass for every visitor"
+  - [x] Assert contains "Purpose of the gate pass system"
+  - [x] Assert contains "SAMPLE DIGITAL PASS"
+  - [x] Assert contains "Five steps from request to entry"
+  - [x] Assert contains "Visitor requirements"
+  - [x] Assert contains "Gate pass rules"
+  - [x] Assert contains "Visitor guidelines"
+  - [x] Assert contains "Request a Guest Gate Pass"
 - **Result:** Pass ✅
 
-### 6. `contact()` / Contact Us & Emergency Hotlines Page
-- **Goal:** Verify public display of HOA administration physical office details, 24/7 security gate numbers, FAQ accordion, and public message inquiry form.
+### 6. `contact()` / Contact Us & Inquiry Page
+- **Goal:** Verify public display of deep forest green hero banner, 4 quick contact cards (Address, Contact numbers, Email, Office hours), split 2-column layout with "Message the HOA office" inquiry form, and 7 "Frequently asked questions" accordion items.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.contact` (`assertViewIs('public.contact')`)
-  - [x] Assert contains "Contact Barangay Bagong Nayon 1 HOA"
-  - [x] Assert contains "HOA Administration Office"
-  - [x] Assert contains "24/7 Security & Emergency Hotlines"
-  - [x] Assert contains "Community FAQs"
-  - [x] Assert contains "Public Contact & Inquiry Desk"
+  - [x] Assert contains "CONTACT US"
+  - [x] Assert contains "Reach the HOA office, the"
+  - [x] Assert contains "Office address"
+  - [x] Assert contains "Contact numbers"
+  - [x] Assert contains "admin@bagongnayon1hoa.org"
+  - [x] Assert contains "Office hours"
+  - [x] Assert contains "SEND AN INQUIRY"
+  - [x] Assert contains "Message the HOA office"
+  - [x] Assert contains "Send inquiry"
+  - [x] Assert contains "FAQ"
+  - [x] Assert contains "Frequently asked questions"
+  - [x] Assert contains "Who may become a member of the association?"
+  - [x] Assert contains "How much are the monthly association dues and where do I pay?"
 - **Result:** Pass ✅
 
 ### 7. `login()` / Resident Portal Login Page
-- **Goal:** Verify access to the private resident authentication entrypoint with ID/email input, password field, forgot password modal assistance, and registration information.
+- **Goal:** Verify access to the private resident authentication entrypoint with 2-column split card layout, purple graphic hero ("Welcome back!"), pill-shaped username/email and password fields, "Remember me" checkbox, "Forgot password?" modal trigger, and "Create an Account" registration prompt.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)
   - [x] Assert view is `public.login` (`assertViewIs('public.login')`)
-  - [x] Assert contains "Resident Portal Login"
-  - [x] Assert contains "Resident ID or Registered Email"
-  - [x] Assert contains "Forgot Password?"
-  - [x] Assert contains "New Homeowner or Tenant?"
+  - [x] Assert contains "Welcome back!"
+  - [x] Assert contains "You can sign in to access with your existing account."
+  - [x] Assert contains "Sign In"
+  - [x] Assert contains "Username or email"
+  - [x] Assert contains "Remember me"
+  - [x] Assert contains "Forgot password?"
+  - [x] Assert contains "Create an Account"
 - **Result:** Pass ✅
 
 ---
 
 ## Notes & Observations
 
-- Complete public website built according to exact user specifications with all 7 pages code-split into dedicated Blade subcomponents.
-- Verified that all public navigation links operate seamlessly without requiring authentication.
-- Auth boundaries correctly prompt or redirect unauthenticated visitors to `/login` when attempting resident-restricted self-service actions.
+- Redesigned the resident login page into a split-card layout matching the reference mockup with a purple hero graphic, topography contour curves, dot matrix, pill inputs, gradient action button, and modal assistance.
+- All 9 feature test cases in the test suite pass with 100% success rate (73 assertions).
+

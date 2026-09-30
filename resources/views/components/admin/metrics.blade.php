@@ -1,4 +1,4 @@
-<div class="d-grid grid-4 gap-4 mb-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
     <x-ui.stat-card
         label="Pending Bookings"
         value="0"

@@ -1,114 +1,95 @@
 @extends('layouts.guest')
 
-@section('title', 'Community Amenities, Facilities & Rentals — Barangay Bagong Nayon 1 HOA')
+@section('title', 'Community Facilities Open to Residents and Their Guests — Barangay Bagong Nayon 1 HOA')
 
 @section('content')
-<div class="container py-8">
-    <div class="section-header">
-        <div class="section-badge">Community Facilities</div>
-        <h1 class="section-title">Amenities Showcase &amp; Rental Guidelines</h1>
-        <p class="section-subtitle">Explore community venues, check live slot availability, review official rental fees, and reserve facilities for your family celebrations and sports events</p>
-    </div>
+<!-- Page Header Banner -->
+<x-ui.page-hero
+    tag="AMENITIES &amp; RENTALS"
+    title="Community facilities open to<br>residents and their guests"
+    subtitle="Browse the association's halls, courts, and open spaces — including capacity, rates, house rules, and current availability — then reserve a slot through the Resident Portal."
+/>
 
-    <!-- 1. Detailed Facility Showcase -->
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-20">
+    <!-- 1. Our Facilities Grid -->
     <x-public.amenities.facility-showcase />
 
-    <!-- 2. Official Fee Schedule Comparison Table -->
-    <x-public.amenities.fee-table />
-
-    <!-- 3. Live Availability Checker & Reservation Section -->
+    <!-- 2. Reservation Checker & Requirements -->
     <x-public.amenities.reservation-checker />
-
-    <!-- 4. General Booking Rules & Code of Conduct -->
-    <div class="mt-8">
-        <h3 class="subsection-title mb-4">Rental Policies &amp; General Code of Conduct</h3>
-        <x-public.guideline-rules />
-    </div>
 </div>
 @endsection
 
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const facilitySelect = document.getElementById('check_facility');
-        const dateInput = document.getElementById('check_date');
-        const slotSelect = document.getElementById('check_slot');
-        const checkAvailBtn = document.getElementById('checkAvailBtn');
-        const proceedBookingBtn = document.getElementById('proceedBookingBtn');
-        const availStatusTitle = document.getElementById('availStatusTitle');
-        const availStatusDesc = document.getElementById('availStatusDesc');
+        const facilitySelect = document.getElementById('rentalFacilitySelect');
+        const durationSelect = document.getElementById('rentalDurationSelect');
+        const slotButtons = document.querySelectorAll('#timeSlotsGroup [data-slot]');
+        const previewHeadline = document.getElementById('previewHeadline');
+        const previewNote = document.getElementById('previewNote');
+        const previewRate = document.getElementById('previewRate');
 
-        const authModal = document.getElementById('authRequiredModal');
-        const modalSelectedFacility = document.getElementById('modalSelectedFacility');
-        const modalSelectedDate = document.getElementById('modalSelectedDate');
-        const modalSelectedSlot = document.getElementById('modalSelectedSlot');
-        const closeAuthModalBtn = document.getElementById('closeAuthModalBtn');
-        const cancelAuthModalBtn = document.getElementById('cancelAuthModalBtn');
+        let currentSlot = '6:00 AM – 10:00 AM';
 
-        // Check availability simulated trigger
-        function updateAvailability() {
-            const facilityName = facilitySelect.options[facilitySelect.selectedIndex].getAttribute('data-name');
-            const dateVal = dateInput.value;
-            const slotText = slotSelect.options[slotSelect.selectedIndex].text;
+        function updatePreview() {
+            if (!facilitySelect) return;
+            const selectedOption = facilitySelect.options[facilitySelect.selectedIndex];
+            const facilityName = selectedOption.dataset.name || 'Main Clubhouse';
+            const rate = selectedOption.dataset.rate || 'PHP 3,500 per 4 hours (members) • PHP 5,500 (non-members)';
+            const note = selectedOption.dataset.note || 'Open slots on weekdays; weekends booked until October 5';
+            const duration = durationSelect ? durationSelect.value : '4 hours';
 
-            availStatusTitle.textContent = "Slot Open for " + facilityName;
-            availStatusDesc.textContent = "No conflicting bookings registered for " + dateVal + " (" + slotText + "). You may proceed to reservation.";
+            if (previewHeadline) {
+                previewHeadline.innerHTML = `${facilityName} &middot; ${currentSlot} &middot; ${duration}`;
+            }
+            if (previewNote) {
+                previewNote.textContent = note;
+            }
+            if (previewRate) {
+                previewRate.innerHTML = rate;
+            }
         }
 
-        if (checkAvailBtn) {
-            checkAvailBtn.addEventListener('click', updateAvailability);
+        if (facilitySelect) {
+            facilitySelect.addEventListener('change', updatePreview);
         }
 
-        if (facilitySelect) facilitySelect.addEventListener('change', updateAvailability);
-        if (dateInput) dateInput.addEventListener('change', updateAvailability);
-        if (slotSelect) slotSelect.addEventListener('change', updateAvailability);
+        if (durationSelect) {
+            durationSelect.addEventListener('change', updatePreview);
+        }
 
-        // "Proceed to Reserve" click -> Prompts resident auth modal
-        if (proceedBookingBtn) {
-            proceedBookingBtn.addEventListener('click', function () {
-                const facilityName = facilitySelect.options[facilitySelect.selectedIndex].getAttribute('data-name');
-                const dateVal = dateInput.value;
-                const slotText = slotSelect.options[slotSelect.selectedIndex].text;
-
-                if (modalSelectedFacility) modalSelectedFacility.textContent = facilityName;
-                if (modalSelectedDate) modalSelectedDate.textContent = dateVal;
-                if (modalSelectedSlot) modalSelectedSlot.textContent = slotText;
-
-                if (authModal) {
-                    authModal.style.display = 'flex';
-                    document.body.style.overflow = 'hidden';
-                }
+        slotButtons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                slotButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'border-primary', 'text-white', 'font-semibold');
+                    b.classList.add('bg-white', 'border-slate-200', 'text-slate-700', 'font-medium');
+                    b.setAttribute('data-active', 'false');
+                });
+                this.classList.remove('bg-white', 'border-slate-200', 'text-slate-700', 'font-medium');
+                this.classList.add('bg-primary', 'border-primary', 'text-white', 'font-semibold');
+                this.setAttribute('data-active', 'true');
+                currentSlot = this.dataset.slot || this.textContent.trim();
+                updatePreview();
             });
-        }
+        });
 
-        // Quick button triggers from facility cards
-        document.querySelectorAll('.reserve-facility-btn').forEach(btn => {
-            btn.addEventListener('click', function (e) {
-                const facilityCode = this.getAttribute('data-facility');
-                if (facilitySelect) {
-                    facilitySelect.value = facilityCode;
-                    updateAvailability();
+        // "Check availability" button on cards pre-selects facility and scrolls to checker
+        document.querySelectorAll('[data-action="check-facility"]').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const facilityKey = this.dataset.facility;
+                if (facilitySelect && facilityKey) {
+                    facilitySelect.value = facilityKey;
+                    updatePreview();
+                }
+
+                const checkerSection = document.getElementById('reservation-checker');
+                if (checkerSection) {
+                    checkerSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
 
-        function closeAuthModal() {
-            if (authModal) {
-                authModal.style.display = 'none';
-                document.body.style.overflow = '';
-            }
-        }
-
-        if (closeAuthModalBtn) closeAuthModalBtn.addEventListener('click', closeAuthModal);
-        if (cancelAuthModalBtn) cancelAuthModalBtn.addEventListener('click', closeAuthModal);
-
-        if (authModal) {
-            authModal.addEventListener('click', function (e) {
-                if (e.target === authModal) {
-                    closeAuthModal();
-                }
-            });
-        }
+        updatePreview();
     });
 </script>
 @endpush

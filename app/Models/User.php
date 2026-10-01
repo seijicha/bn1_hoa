@@ -13,6 +13,14 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLE_ADMIN = 'admin';
+
+    public const ROLE_STAFF = 'staff';
+
+    public const ROLE_GUARD = 'guard';
+
+    public const ROLE_RESIDENT = 'resident';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -20,7 +28,14 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
+        'mobile_number',
+        'role',
+        'is_active',
+        'last_login_at',
+        'last_login_ip',
+        'household_id',
         'password',
     ];
 
@@ -43,7 +58,81 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
+            'is_active' => 'boolean',
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * Determine if the user has a specific role or one of the given roles.
+     *
+     * @param  string|array<int, string>  $roles
+     */
+    public function hasRole(string|array $roles): bool
+    {
+        if (is_array($roles)) {
+            return in_array($this->role, $roles, true);
+        }
+
+        return $this->role === $roles;
+    }
+
+    /**
+     * Determine if the user has any of the given roles.
+     *
+     * @param  array<int, string>  $roles
+     */
+    public function hasAnyRole(array $roles): bool
+    {
+        return in_array($this->role, $roles, true);
+    }
+
+    /**
+     * Determine if the user possesses administrative privileges.
+     */
+    public function isAdmin(): bool
+    {
+        return in_array($this->role, [
+            self::ROLE_ADMIN,
+            self::ROLE_STAFF,
+        ], true);
+    }
+
+    /**
+     * Determine if the user is HOA Staff.
+     */
+    public function isStaff(): bool
+    {
+        return $this->role === self::ROLE_STAFF;
+    }
+
+    /**
+     * Determine if the user is a Security Guard at the gate/kiosk.
+     */
+    public function isGuard(): bool
+    {
+        return $this->role === self::ROLE_GUARD;
+    }
+
+    /**
+     * Determine if the user is a Homeowner or Resident.
+     */
+    public function isResident(): bool
+    {
+        return $this->role === self::ROLE_RESIDENT;
+    }
+
+    /**
+     * Get a human-readable title for the user's assigned role.
+     */
+    public function roleLabel(): string
+    {
+        return match ($this->role) {
+            self::ROLE_ADMIN => 'Administrator',
+            self::ROLE_STAFF => 'HOA Staff',
+            self::ROLE_GUARD => 'Security Guard',
+            default => 'Resident',
+        };
     }
 }

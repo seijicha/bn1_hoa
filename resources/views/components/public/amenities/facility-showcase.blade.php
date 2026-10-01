@@ -1,10 +1,10 @@
-<section class="mt-14 mb-18">
-    <div class="mb-8">
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-2 tracking-tight">Our facilities</h2>
-        <p class="text-sm sm:text-base text-slate-500 m-0">Rates shown are per four-hour block. Member rates apply to homeowners in good standing.</p>
+<section class="mb-20 sm:mb-24">
+    <div class="mb-10 sm:mb-12">
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mb-3.5 tracking-tight leading-snug">Our facilities</h2>
+        <p class="text-sm sm:text-base text-slate-600 m-0 leading-relaxed max-w-3xl">Rates shown are per four-hour block. Member rates apply to homeowners in good standing.</p>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <!-- Facility 1: Main Clubhouse -->
         <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-clubhouse">
             <div class="flex items-center justify-between mb-3 flex-wrap gap-2">

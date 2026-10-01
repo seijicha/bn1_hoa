@@ -111,6 +111,10 @@
 .max-w-screen-lg { max-width: 1024px; }
 .max-w-screen-xl { max-width: 1280px; }
 .max-w-screen-2xl { max-width: 1536px; }
+.max-w-screen-3xl { max-width: 1920px; }
+.max-w-screen-desktop { max-width: 1980px; }
+.max-w-8xl { max-width: 90rem; }
+.max-w-9xl { max-width: 120rem; }
 
 /* ==========================================================================
    Height Utilities

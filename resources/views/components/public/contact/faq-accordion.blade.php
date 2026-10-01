@@ -1,4 +1,4 @@
-<div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 shadow-sm" id="community-faqs">
+<div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm" id="community-faqs">
     <div class="mb-5">
         <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">FAQ</div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 leading-tight">Frequently asked questions</h2>

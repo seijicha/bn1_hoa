@@ -1,10 +1,10 @@
-<section class="mb-20" id="reservation-checker">
+<section class="mb-20 pt-16 sm:pt-20 border-t border-slate-200" id="reservation-checker">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <!-- Left: Interactive Reservation Form Card -->
         <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm">
             <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">RESERVATION</div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-2.5 leading-snug">Check a facility and start a rental request</h2>
-            <p class="text-sm text-slate-500 leading-relaxed mb-7">
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3.5 leading-snug">Check a facility and start a rental request</h2>
+            <p class="text-sm text-slate-500 leading-relaxed mb-8">
                 Browsing availability is open to everyone. Submitting a reservation requires a verified resident account.
             </p>
 

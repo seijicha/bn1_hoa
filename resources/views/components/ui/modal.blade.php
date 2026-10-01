@@ -13,10 +13,10 @@
 @endphp
 
 <div id="{{ $id }}" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 transition duration-200" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-title" aria-hidden="true" data-modal data-modal-backdrop>
-    <div class="bg-white rounded-xl shadow-xl w-full {{ $sizeClasses }} max-h-full flex flex-col overflow-hidden transition duration-200" role="document" data-modal-dialog>
+    <div class="bg-white rounded-2xl shadow-xl w-full {{ $sizeClasses }} max-h-full flex flex-col overflow-hidden transition duration-200" role="document" data-modal-dialog>
         <div class="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between" data-modal-header>
             <h5 class="text-xl font-bold text-primary m-0" id="{{ $id }}-title" data-modal-title>{{ $title }}</h5>
-            <button type="button" class="bg-transparent border-0 text-slate-400 hover:text-slate-700 cursor-pointer p-1 rounded-sm leading-none transition duration-150" data-modal-close aria-label="Close">
+            <button type="button" class="bg-transparent border-0 text-slate-400 hover:text-slate-700 cursor-pointer p-1.5 rounded-md leading-none transition duration-150" data-modal-close aria-label="Close">
                 <x-ui.icon name="x" :size="18" />
             </button>
         </div>

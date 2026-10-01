@@ -8,7 +8,7 @@
    ========================================================================== */
 
 /* All Sides */
-.p-0 { padding: 0px !important; }
+.p-0 { padding: 0px; }
 .p-0\.5 { padding: 0.125rem; }
 .p-1 { padding: 0.25rem; }
 .p-1\.5 { padding: 0.375rem; }
@@ -82,6 +82,7 @@
 .pt-2 { padding-top: 0.5rem; }
 .pt-2\.5 { padding-top: 0.625rem; }
 .pt-3 { padding-top: 0.75rem; }
+.pt-3\.5 { padding-top: 0.875rem; }
 .pt-4 { padding-top: 1rem; }
 .pt-5 { padding-top: 1.25rem; }
 .pt-6 { padding-top: 1.5rem; }
@@ -101,6 +102,7 @@
 .pr-2 { padding-right: 0.5rem; }
 .pr-2\.5 { padding-right: 0.625rem; }
 .pr-3 { padding-right: 0.75rem; }
+.pr-3\.5 { padding-right: 0.875rem; }
 .pr-4 { padding-right: 1rem; }
 .pr-5 { padding-right: 1.25rem; }
 .pr-6 { padding-right: 1.5rem; }
@@ -108,6 +110,11 @@
 .pr-10 { padding-right: 2.5rem; }
 .pr-12 { padding-right: 3rem; }
 .pr-16 { padding-right: 4rem; }
+.pr-20 { padding-right: 5rem; }
+.pr-24 { padding-right: 6rem; }
+.pr-28 { padding-right: 7rem; }
+.pr-32 { padding-right: 8rem; }
+.pr-36 { padding-right: 9rem; }
 
 /* Bottom Padding (pb) */
 .pb-0 { padding-bottom: 0px; }
@@ -117,6 +124,7 @@
 .pb-2 { padding-bottom: 0.5rem; }
 .pb-2\.5 { padding-bottom: 0.625rem; }
 .pb-3 { padding-bottom: 0.75rem; }
+.pb-3\.5 { padding-bottom: 0.875rem; }
 .pb-4 { padding-bottom: 1rem; }
 .pb-5 { padding-bottom: 1.25rem; }
 .pb-6 { padding-bottom: 1.5rem; }
@@ -136,6 +144,7 @@
 .pl-2 { padding-left: 0.5rem; }
 .pl-2\.5 { padding-left: 0.625rem; }
 .pl-3 { padding-left: 0.75rem; }
+.pl-3\.5 { padding-left: 0.875rem; }
 .pl-4 { padding-left: 1rem; }
 .pl-5 { padding-left: 1.25rem; }
 .pl-6 { padding-left: 1.5rem; }
@@ -144,13 +153,18 @@
 .pl-10 { padding-left: 2.5rem; }
 .pl-12 { padding-left: 3rem; }
 .pl-16 { padding-left: 4rem; }
+.pl-20 { padding-left: 5rem; }
+.pl-24 { padding-left: 6rem; }
+.pl-28 { padding-left: 7rem; }
+.pl-32 { padding-left: 8rem; }
+.pl-36 { padding-left: 9rem; }
 
 /* ==========================================================================
    Margin Utilities
    ========================================================================== */
 
 /* All Sides */
-.m-0 { margin: 0px !important; }
+.m-0 { margin: 0px; }
 .m-0\.5 { margin: 0.125rem; }
 .m-1 { margin: 0.25rem; }
 .m-1\.5 { margin: 0.375rem; }
@@ -203,7 +217,11 @@
 .my-8 { margin-top: 2rem; margin-bottom: 2rem; }
 .my-10 { margin-top: 2.5rem; margin-bottom: 2.5rem; }
 .my-12 { margin-top: 3rem; margin-bottom: 3rem; }
+.my-14 { margin-top: 3.5rem; margin-bottom: 3.5rem; }
 .my-16 { margin-top: 4rem; margin-bottom: 4rem; }
+.my-18 { margin-top: 4.5rem; margin-bottom: 4.5rem; }
+.my-20 { margin-top: 5rem; margin-bottom: 5rem; }
+.my-24 { margin-top: 6rem; margin-bottom: 6rem; }
 .my-auto { margin-top: auto; margin-bottom: auto; }
 
 /* Top Margin (mt) */
@@ -222,7 +240,9 @@
 .mt-8 { margin-top: 2rem; }
 .mt-10 { margin-top: 2.5rem; }
 .mt-12 { margin-top: 3rem; }
+.mt-14 { margin-top: 3.5rem; }
 .mt-16 { margin-top: 4rem; }
+.mt-18 { margin-top: 4.5rem; }
 .mt-20 { margin-top: 5rem; }
 .mt-24 { margin-top: 6rem; }
 .mt-auto { margin-top: auto; }
@@ -235,6 +255,7 @@
 .mr-2 { margin-right: 0.5rem; }
 .mr-2\.5 { margin-right: 0.625rem; }
 .mr-3 { margin-right: 0.75rem; }
+.mr-3\.5 { margin-right: 0.875rem; }
 .mr-4 { margin-right: 1rem; }
 .mr-5 { margin-right: 1.25rem; }
 .mr-6 { margin-right: 1.5rem; }
@@ -259,9 +280,13 @@
 .mb-8 { margin-bottom: 2rem; }
 .mb-10 { margin-bottom: 2.5rem; }
 .mb-12 { margin-bottom: 3rem; }
+.mb-14 { margin-bottom: 3.5rem; }
 .mb-16 { margin-bottom: 4rem; }
+.mb-18 { margin-bottom: 4.5rem; }
 .mb-20 { margin-bottom: 5rem; }
 .mb-24 { margin-bottom: 6rem; }
+.mb-28 { margin-bottom: 7rem; }
+.mb-32 { margin-bottom: 8rem; }
 .mb-auto { margin-bottom: auto; }
 
 /* Left Margin (ml) */
@@ -272,6 +297,7 @@
 .ml-2 { margin-left: 0.5rem; }
 .ml-2\.5 { margin-left: 0.625rem; }
 .ml-3 { margin-left: 0.75rem; }
+.ml-3\.5 { margin-left: 0.875rem; }
 .ml-4 { margin-left: 1rem; }
 .ml-5 { margin-left: 1.25rem; }
 .ml-6 { margin-left: 1.5rem; }

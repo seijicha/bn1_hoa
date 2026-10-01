@@ -81,6 +81,17 @@ textarea {
     padding: 0;
 }
 
+input:focus,
+input:focus-visible,
+button:focus,
+button:focus-visible,
+select:focus,
+select:focus-visible,
+textarea:focus,
+textarea:focus-visible {
+    outline: none;
+}
+
 /* 9. Reset button and select controls. */
 button,
 select {

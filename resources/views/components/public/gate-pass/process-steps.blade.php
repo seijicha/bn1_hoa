@@ -1,4 +1,4 @@
-<section class="bg-primary py-20 lg:py-24 text-white border-y border-white/10 mb-20">
+<section class="bg-primary py-20 lg:py-24 text-white border-y border-white/10">
     <div class="container mx-auto px-4">
         <div class="text-center mb-16">
             <div class="text-xs font-bold text-accent uppercase tracking-widest mb-3">HOW IT WORKS</div>

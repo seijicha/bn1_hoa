@@ -2,13 +2,13 @@
     <!-- Left Full-Height Image Layer with Warm Amber Overlay (Alternating picture to left side) -->
     <div class="relative lg:absolute lg:inset-y-0 lg:left-0 w-full lg:w-7/12 h-80 sm:h-96 lg:h-full z-0 overflow-hidden">
         <img src="{{ asset('history-bg.jpg') }}" alt="Bagong Nayon 1 Community Homes" class="w-full h-full object-cover object-center" loading="lazy">
-        <div class="absolute inset-0 bg-amber-600/90 flex items-center justify-center lg:justify-start p-6 lg:pl-16 z-10">
-            <div class="max-w-xs text-white text-center flex flex-col items-center">
+        <div class="absolute inset-0 bg-amber-600/90 flex items-center justify-center p-6 z-10">
+            <div class="max-w-sm text-white text-center flex flex-col items-center">
                 <h3 class="font-serif text-2xl md:text-3xl font-bold text-white leading-tight mb-5">
                     We&rsquo;re ready to help.<br>
                     Contact us today.
                 </h3>
-                <a href="{{ route('public.contact') }}" class="inline-flex items-center gap-2 border-2 border-white bg-transparent hover:bg-white text-white hover:text-accent-hover font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg mb-4 transition duration-150">
+                <a href="{{ route('public.contact') }}" class="inline-flex items-center justify-center gap-2 border-2 border-white bg-transparent hover:bg-white text-white hover:text-accent-hover font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg mb-4 transition duration-150">
                     <span>Contact the HOA Office</span>
                     <x-ui.icon name="arrow-right" :size="14" />
                 </a>

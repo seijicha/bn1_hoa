@@ -1,4 +1,4 @@
-<section class="mb-20">
+<section class="mb-12 sm:mb-16">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
         <!-- Card 1: Visitor Requirements -->
         <div class="bg-white border border-slate-200 rounded-2xl p-7 md:p-8 shadow-sm flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300">

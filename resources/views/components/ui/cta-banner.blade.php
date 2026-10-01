@@ -15,7 +15,7 @@
     $descColor = $variant === 'subtle' ? 'text-slate-600' : 'text-slate-200';
 @endphp
 
-<div {{ $attributes->merge(['class' => "rounded-xl p-8 md:p-12 my-12 shadow-lg {$bannerTheme}"]) }} data-cta-banner>
+<div {{ $attributes->merge(['class' => "rounded-2xl p-8 md:p-12 my-12 shadow-lg {$bannerTheme}"]) }} data-cta-banner>
     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
         <div class="flex-1">
             @if ($title)

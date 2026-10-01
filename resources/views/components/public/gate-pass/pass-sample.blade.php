@@ -1,4 +1,4 @@
-<section class="mt-14 mb-20">
+<section class="mb-0">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
         <!-- Left: What It Is & Purpose -->
         <div class="flex flex-col">

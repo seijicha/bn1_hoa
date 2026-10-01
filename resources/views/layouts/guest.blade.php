@@ -20,20 +20,22 @@
     @stack('styles')
 </head>
 
-<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 antialiased font-sans">
-    <!-- Public Header Navigation -->
-    <x-layout.guest-navbar />
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased font-sans">
+    <div class="w-full max-w-screen-desktop mx-auto">
+        <!-- Public Header Navigation -->
+        <x-layout.guest-navbar />
 
-    <!-- Main Content -->
-    <main class="flex-1">
-        <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-            @include('components.flash-messages')
-        </div>
-        @yield('content')
-    </main>
+        <!-- Main Content -->
+        <main>
+            <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
+                @include('components.flash-messages')
+            </div>
+            @yield('content')
+        </main>
 
-    <!-- Public Footer -->
-    <x-layout.footer />
+        <!-- Public Footer -->
+        <x-layout.footer />
+    </div>
 
     @stack('scripts')
 </body>

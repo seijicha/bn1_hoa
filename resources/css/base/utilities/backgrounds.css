@@ -43,12 +43,28 @@
 /* Background Opacity Modifiers */
 .bg-black\/15 { background-color: rgba(0, 0, 0, 0.15); }
 .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+.bg-slate-900\/80 { background-color: rgba(15, 23, 42, 0.8); }
+.bg-slate-900\/90 { background-color: rgba(15, 23, 42, 0.9); }
+.bg-slate-950\/60 { background-color: rgba(2, 6, 23, 0.6); }
 .bg-slate-950\/75 { background-color: rgba(2, 6, 23, 0.75); }
+.bg-slate-950\/80 { background-color: rgba(2, 6, 23, 0.8); }
+.bg-slate-950\/90 { background-color: rgba(2, 6, 23, 0.9); }
+.bg-slate-800\/60 { background-color: rgba(30, 41, 59, 0.6); }
+.bg-slate-800\/80 { background-color: rgba(30, 41, 59, 0.8); }
+.bg-slate-800\/90 { background-color: rgba(30, 41, 59, 0.9); }
 .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
 .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
 .bg-white\/85 { background-color: rgba(255, 255, 255, 0.85); }
 .bg-primary\/80 { background-color: rgba(15, 118, 74, 0.8); }
 .bg-amber-600\/90 { background-color: rgba(217, 119, 6, 0.9); }
+.bg-emerald-950\/80 { background-color: rgba(2, 44, 34, 0.8); }
+.bg-emerald-950\/70 { background-color: rgba(2, 44, 34, 0.7); }
+.bg-emerald-900\/60 { background-color: rgba(6, 78, 59, 0.6); }
+.bg-amber-950\/80 { background-color: rgba(69, 26, 3, 0.8); }
+.bg-blue-950\/80 { background-color: rgba(23, 37, 84, 0.8); }
+.bg-purple-950\/80 { background-color: rgba(59, 7, 100, 0.8); }
+.bg-teal-950\/80 { background-color: rgba(4, 47, 46, 0.8); }
+.bg-red-950\/80 { background-color: rgba(69, 10, 10, 0.8); }
 
 /* Tailwind Emerald Scale */
 .bg-emerald-50 { background-color: #ecfdf5; }
@@ -101,6 +117,32 @@
 .bg-blue-800 { background-color: #1e40af; }
 .bg-blue-900 { background-color: #1e3a8a; }
 .bg-blue-950 { background-color: #172554; }
+
+/* Tailwind Purple Scale */
+.bg-purple-50 { background-color: #faf5ff; }
+.bg-purple-100 { background-color: #f3e8ff; }
+.bg-purple-200 { background-color: #e9d5ff; }
+.bg-purple-300 { background-color: #d8b4fe; }
+.bg-purple-400 { background-color: #c084fc; }
+.bg-purple-500 { background-color: #a855f7; }
+.bg-purple-600 { background-color: #9333ea; }
+.bg-purple-700 { background-color: #7e22ce; }
+.bg-purple-800 { background-color: #6b21a8; }
+.bg-purple-900 { background-color: #581c87; }
+.bg-purple-950 { background-color: #3b0764; }
+
+/* Tailwind Teal Scale */
+.bg-teal-50 { background-color: #f0fdfa; }
+.bg-teal-100 { background-color: #ccfbf1; }
+.bg-teal-200 { background-color: #99f6e4; }
+.bg-teal-300 { background-color: #5eead4; }
+.bg-teal-400 { background-color: #2dd4bf; }
+.bg-teal-500 { background-color: #14b8a6; }
+.bg-teal-600 { background-color: #0d9488; }
+.bg-teal-700 { background-color: #0f766e; }
+.bg-teal-800 { background-color: #115e59; }
+.bg-teal-900 { background-color: #134e4a; }
+.bg-teal-950 { background-color: #042f2e; }
 
 /* ==========================================================================
    Gradients

@@ -1,4 +1,4 @@
-<div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-9 shadow-sm" id="contact-inquiry">
+<div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm" id="contact-inquiry">
     <div class="mb-6">
         <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">SEND AN INQUIRY</div>
         <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 mb-2 leading-tight">Message the HOA office</h2>

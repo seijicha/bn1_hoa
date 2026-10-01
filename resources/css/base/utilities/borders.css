@@ -155,6 +155,7 @@
 .border-emerald-700 { border-color: #047857; }
 .border-emerald-800 { border-color: #065f46; }
 .border-emerald-900 { border-color: #064e3b; }
+.border-emerald-800\/60 { border-color: rgba(6, 95, 70, 0.6); }
 
 /* Amber Border Colors */
 .border-amber-50 { border-color: #fffbeb; }
@@ -165,6 +166,9 @@
 .border-amber-500 { border-color: #f59e0b; }
 .border-amber-600 { border-color: #d97706; }
 .border-amber-700 { border-color: #b45309; }
+.border-amber-800 { border-color: #92400e; }
+.border-amber-900 { border-color: #78350f; }
+.border-amber-800\/60 { border-color: rgba(146, 64, 14, 0.6); }
 
 /* Red Border Colors */
 .border-red-50 { border-color: #fef2f2; }
@@ -175,6 +179,9 @@
 .border-red-500 { border-color: #ef4444; }
 .border-red-600 { border-color: #dc2626; }
 .border-red-700 { border-color: #b91c1c; }
+.border-red-800 { border-color: #991b1b; }
+.border-red-900 { border-color: #7f1d1d; }
+.border-red-800\/60 { border-color: rgba(153, 27, 27, 0.6); }
 
 /* Blue Border Colors */
 .border-blue-50 { border-color: #eff6ff; }
@@ -185,6 +192,41 @@
 .border-blue-500 { border-color: #3b82f6; }
 .border-blue-600 { border-color: #2563eb; }
 .border-blue-700 { border-color: #1d4ed8; }
+.border-blue-800 { border-color: #1e40af; }
+.border-blue-900 { border-color: #1e3a8a; }
+.border-blue-800\/60 { border-color: rgba(30, 64, 175, 0.6); }
+
+/* Purple Border Colors */
+.border-purple-50 { border-color: #faf5ff; }
+.border-purple-100 { border-color: #f3e8ff; }
+.border-purple-200 { border-color: #e9d5ff; }
+.border-purple-300 { border-color: #d8b4fe; }
+.border-purple-400 { border-color: #c084fc; }
+.border-purple-500 { border-color: #a855f7; }
+.border-purple-600 { border-color: #9333ea; }
+.border-purple-700 { border-color: #7e22ce; }
+.border-purple-800 { border-color: #6b21a8; }
+.border-purple-900 { border-color: #581c87; }
+.border-purple-800\/60 { border-color: rgba(107, 33, 168, 0.6); }
+
+/* Teal Border Colors */
+.border-teal-50 { border-color: #f0fdfa; }
+.border-teal-100 { border-color: #ccfbf1; }
+.border-teal-200 { border-color: #99f6e4; }
+.border-teal-300 { border-color: #5eead4; }
+.border-teal-400 { border-color: #2dd4bf; }
+.border-teal-500 { border-color: #14b8a6; }
+.border-teal-600 { border-color: #0d9488; }
+.border-teal-700 { border-color: #0f766e; }
+.border-teal-800 { border-color: #115e59; }
+.border-teal-900 { border-color: #134e4a; }
+.border-teal-800\/60 { border-color: rgba(17, 94, 89, 0.6); }
+
+/* Slate Opacity Borders */
+.border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+.border-slate-800\/60 { border-color: rgba(30, 41, 59, 0.6); }
+.border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
+.border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
 
 /* ==========================================================================
    Border Styles
@@ -247,4 +289,4 @@
 .border-separate { border-collapse: separate; }
 
 /* Structural Pseudo-Class Borders */
-.\last\:border-b-0:last-child { border-bottom-width: 0px; }
+.last\:border-b-0:last-child { border-bottom-width: 0px; }

@@ -11,9 +11,9 @@
     $hasSlot = (bool) trim($slot);
 
     $sizeClasses = match ($size) {
-        'sm' => $hasSlot ? 'px-3 py-1.5 text-xs rounded-sm' : 'p-1.5 text-xs rounded-sm',
-        'lg' => $hasSlot ? 'px-7 py-3.5 text-base rounded-lg' : 'p-3.5 text-base rounded-lg',
-        default => $hasSlot ? 'px-5 py-2.5 text-sm rounded-md' : 'p-2.5 text-sm rounded-md',
+        'sm' => $hasSlot ? 'px-3.5 py-1.5 text-xs rounded-md font-semibold' : 'p-1.5 text-xs rounded-md font-semibold',
+        'lg' => $hasSlot ? 'px-7 py-3.5 text-base rounded-lg font-semibold' : 'p-3.5 text-base rounded-lg font-semibold',
+        default => $hasSlot ? 'px-5 py-2.5 text-sm rounded-lg font-semibold' : 'p-2.5 text-sm rounded-lg font-semibold',
     };
 
     $variantClasses = match ($variant) {

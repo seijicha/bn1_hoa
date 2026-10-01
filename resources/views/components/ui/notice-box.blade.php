@@ -15,7 +15,7 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'flex gap-3 p-4 md:px-5 md:py-4 rounded-lg text-sm leading-relaxed my-4 border ' . $variantClasses]) }} data-notice-box>
+<div {{ $attributes->merge(['class' => 'flex gap-3 p-4 md:px-5 md:py-4 rounded-xl text-sm leading-relaxed my-4 border ' . $variantClasses]) }} data-notice-box>
     @if ($icon)
         <div class="shrink-0 flex items-start pt-0.5">
             <x-ui.icon :name="$icon" :size="20" />

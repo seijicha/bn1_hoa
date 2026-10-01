@@ -20,7 +20,7 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'relative flex items-start gap-3 p-4 rounded-md shadow-sm mb-4 text-sm ' . $typeClasses, 'role' => 'alert']) }} data-alert>
+<div {{ $attributes->merge(['class' => 'relative flex items-start gap-3 p-4 rounded-xl shadow-sm mb-4 text-sm ' . $typeClasses, 'role' => 'alert']) }} data-alert>
     <div class="shrink-0 leading-none pt-0.5">
         <x-ui.icon :name="$icons[$type] ?? 'info'" :size="20" />
     </div>

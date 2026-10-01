@@ -11,7 +11,7 @@
     $glassClass = $glass ? 'bg-white/85 backdrop-blur-md border-white/30' : 'bg-white border-slate-200';
 @endphp
 
-<div {{ $attributes->merge(['class' => "border rounded-xl shadow-sm flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
+<div {{ $attributes->merge(['class' => "border rounded-2xl shadow-sm flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
     @if ($title || isset($header))
         <div class="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3" data-card-header>
             @if (isset($header))

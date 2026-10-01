@@ -3,7 +3,7 @@
 @section('title', 'Sign In — Barangay Bagong Nayon 1 HOA')
 
 @section('content')
-<div class="w-full flex items-center justify-center py-12 px-4 sm:px-6 my-auto">
+<div class="w-full flex items-center justify-center py-16 sm:py-20 lg:py-24 px-4 sm:px-6">
     <div class="grid grid-cols-1 lg:grid-cols-12 w-full max-w-4xl bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-200">
         <!-- Left Column: Emerald Brand Graphic & Welcome Banner -->
         <div class="lg:col-span-6 relative bg-primary p-8 sm:p-12 flex flex-col justify-center overflow-hidden text-white min-h-72 lg:min-h-full">

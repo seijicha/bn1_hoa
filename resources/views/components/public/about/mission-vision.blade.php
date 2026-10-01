@@ -1,4 +1,4 @@
-<section class="bg-secondary text-white py-12 md:py-16 group">
+<section class="bg-secondary text-white py-16 lg:py-24 group">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <div>
             <!-- Header: Vision -->

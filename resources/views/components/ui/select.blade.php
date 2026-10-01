@@ -10,9 +10,9 @@
 @php
     $hasError = $error || ($name && $errors->has($name));
     $stateClasses = $hasError
-        ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-        : 'border-slate-300 focus:border-primary focus:ring-primary';
-    $selectClasses = "w-full px-3.5 py-2.5 pr-9 text-sm leading-normal text-slate-800 bg-white border rounded-md transition duration-150 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed {$stateClasses}";
+        ? 'border-red-500 focus:border-red-500 focus:ring-red-200 active:border-red-500'
+        : 'border-slate-300 hover:border-slate-400 focus:border-primary focus:ring-primary active:border-primary';
+    $selectClasses = "w-full px-3.5 py-2.5 pr-9 text-sm leading-normal text-slate-800 bg-white border rounded-lg shadow-xs hover:shadow-sm transition duration-150 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed {$stateClasses}";
 @endphp
 
 <div class="mb-4" data-select-wrapper>

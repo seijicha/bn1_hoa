@@ -26,11 +26,68 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
+            'mobile_number' => '09'.fake()->numerify('#########'),
+            'role' => User::ROLE_RESIDENT,
+            'is_active' => true,
+            'last_login_at' => null,
+            'last_login_ip' => null,
+            'household_id' => null,
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Indicate that the user is an Administrator.
+     */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_ADMIN,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is HOA Staff.
+     */
+    public function staff(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_STAFF,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a Security Guard.
+     */
+    public function guard(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_GUARD,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a Resident.
+     */
+    public function resident(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'role' => User::ROLE_RESIDENT,
+        ]);
+    }
+
+    /**
+     * Indicate that the user account is inactive.
+     */
+    public function inactive(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'is_active' => false,
+        ]);
     }
 
     /**

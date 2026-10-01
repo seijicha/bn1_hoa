@@ -4,7 +4,7 @@
     'hover' => true,
 ])
 
-<div {{ $attributes->merge(['class' => 'w-full overflow-x-auto rounded-lg border border-slate-200 bg-white']) }} data-table-wrapper>
+<div {{ $attributes->merge(['class' => 'w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm']) }} data-table-wrapper>
     <table
         class="w-full border-collapse text-sm text-left"
         data-table

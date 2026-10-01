@@ -1,7 +1,7 @@
 @props([
     'name' => '[Name Placeholder]',
     'role' => '',
-    'term' => 'Term 2025 – 2027',
+    'term' => null,
     'ringColor' => 'blue', // blue, green, gold, amber, teal, purple, primary
     'nodeClass' => '',
     'committee' => null,

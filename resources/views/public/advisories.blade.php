@@ -10,7 +10,7 @@
     subtitle="All advisories issued by the Board, committees, and the security office are posted here. Emergency and urgent notices appear first."
 />
 
-<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-4 pb-20">
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
     <!-- Search & Category Filters -->
     <x-public.advisories.advisory-filter />
 

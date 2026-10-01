@@ -1,11 +1,11 @@
-<section class="relative bg-cover bg-top bg-no-repeat bg-slate-50 py-12 md:py-16"
+<section class="relative bg-cover bg-top bg-no-repeat bg-slate-50 py-16 lg:py-24"
     style="background-image: url('{{ asset('history-houses.jpg') }}');">
     <div class="container mx-auto px-4 sm:px-6 lg:px-8">
         <x-ui.section-header
             title="How our community began"
             align="center"
             :serif="true"
-            class="mb-10"
+            class="mb-14"
         />
 
         <div class="max-w-4xl mx-auto relative py-4">

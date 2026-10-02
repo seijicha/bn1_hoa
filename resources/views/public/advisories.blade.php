@@ -3,23 +3,7 @@
 @section('title', 'Official Community Announcements and Notices — Barangay Bagong Nayon 1 HOA')
 
 @section('content')
-<!-- Page Header Banner -->
-<x-ui.page-hero
-    tag="ADVISORIES"
-    title="Official community<br>announcements and notices"
-    subtitle="All advisories issued by the Board, committees, and the security office are posted here. Emergency and urgent notices appear first."
-/>
-
-<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
-    <!-- Search & Category Filters -->
-    <x-public.advisories.advisory-filter />
-
-    <!-- Advisories List -->
-    <x-public.advisories.advisory-list />
-
-    <!-- Full Announcement Modal -->
-    <x-public.advisories.advisory-modal />
-</div>
+<x-public.advisories.advisory-view />
 @endsection
 
 @push('scripts')
@@ -96,7 +80,7 @@
                 $modalCategory.attr('class', 'inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-full border ');
                 if (categoryType === 'emergency') {
                     $modalCategory.addClass('bg-red-100 text-red-700 border-red-200');
-                } else if (categoryType === 'security' || categoryType === 'event' || categoryType === 'maintenance') {
+                } else if (categoryType === 'security' || categoryType === 'event' || categoryType === 'maintenance' || categoryType === 'events') {
                     $modalCategory.addClass('bg-primary-light text-primary border-emerald-200');
                 } else {
                     $modalCategory.addClass('bg-slate-100 text-slate-600 border-slate-200');

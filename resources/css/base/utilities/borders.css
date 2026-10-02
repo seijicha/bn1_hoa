@@ -1,6 +1,8 @@
 /**
  * Border Utilities
- * Radius, Width, Colors, Styles, Divides, Outlines, Rings
+ * Radius (all sides/corners/logical), Width (all sides/logical), Colors (all palettes & tokens),
+ * Styles, Opacities, Divides (x/y/styles/colors), Outlines (styles/widths/offsets/colors),
+ * Rings & Ring Offsets (widths/offsets/colors), Table Borders & Collapses
  */
 
 /* ==========================================================================
@@ -16,59 +18,155 @@
 .rounded-3xl { border-radius: 1.5rem; }
 .rounded-full { border-radius: 9999px; }
 
-/* Directional Radii */
+/* Directional Radii - Top */
 .rounded-t-none { border-top-left-radius: 0px; border-top-right-radius: 0px; }
 .rounded-t-sm { border-top-left-radius: 0.125rem; border-top-right-radius: 0.125rem; }
+.rounded-t { border-top-left-radius: 0.25rem; border-top-right-radius: 0.25rem; }
 .rounded-t-md { border-top-left-radius: 0.375rem; border-top-right-radius: 0.375rem; }
 .rounded-t-lg { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
 .rounded-t-xl { border-top-left-radius: 0.75rem; border-top-right-radius: 0.75rem; }
+.rounded-t-2xl { border-top-left-radius: 1rem; border-top-right-radius: 1rem; }
+.rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
 .rounded-t-full { border-top-left-radius: 9999px; border-top-right-radius: 9999px; }
 
+/* Directional Radii - Bottom */
 .rounded-b-none { border-bottom-left-radius: 0px; border-bottom-right-radius: 0px; }
 .rounded-b-sm { border-bottom-left-radius: 0.125rem; border-bottom-right-radius: 0.125rem; }
+.rounded-b { border-bottom-left-radius: 0.25rem; border-bottom-right-radius: 0.25rem; }
 .rounded-b-md { border-bottom-left-radius: 0.375rem; border-bottom-right-radius: 0.375rem; }
 .rounded-b-lg { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
 .rounded-b-xl { border-bottom-left-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-b-2xl { border-bottom-left-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-b-3xl { border-bottom-left-radius: 1.5rem; border-bottom-right-radius: 1.5rem; }
 .rounded-b-full { border-bottom-left-radius: 9999px; border-bottom-right-radius: 9999px; }
 
+/* Directional Radii - Left */
 .rounded-l-none { border-top-left-radius: 0px; border-bottom-left-radius: 0px; }
 .rounded-l-sm { border-top-left-radius: 0.125rem; border-bottom-left-radius: 0.125rem; }
+.rounded-l { border-top-left-radius: 0.25rem; border-bottom-left-radius: 0.25rem; }
 .rounded-l-md { border-top-left-radius: 0.375rem; border-bottom-left-radius: 0.375rem; }
 .rounded-l-lg { border-top-left-radius: 0.5rem; border-bottom-left-radius: 0.5rem; }
 .rounded-l-xl { border-top-left-radius: 0.75rem; border-bottom-left-radius: 0.75rem; }
+.rounded-l-2xl { border-top-left-radius: 1rem; border-bottom-left-radius: 1rem; }
+.rounded-l-3xl { border-top-left-radius: 1.5rem; border-bottom-left-radius: 1.5rem; }
 .rounded-l-full { border-top-left-radius: 9999px; border-bottom-left-radius: 9999px; }
 
+/* Directional Radii - Right */
 .rounded-r-none { border-top-right-radius: 0px; border-bottom-right-radius: 0px; }
 .rounded-r-sm { border-top-right-radius: 0.125rem; border-bottom-right-radius: 0.125rem; }
+.rounded-r { border-top-right-radius: 0.25rem; border-bottom-right-radius: 0.25rem; }
 .rounded-r-md { border-top-right-radius: 0.375rem; border-bottom-right-radius: 0.375rem; }
 .rounded-r-lg { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }
 .rounded-r-xl { border-top-right-radius: 0.75rem; border-bottom-right-radius: 0.75rem; }
+.rounded-r-2xl { border-top-right-radius: 1rem; border-bottom-right-radius: 1rem; }
+.rounded-r-3xl { border-top-right-radius: 1.5rem; border-bottom-right-radius: 1.5rem; }
 .rounded-r-full { border-top-right-radius: 9999px; border-bottom-right-radius: 9999px; }
 
-/* Corner Radii */
+/* Corner Radii - Top Left (TL) */
 .rounded-tl-none { border-top-left-radius: 0px; }
 .rounded-tl-sm { border-top-left-radius: 0.125rem; }
+.rounded-tl { border-top-left-radius: 0.25rem; }
 .rounded-tl-md { border-top-left-radius: 0.375rem; }
 .rounded-tl-lg { border-top-left-radius: 0.5rem; }
+.rounded-tl-xl { border-top-left-radius: 0.75rem; }
+.rounded-tl-2xl { border-top-left-radius: 1rem; }
+.rounded-tl-3xl { border-top-left-radius: 1.5rem; }
 .rounded-tl-full { border-top-left-radius: 9999px; }
 
+/* Corner Radii - Top Right (TR) */
 .rounded-tr-none { border-top-right-radius: 0px; }
 .rounded-tr-sm { border-top-right-radius: 0.125rem; }
+.rounded-tr { border-top-right-radius: 0.25rem; }
 .rounded-tr-md { border-top-right-radius: 0.375rem; }
 .rounded-tr-lg { border-top-right-radius: 0.5rem; }
+.rounded-tr-xl { border-top-right-radius: 0.75rem; }
+.rounded-tr-2xl { border-top-right-radius: 1rem; }
+.rounded-tr-3xl { border-top-right-radius: 1.5rem; }
 .rounded-tr-full { border-top-right-radius: 9999px; }
 
+/* Corner Radii - Bottom Left (BL) */
 .rounded-bl-none { border-bottom-left-radius: 0px; }
 .rounded-bl-sm { border-bottom-left-radius: 0.125rem; }
+.rounded-bl { border-bottom-left-radius: 0.25rem; }
 .rounded-bl-md { border-bottom-left-radius: 0.375rem; }
 .rounded-bl-lg { border-bottom-left-radius: 0.5rem; }
+.rounded-bl-xl { border-bottom-left-radius: 0.75rem; }
+.rounded-bl-2xl { border-bottom-left-radius: 1rem; }
+.rounded-bl-3xl { border-bottom-left-radius: 1.5rem; }
 .rounded-bl-full { border-bottom-left-radius: 9999px; }
 
+/* Corner Radii - Bottom Right (BR) */
 .rounded-br-none { border-bottom-right-radius: 0px; }
 .rounded-br-sm { border-bottom-right-radius: 0.125rem; }
+.rounded-br { border-bottom-right-radius: 0.25rem; }
 .rounded-br-md { border-bottom-right-radius: 0.375rem; }
 .rounded-br-lg { border-bottom-right-radius: 0.5rem; }
+.rounded-br-xl { border-bottom-right-radius: 0.75rem; }
+.rounded-br-2xl { border-bottom-right-radius: 1rem; }
+.rounded-br-3xl { border-bottom-right-radius: 1.5rem; }
 .rounded-br-full { border-bottom-right-radius: 9999px; }
+
+/* Logical Radii - Start / End Sides */
+.rounded-s-none { border-start-start-radius: 0px; border-end-start-radius: 0px; }
+.rounded-s-sm { border-start-start-radius: 0.125rem; border-end-start-radius: 0.125rem; }
+.rounded-s { border-start-start-radius: 0.25rem; border-end-start-radius: 0.25rem; }
+.rounded-s-md { border-start-start-radius: 0.375rem; border-end-start-radius: 0.375rem; }
+.rounded-s-lg { border-start-start-radius: 0.5rem; border-end-start-radius: 0.5rem; }
+.rounded-s-xl { border-start-start-radius: 0.75rem; border-end-start-radius: 0.75rem; }
+.rounded-s-2xl { border-start-start-radius: 1rem; border-end-start-radius: 1rem; }
+.rounded-s-3xl { border-start-start-radius: 1.5rem; border-end-start-radius: 1.5rem; }
+.rounded-s-full { border-start-start-radius: 9999px; border-end-start-radius: 9999px; }
+
+.rounded-e-none { border-start-end-radius: 0px; border-end-end-radius: 0px; }
+.rounded-e-sm { border-start-end-radius: 0.125rem; border-end-end-radius: 0.125rem; }
+.rounded-e { border-start-end-radius: 0.25rem; border-end-end-radius: 0.25rem; }
+.rounded-e-md { border-start-end-radius: 0.375rem; border-end-end-radius: 0.375rem; }
+.rounded-e-lg { border-start-end-radius: 0.5rem; border-end-end-radius: 0.5rem; }
+.rounded-e-xl { border-start-end-radius: 0.75rem; border-end-end-radius: 0.75rem; }
+.rounded-e-2xl { border-start-end-radius: 1rem; border-end-end-radius: 1rem; }
+.rounded-e-3xl { border-start-end-radius: 1.5rem; border-end-end-radius: 1.5rem; }
+.rounded-e-full { border-start-end-radius: 9999px; border-end-end-radius: 9999px; }
+
+/* Logical Radii - Individual Corners (SS, SE, EE, ES) */
+.rounded-ss-none { border-start-start-radius: 0px; }
+.rounded-ss-sm { border-start-start-radius: 0.125rem; }
+.rounded-ss { border-start-start-radius: 0.25rem; }
+.rounded-ss-md { border-start-start-radius: 0.375rem; }
+.rounded-ss-lg { border-start-start-radius: 0.5rem; }
+.rounded-ss-xl { border-start-start-radius: 0.75rem; }
+.rounded-ss-2xl { border-start-start-radius: 1rem; }
+.rounded-ss-3xl { border-start-start-radius: 1.5rem; }
+.rounded-ss-full { border-start-start-radius: 9999px; }
+
+.rounded-se-none { border-start-end-radius: 0px; }
+.rounded-se-sm { border-start-end-radius: 0.125rem; }
+.rounded-se { border-start-end-radius: 0.25rem; }
+.rounded-se-md { border-start-end-radius: 0.375rem; }
+.rounded-se-lg { border-start-end-radius: 0.5rem; }
+.rounded-se-xl { border-start-end-radius: 0.75rem; }
+.rounded-se-2xl { border-start-end-radius: 1rem; }
+.rounded-se-3xl { border-start-end-radius: 1.5rem; }
+.rounded-se-full { border-start-end-radius: 9999px; }
+
+.rounded-ee-none { border-end-end-radius: 0px; }
+.rounded-ee-sm { border-end-end-radius: 0.125rem; }
+.rounded-ee { border-end-end-radius: 0.25rem; }
+.rounded-ee-md { border-end-end-radius: 0.375rem; }
+.rounded-ee-lg { border-end-end-radius: 0.5rem; }
+.rounded-ee-xl { border-end-end-radius: 0.75rem; }
+.rounded-ee-2xl { border-end-end-radius: 1rem; }
+.rounded-ee-3xl { border-end-end-radius: 1.5rem; }
+.rounded-ee-full { border-end-end-radius: 9999px; }
+
+.rounded-es-none { border-end-start-radius: 0px; }
+.rounded-es-sm { border-end-start-radius: 0.125rem; }
+.rounded-es { border-end-start-radius: 0.25rem; }
+.rounded-es-md { border-end-start-radius: 0.375rem; }
+.rounded-es-lg { border-end-start-radius: 0.5rem; }
+.rounded-es-xl { border-end-start-radius: 0.75rem; }
+.rounded-es-2xl { border-end-start-radius: 1rem; }
+.rounded-es-3xl { border-end-start-radius: 1.5rem; }
+.rounded-es-full { border-end-start-radius: 9999px; }
 
 /* ==========================================================================
    Border Widths
@@ -84,54 +182,133 @@
 .border-t { border-top-width: 1px; border-top-style: solid; border-top-color: var(--color-border); }
 .border-t-2 { border-top-width: 2px; border-top-style: solid; border-top-color: var(--color-border); }
 .border-t-4 { border-top-width: 4px; border-top-style: solid; border-top-color: var(--color-border); }
+.border-t-8 { border-top-width: 8px; border-top-style: solid; border-top-color: var(--color-border); }
 
 .border-b-0 { border-bottom-width: 0px; }
 .border-b { border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: var(--color-border); }
 .border-b-2 { border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: var(--color-border); }
 .border-b-4 { border-bottom-width: 4px; border-bottom-style: solid; border-bottom-color: var(--color-border); }
+.border-b-8 { border-bottom-width: 8px; border-bottom-style: solid; border-bottom-color: var(--color-border); }
 
 .border-l-0 { border-left-width: 0px; }
 .border-l { border-left-width: 1px; border-left-style: solid; border-left-color: var(--color-border); }
 .border-l-2 { border-left-width: 2px; border-left-style: solid; border-left-color: var(--color-border); }
 .border-l-4 { border-left-width: 4px; border-left-style: solid; border-left-color: var(--color-border); }
+.border-l-8 { border-left-width: 8px; border-left-style: solid; border-left-color: var(--color-border); }
 
 .border-r-0 { border-right-width: 0px; }
 .border-r { border-right-width: 1px; border-right-style: solid; border-right-color: var(--color-border); }
 .border-r-2 { border-right-width: 2px; border-right-style: solid; border-right-color: var(--color-border); }
 .border-r-4 { border-right-width: 4px; border-right-style: solid; border-right-color: var(--color-border); }
+.border-r-8 { border-right-width: 8px; border-right-style: solid; border-right-color: var(--color-border); }
 
 .border-x-0 { border-left-width: 0px; border-right-width: 0px; }
 .border-x { border-left-width: 1px; border-right-width: 1px; border-style: solid; border-color: var(--color-border); }
 .border-x-2 { border-left-width: 2px; border-right-width: 2px; border-style: solid; border-color: var(--color-border); }
+.border-x-4 { border-left-width: 4px; border-right-width: 4px; border-style: solid; border-color: var(--color-border); }
+.border-x-8 { border-left-width: 8px; border-right-width: 8px; border-style: solid; border-color: var(--color-border); }
 
 .border-y-0 { border-top-width: 0px; border-bottom-width: 0px; }
 .border-y { border-top-width: 1px; border-bottom-width: 1px; border-style: solid; border-color: var(--color-border); }
 .border-y-2 { border-top-width: 2px; border-bottom-width: 2px; border-style: solid; border-color: var(--color-border); }
+.border-y-4 { border-top-width: 4px; border-bottom-width: 4px; border-style: solid; border-color: var(--color-border); }
+.border-y-8 { border-top-width: 8px; border-bottom-width: 8px; border-style: solid; border-color: var(--color-border); }
+
+/* Start/End Logical Border Widths */
+.border-s-0 { border-inline-start-width: 0px; }
+.border-s { border-inline-start-width: 1px; border-inline-start-style: solid; border-inline-start-color: var(--color-border); }
+.border-s-2 { border-inline-start-width: 2px; border-inline-start-style: solid; border-inline-start-color: var(--color-border); }
+.border-s-4 { border-inline-start-width: 4px; border-inline-start-style: solid; border-inline-start-color: var(--color-border); }
+.border-s-8 { border-inline-start-width: 8px; border-inline-start-style: solid; border-inline-start-color: var(--color-border); }
+
+.border-e-0 { border-inline-end-width: 0px; }
+.border-e { border-inline-end-width: 1px; border-inline-end-style: solid; border-inline-end-color: var(--color-border); }
+.border-e-2 { border-inline-end-width: 2px; border-inline-end-style: solid; border-inline-end-color: var(--color-border); }
+.border-e-4 { border-inline-end-width: 4px; border-inline-end-style: solid; border-inline-end-color: var(--color-border); }
+.border-e-8 { border-inline-end-width: 8px; border-inline-end-style: solid; border-inline-end-color: var(--color-border); }
 
 /* ==========================================================================
-   Border Colors
+   Border Styles
    ========================================================================== */
+.border-solid { border-style: solid; }
+.border-dashed { border-style: dashed; }
+.border-dotted { border-style: dotted; }
+.border-double { border-style: double; }
+.border-hidden { border-style: hidden; }
+.border-none { border-style: none; }
+
+/* ==========================================================================
+   Border Opacity
+   ========================================================================== */
+.border-opacity-0 { --tw-border-opacity: 0; }
+.border-opacity-5 { --tw-border-opacity: 0.05; }
+.border-opacity-10 { --tw-border-opacity: 0.1; }
+.border-opacity-20 { --tw-border-opacity: 0.2; }
+.border-opacity-25 { --tw-border-opacity: 0.25; }
+.border-opacity-30 { --tw-border-opacity: 0.3; }
+.border-opacity-40 { --tw-border-opacity: 0.4; }
+.border-opacity-50 { --tw-border-opacity: 0.5; }
+.border-opacity-60 { --tw-border-opacity: 0.6; }
+.border-opacity-70 { --tw-border-opacity: 0.7; }
+.border-opacity-75 { --tw-border-opacity: 0.75; }
+.border-opacity-80 { --tw-border-opacity: 0.8; }
+.border-opacity-90 { --tw-border-opacity: 0.9; }
+.border-opacity-95 { --tw-border-opacity: 0.95; }
+.border-opacity-100 { --tw-border-opacity: 1; }
+
+/* Alpha / Glass Border Modifiers */
+.border-white\/5 { border-color: rgba(255, 255, 255, 0.05); }
+.border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
+.border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
+.border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+.border-white\/30 { border-color: rgba(255, 255, 255, 0.3); }
+.border-white\/40 { border-color: rgba(255, 255, 255, 0.4); }
+.border-white\/50 { border-color: rgba(255, 255, 255, 0.5); }
+.border-white\/80 { border-color: rgba(255, 255, 255, 0.8); }
+
+.border-black\/5 { border-color: rgba(0, 0, 0, 0.05); }
+.border-black\/10 { border-color: rgba(0, 0, 0, 0.1); }
+.border-black\/20 { border-color: rgba(0, 0, 0, 0.2); }
+.border-black\/30 { border-color: rgba(0, 0, 0, 0.3); }
+.border-black\/40 { border-color: rgba(0, 0, 0, 0.4); }
+.border-black\/50 { border-color: rgba(0, 0, 0, 0.5); }
+
+.border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
+.border-slate-800\/60 { border-color: rgba(30, 41, 59, 0.6); }
+.border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
+.border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+.border-emerald-800\/60 { border-color: rgba(6, 95, 70, 0.6); }
+.border-amber-800\/60 { border-color: rgba(146, 64, 14, 0.6); }
+.border-red-800\/60 { border-color: rgba(153, 27, 27, 0.6); }
+.border-blue-800\/60 { border-color: rgba(30, 64, 175, 0.6); }
+.border-purple-800\/60 { border-color: rgba(107, 33, 168, 0.6); }
+.border-teal-800\/60 { border-color: rgba(17, 94, 89, 0.6); }
+
+/* ==========================================================================
+   Border Colors (Full Palette & Brand Tokens)
+   ========================================================================== */
+.border-inherit { border-color: inherit; }
+.border-current { border-color: currentColor; }
+.border-transparent { border-color: transparent; }
+.border-black { border-color: #000000; }
+.border-white { border-color: #ffffff; }
 .border-primary { border-color: var(--color-primary); }
+.border-primary-hover { border-color: var(--color-primary-hover); }
+.border-primary-light { border-color: var(--color-primary-light); }
+.border-primary-dark { border-color: var(--color-primary-dark, #064e3b); }
 .border-secondary { border-color: var(--color-secondary); }
+.border-secondary-hover { border-color: var(--color-secondary-hover); }
+.border-secondary-light { border-color: var(--color-secondary-light); }
+.border-secondary-dark { border-color: var(--color-secondary-dark, #1e293b); }
 .border-accent { border-color: var(--color-accent); }
+.border-accent-hover { border-color: var(--color-accent-hover); }
+.border-accent-light { border-color: var(--color-accent-light); }
+.border-accent-dark { border-color: var(--color-accent-dark, #78350f); }
 .border-success { border-color: var(--color-success); }
 .border-warning { border-color: var(--color-warning); }
 .border-danger { border-color: var(--color-danger); }
 .border-info { border-color: var(--color-info); }
-.border-white { border-color: #ffffff; }
-.border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
-.border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
-.border-white\/50 { border-color: rgba(255, 255, 255, 0.5); }
-.border-black { border-color: #000000; }
-.border-transparent { border-color: transparent; }
-
-/* Directional Border Colors */
-.border-t-primary { border-top-color: var(--color-primary); }
-.border-t-accent { border-top-color: var(--color-accent); }
-.border-b-primary { border-bottom-color: var(--color-primary); }
-.border-b-accent { border-bottom-color: var(--color-accent); }
-
-/* Slate Border Colors */
+/* SLATE */
 .border-slate-50 { border-color: #f8fafc; }
 .border-slate-100 { border-color: #f1f5f9; }
 .border-slate-200 { border-color: #e2e8f0; }
@@ -143,34 +320,55 @@
 .border-slate-800 { border-color: #1e293b; }
 .border-slate-900 { border-color: #0f172a; }
 .border-slate-950 { border-color: #020617; }
-
-/* Emerald Border Colors */
-.border-emerald-50 { border-color: #ecfdf5; }
-.border-emerald-100 { border-color: #d1fae5; }
-.border-emerald-200 { border-color: #a7f3d0; }
-.border-emerald-300 { border-color: #6ee7b7; }
-.border-emerald-400 { border-color: #34d399; }
-.border-emerald-500 { border-color: #10b981; }
-.border-emerald-600 { border-color: #059669; }
-.border-emerald-700 { border-color: #047857; }
-.border-emerald-800 { border-color: #065f46; }
-.border-emerald-900 { border-color: #064e3b; }
-.border-emerald-800\/60 { border-color: rgba(6, 95, 70, 0.6); }
-
-/* Amber Border Colors */
-.border-amber-50 { border-color: #fffbeb; }
-.border-amber-100 { border-color: #fef3c7; }
-.border-amber-200 { border-color: #fde68a; }
-.border-amber-300 { border-color: #fcd34d; }
-.border-amber-400 { border-color: #fbbf24; }
-.border-amber-500 { border-color: #f59e0b; }
-.border-amber-600 { border-color: #d97706; }
-.border-amber-700 { border-color: #b45309; }
-.border-amber-800 { border-color: #92400e; }
-.border-amber-900 { border-color: #78350f; }
-.border-amber-800\/60 { border-color: rgba(146, 64, 14, 0.6); }
-
-/* Red Border Colors */
+/* GRAY */
+.border-gray-50 { border-color: #f9fafb; }
+.border-gray-100 { border-color: #f3f4f6; }
+.border-gray-200 { border-color: #e5e7eb; }
+.border-gray-300 { border-color: #d1d5db; }
+.border-gray-400 { border-color: #9ca3af; }
+.border-gray-500 { border-color: #6b7280; }
+.border-gray-600 { border-color: #4b5563; }
+.border-gray-700 { border-color: #374151; }
+.border-gray-800 { border-color: #1f2937; }
+.border-gray-900 { border-color: #111827; }
+.border-gray-950 { border-color: #030712; }
+/* ZINC */
+.border-zinc-50 { border-color: #fafafa; }
+.border-zinc-100 { border-color: #f4f4f5; }
+.border-zinc-200 { border-color: #e4e4e7; }
+.border-zinc-300 { border-color: #d4d4d8; }
+.border-zinc-400 { border-color: #a1a1aa; }
+.border-zinc-500 { border-color: #71717a; }
+.border-zinc-600 { border-color: #52525b; }
+.border-zinc-700 { border-color: #3f3f46; }
+.border-zinc-800 { border-color: #27272a; }
+.border-zinc-900 { border-color: #18181b; }
+.border-zinc-950 { border-color: #09090b; }
+/* NEUTRAL */
+.border-neutral-50 { border-color: #fafafa; }
+.border-neutral-100 { border-color: #f5f5f5; }
+.border-neutral-200 { border-color: #e5e5e5; }
+.border-neutral-300 { border-color: #d4d4d4; }
+.border-neutral-400 { border-color: #a3a3a3; }
+.border-neutral-500 { border-color: #737373; }
+.border-neutral-600 { border-color: #525252; }
+.border-neutral-700 { border-color: #404040; }
+.border-neutral-800 { border-color: #262626; }
+.border-neutral-900 { border-color: #171717; }
+.border-neutral-950 { border-color: #0a0a0a; }
+/* STONE */
+.border-stone-50 { border-color: #fafaf9; }
+.border-stone-100 { border-color: #f5f5f4; }
+.border-stone-200 { border-color: #e7e5e4; }
+.border-stone-300 { border-color: #d6d3d1; }
+.border-stone-400 { border-color: #a8a29e; }
+.border-stone-500 { border-color: #78716c; }
+.border-stone-600 { border-color: #57534e; }
+.border-stone-700 { border-color: #44403c; }
+.border-stone-800 { border-color: #292524; }
+.border-stone-900 { border-color: #1c1917; }
+.border-stone-950 { border-color: #0c0a09; }
+/* RED */
 .border-red-50 { border-color: #fef2f2; }
 .border-red-100 { border-color: #fee2e2; }
 .border-red-200 { border-color: #fecaca; }
@@ -181,35 +379,80 @@
 .border-red-700 { border-color: #b91c1c; }
 .border-red-800 { border-color: #991b1b; }
 .border-red-900 { border-color: #7f1d1d; }
-.border-red-800\/60 { border-color: rgba(153, 27, 27, 0.6); }
-
-/* Blue Border Colors */
-.border-blue-50 { border-color: #eff6ff; }
-.border-blue-100 { border-color: #dbeafe; }
-.border-blue-200 { border-color: #bfdbfe; }
-.border-blue-300 { border-color: #93c5fd; }
-.border-blue-400 { border-color: #60a5fa; }
-.border-blue-500 { border-color: #3b82f6; }
-.border-blue-600 { border-color: #2563eb; }
-.border-blue-700 { border-color: #1d4ed8; }
-.border-blue-800 { border-color: #1e40af; }
-.border-blue-900 { border-color: #1e3a8a; }
-.border-blue-800\/60 { border-color: rgba(30, 64, 175, 0.6); }
-
-/* Purple Border Colors */
-.border-purple-50 { border-color: #faf5ff; }
-.border-purple-100 { border-color: #f3e8ff; }
-.border-purple-200 { border-color: #e9d5ff; }
-.border-purple-300 { border-color: #d8b4fe; }
-.border-purple-400 { border-color: #c084fc; }
-.border-purple-500 { border-color: #a855f7; }
-.border-purple-600 { border-color: #9333ea; }
-.border-purple-700 { border-color: #7e22ce; }
-.border-purple-800 { border-color: #6b21a8; }
-.border-purple-900 { border-color: #581c87; }
-.border-purple-800\/60 { border-color: rgba(107, 33, 168, 0.6); }
-
-/* Teal Border Colors */
+.border-red-950 { border-color: #450a0a; }
+/* ORANGE */
+.border-orange-50 { border-color: #fff7ed; }
+.border-orange-100 { border-color: #ffedd5; }
+.border-orange-200 { border-color: #fed7aa; }
+.border-orange-300 { border-color: #fdba74; }
+.border-orange-400 { border-color: #fb923c; }
+.border-orange-500 { border-color: #f97316; }
+.border-orange-600 { border-color: #ea580c; }
+.border-orange-700 { border-color: #c2410c; }
+.border-orange-800 { border-color: #9a3412; }
+.border-orange-900 { border-color: #7c2d12; }
+.border-orange-950 { border-color: #431407; }
+/* AMBER */
+.border-amber-50 { border-color: #fffbeb; }
+.border-amber-100 { border-color: #fef3c7; }
+.border-amber-200 { border-color: #fde68a; }
+.border-amber-300 { border-color: #fcd34d; }
+.border-amber-400 { border-color: #fbbf24; }
+.border-amber-500 { border-color: #f59e0b; }
+.border-amber-600 { border-color: #d97706; }
+.border-amber-700 { border-color: #b45309; }
+.border-amber-800 { border-color: #92400e; }
+.border-amber-900 { border-color: #78350f; }
+.border-amber-950 { border-color: #451a03; }
+/* YELLOW */
+.border-yellow-50 { border-color: #fefce8; }
+.border-yellow-100 { border-color: #fef9c3; }
+.border-yellow-200 { border-color: #fef08a; }
+.border-yellow-300 { border-color: #fde047; }
+.border-yellow-400 { border-color: #facc15; }
+.border-yellow-500 { border-color: #eab308; }
+.border-yellow-600 { border-color: #ca8a04; }
+.border-yellow-700 { border-color: #a16207; }
+.border-yellow-800 { border-color: #854d0e; }
+.border-yellow-900 { border-color: #713f12; }
+.border-yellow-950 { border-color: #422006; }
+/* LIME */
+.border-lime-50 { border-color: #f7fee7; }
+.border-lime-100 { border-color: #ecfccb; }
+.border-lime-200 { border-color: #d9f99d; }
+.border-lime-300 { border-color: #bef264; }
+.border-lime-400 { border-color: #a3e635; }
+.border-lime-500 { border-color: #84cc16; }
+.border-lime-600 { border-color: #65a30d; }
+.border-lime-700 { border-color: #4d7c0f; }
+.border-lime-800 { border-color: #3f6212; }
+.border-lime-900 { border-color: #365314; }
+.border-lime-950 { border-color: #1a2e05; }
+/* GREEN */
+.border-green-50 { border-color: #f0fdf4; }
+.border-green-100 { border-color: #dcfce7; }
+.border-green-200 { border-color: #bbf7d0; }
+.border-green-300 { border-color: #86efac; }
+.border-green-400 { border-color: #4ade80; }
+.border-green-500 { border-color: #22c55e; }
+.border-green-600 { border-color: #16a34a; }
+.border-green-700 { border-color: #15803d; }
+.border-green-800 { border-color: #166534; }
+.border-green-900 { border-color: #14532d; }
+.border-green-950 { border-color: #052e16; }
+/* EMERALD */
+.border-emerald-50 { border-color: #ecfdf5; }
+.border-emerald-100 { border-color: #d1fae5; }
+.border-emerald-200 { border-color: #a7f3d0; }
+.border-emerald-300 { border-color: #6ee7b7; }
+.border-emerald-400 { border-color: #34d399; }
+.border-emerald-500 { border-color: #10b981; }
+.border-emerald-600 { border-color: #059669; }
+.border-emerald-700 { border-color: #047857; }
+.border-emerald-800 { border-color: #065f46; }
+.border-emerald-900 { border-color: #064e3b; }
+.border-emerald-950 { border-color: #022c22; }
+/* TEAL */
 .border-teal-50 { border-color: #f0fdfa; }
 .border-teal-100 { border-color: #ccfbf1; }
 .border-teal-200 { border-color: #99f6e4; }
@@ -220,73 +463,1326 @@
 .border-teal-700 { border-color: #0f766e; }
 .border-teal-800 { border-color: #115e59; }
 .border-teal-900 { border-color: #134e4a; }
-.border-teal-800\/60 { border-color: rgba(17, 94, 89, 0.6); }
+.border-teal-950 { border-color: #042f2e; }
+/* CYAN */
+.border-cyan-50 { border-color: #ecfeff; }
+.border-cyan-100 { border-color: #cffafe; }
+.border-cyan-200 { border-color: #a5f3fc; }
+.border-cyan-300 { border-color: #67e8f9; }
+.border-cyan-400 { border-color: #22d3ee; }
+.border-cyan-500 { border-color: #06b6d4; }
+.border-cyan-600 { border-color: #0891b2; }
+.border-cyan-700 { border-color: #0e7490; }
+.border-cyan-800 { border-color: #155e75; }
+.border-cyan-900 { border-color: #164e63; }
+.border-cyan-950 { border-color: #083344; }
+/* SKY */
+.border-sky-50 { border-color: #f0f9ff; }
+.border-sky-100 { border-color: #e0f2fe; }
+.border-sky-200 { border-color: #bae6fd; }
+.border-sky-300 { border-color: #7dd3fc; }
+.border-sky-400 { border-color: #38bdf8; }
+.border-sky-500 { border-color: #0ea5e9; }
+.border-sky-600 { border-color: #0284c7; }
+.border-sky-700 { border-color: #0369a1; }
+.border-sky-800 { border-color: #075985; }
+.border-sky-900 { border-color: #0c4a6e; }
+.border-sky-950 { border-color: #082f49; }
+/* BLUE */
+.border-blue-50 { border-color: #eff6ff; }
+.border-blue-100 { border-color: #dbeafe; }
+.border-blue-200 { border-color: #bfdbfe; }
+.border-blue-300 { border-color: #93c5fd; }
+.border-blue-400 { border-color: #60a5fa; }
+.border-blue-500 { border-color: #3b82f6; }
+.border-blue-600 { border-color: #2563eb; }
+.border-blue-700 { border-color: #1d4ed8; }
+.border-blue-800 { border-color: #1e40af; }
+.border-blue-900 { border-color: #1e3a8a; }
+.border-blue-950 { border-color: #172554; }
+/* INDIGO */
+.border-indigo-50 { border-color: #eef2ff; }
+.border-indigo-100 { border-color: #e0e7ff; }
+.border-indigo-200 { border-color: #c7d2fe; }
+.border-indigo-300 { border-color: #a5b4fc; }
+.border-indigo-400 { border-color: #818cf8; }
+.border-indigo-500 { border-color: #6366f1; }
+.border-indigo-600 { border-color: #4f46e5; }
+.border-indigo-700 { border-color: #4338ca; }
+.border-indigo-800 { border-color: #3730a3; }
+.border-indigo-900 { border-color: #312e81; }
+.border-indigo-950 { border-color: #1e1b4b; }
+/* VIOLET */
+.border-violet-50 { border-color: #f5f3ff; }
+.border-violet-100 { border-color: #ede9fe; }
+.border-violet-200 { border-color: #ddd6fe; }
+.border-violet-300 { border-color: #c4b5fd; }
+.border-violet-400 { border-color: #a78bfa; }
+.border-violet-500 { border-color: #8b5cf6; }
+.border-violet-600 { border-color: #7c3aed; }
+.border-violet-700 { border-color: #6d28d9; }
+.border-violet-800 { border-color: #5b21b6; }
+.border-violet-900 { border-color: #4c1d95; }
+.border-violet-950 { border-color: #2e1065; }
+/* PURPLE */
+.border-purple-50 { border-color: #faf5ff; }
+.border-purple-100 { border-color: #f3e8ff; }
+.border-purple-200 { border-color: #e9d5ff; }
+.border-purple-300 { border-color: #d8b4fe; }
+.border-purple-400 { border-color: #c084fc; }
+.border-purple-500 { border-color: #a855f7; }
+.border-purple-600 { border-color: #9333ea; }
+.border-purple-700 { border-color: #7e22ce; }
+.border-purple-800 { border-color: #6b21a8; }
+.border-purple-900 { border-color: #581c87; }
+.border-purple-950 { border-color: #3b0764; }
+/* FUCHSIA */
+.border-fuchsia-50 { border-color: #fdf4ff; }
+.border-fuchsia-100 { border-color: #fae8ff; }
+.border-fuchsia-200 { border-color: #f5d0fe; }
+.border-fuchsia-300 { border-color: #f0abfc; }
+.border-fuchsia-400 { border-color: #e879f9; }
+.border-fuchsia-500 { border-color: #d946ef; }
+.border-fuchsia-600 { border-color: #c026d3; }
+.border-fuchsia-700 { border-color: #a21caf; }
+.border-fuchsia-800 { border-color: #86198f; }
+.border-fuchsia-900 { border-color: #701a75; }
+.border-fuchsia-950 { border-color: #4a044e; }
+/* PINK */
+.border-pink-50 { border-color: #fdf2f8; }
+.border-pink-100 { border-color: #fce7f3; }
+.border-pink-200 { border-color: #fbcfe8; }
+.border-pink-300 { border-color: #f9a8d4; }
+.border-pink-400 { border-color: #f472b6; }
+.border-pink-500 { border-color: #ec4899; }
+.border-pink-600 { border-color: #db2777; }
+.border-pink-700 { border-color: #be185d; }
+.border-pink-800 { border-color: #9d174d; }
+.border-pink-900 { border-color: #831843; }
+.border-pink-950 { border-color: #500724; }
+/* ROSE */
+.border-rose-50 { border-color: #fff1f2; }
+.border-rose-100 { border-color: #ffe4e6; }
+.border-rose-200 { border-color: #fecdd3; }
+.border-rose-300 { border-color: #fda4af; }
+.border-rose-400 { border-color: #fb7185; }
+.border-rose-500 { border-color: #f43f5e; }
+.border-rose-600 { border-color: #e11d48; }
+.border-rose-700 { border-color: #be123c; }
+.border-rose-800 { border-color: #9f1239; }
+.border-rose-900 { border-color: #881337; }
+.border-rose-950 { border-color: #4c0519; }
 
-/* Slate Opacity Borders */
-.border-slate-800\/80 { border-color: rgba(30, 41, 59, 0.8); }
-.border-slate-800\/60 { border-color: rgba(30, 41, 59, 0.6); }
-.border-slate-700\/60 { border-color: rgba(51, 65, 85, 0.6); }
-.border-slate-700\/80 { border-color: rgba(51, 65, 85, 0.8); }
+/* Directional Border Colors */
+.border-t-transparent { border-top-color: transparent; }
+.border-t-current { border-top-color: currentColor; }
+.border-t-primary { border-top-color: var(--color-primary); }
+.border-t-secondary { border-top-color: var(--color-secondary); }
+.border-t-accent { border-top-color: var(--color-accent); }
+.border-t-danger { border-top-color: var(--color-danger); }
+
+.border-b-transparent { border-bottom-color: transparent; }
+.border-b-current { border-bottom-color: currentColor; }
+.border-b-primary { border-bottom-color: var(--color-primary); }
+.border-b-secondary { border-bottom-color: var(--color-secondary); }
+.border-b-accent { border-bottom-color: var(--color-accent); }
+.border-b-danger { border-bottom-color: var(--color-danger); }
+
+.border-l-transparent { border-left-color: transparent; }
+.border-l-current { border-left-color: currentColor; }
+.border-l-primary { border-left-color: var(--color-primary); }
+.border-l-secondary { border-left-color: var(--color-secondary); }
+.border-l-accent { border-left-color: var(--color-accent); }
+
+.border-r-transparent { border-right-color: transparent; }
+.border-r-current { border-right-color: currentColor; }
+.border-r-primary { border-right-color: var(--color-primary); }
+.border-r-secondary { border-right-color: var(--color-secondary); }
+.border-r-accent { border-right-color: var(--color-accent); }
 
 /* ==========================================================================
-   Border Styles
-   ========================================================================== */
-.border-solid { border-style: solid; }
-.border-dashed { border-style: dashed; }
-.border-dotted { border-style: dotted; }
-.border-double { border-style: double; }
-.border-none { border-style: none; }
-
-/* ==========================================================================
-   Divide Utilities
+   Divide Utilities (Width, Style, Colors)
    ========================================================================== */
 .divide-x > :not([hidden]) ~ :not([hidden]) {
     border-left-width: 1px;
     border-left-style: solid;
     border-left-color: var(--color-border);
 }
+.divide-x-0 > :not([hidden]) ~ :not([hidden]) { border-left-width: 0px; }
+.divide-x-2 > :not([hidden]) ~ :not([hidden]) { border-left-width: 2px; border-left-style: solid; border-left-color: var(--color-border); }
+.divide-x-4 > :not([hidden]) ~ :not([hidden]) { border-left-width: 4px; border-left-style: solid; border-left-color: var(--color-border); }
+.divide-x-8 > :not([hidden]) ~ :not([hidden]) { border-left-width: 8px; border-left-style: solid; border-left-color: var(--color-border); }
+
 .divide-y > :not([hidden]) ~ :not([hidden]) {
     border-top-width: 1px;
     border-top-style: solid;
     border-top-color: var(--color-border);
 }
+.divide-y-0 > :not([hidden]) ~ :not([hidden]) { border-top-width: 0px; }
+.divide-y-2 > :not([hidden]) ~ :not([hidden]) { border-top-width: 2px; border-top-style: solid; border-top-color: var(--color-border); }
+.divide-y-4 > :not([hidden]) ~ :not([hidden]) { border-top-width: 4px; border-top-style: solid; border-top-color: var(--color-border); }
+.divide-y-8 > :not([hidden]) ~ :not([hidden]) { border-top-width: 8px; border-top-style: solid; border-top-color: var(--color-border); }
+
+.divide-x-reverse > :not([hidden]) ~ :not([hidden]) { border-right-width: 1px; border-left-width: 0px; }
+.divide-y-reverse > :not([hidden]) ~ :not([hidden]) { border-bottom-width: 1px; border-top-width: 0px; }
+
+/* Divide Styles */
+.divide-solid > :not([hidden]) ~ :not([hidden]) { border-style: solid; }
+.divide-dashed > :not([hidden]) ~ :not([hidden]) { border-style: dashed; }
+.divide-dotted > :not([hidden]) ~ :not([hidden]) { border-style: dotted; }
+.divide-double > :not([hidden]) ~ :not([hidden]) { border-style: double; }
+.divide-none > :not([hidden]) ~ :not([hidden]) { border-style: none; }
+
+/* Divide Opacity */
+.divide-opacity-0 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 0; }
+.divide-opacity-25 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 0.25; }
+.divide-opacity-50 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 0.5; }
+.divide-opacity-75 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 0.75; }
+.divide-opacity-100 > :not([hidden]) ~ :not([hidden]) { --tw-divide-opacity: 1; }
+
+/* Divide Colors */
+.divide-inherit > :not([hidden]) ~ :not([hidden]) { border-color: inherit; }
+.divide-current > :not([hidden]) ~ :not([hidden]) { border-color: currentColor; }
+.divide-transparent > :not([hidden]) ~ :not([hidden]) { border-color: transparent; }
+.divide-black > :not([hidden]) ~ :not([hidden]) { border-color: #000000; }
+.divide-white > :not([hidden]) ~ :not([hidden]) { border-color: #ffffff; }
+.divide-primary > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-primary); }
+.divide-primary-hover > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-primary-hover); }
+.divide-primary-light > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-primary-light); }
+.divide-primary-dark > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-primary-dark, #064e3b); }
+.divide-secondary > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-secondary); }
+.divide-secondary-hover > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-secondary-hover); }
+.divide-secondary-light > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-secondary-light); }
+.divide-secondary-dark > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-secondary-dark, #1e293b); }
+.divide-accent > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-accent); }
+.divide-accent-hover > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-accent-hover); }
+.divide-accent-light > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-accent-light); }
+.divide-accent-dark > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-accent-dark, #78350f); }
+.divide-success > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-success); }
+.divide-warning > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-warning); }
+.divide-danger > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-danger); }
+.divide-info > :not([hidden]) ~ :not([hidden]) { border-color: var(--color-info); }
+.divide-slate-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f8fafc; }
 .divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
 .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
 .divide-slate-300 > :not([hidden]) ~ :not([hidden]) { border-color: #cbd5e1; }
+.divide-slate-400 > :not([hidden]) ~ :not([hidden]) { border-color: #94a3b8; }
+.divide-slate-500 > :not([hidden]) ~ :not([hidden]) { border-color: #64748b; }
+.divide-slate-600 > :not([hidden]) ~ :not([hidden]) { border-color: #475569; }
+.divide-slate-700 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
+.divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
+.divide-slate-900 > :not([hidden]) ~ :not([hidden]) { border-color: #0f172a; }
+.divide-slate-950 > :not([hidden]) ~ :not([hidden]) { border-color: #020617; }
+.divide-gray-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f9fafb; }
+.divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f3f4f6; }
+.divide-gray-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e5e7eb; }
+.divide-gray-300 > :not([hidden]) ~ :not([hidden]) { border-color: #d1d5db; }
+.divide-gray-400 > :not([hidden]) ~ :not([hidden]) { border-color: #9ca3af; }
+.divide-gray-500 > :not([hidden]) ~ :not([hidden]) { border-color: #6b7280; }
+.divide-gray-600 > :not([hidden]) ~ :not([hidden]) { border-color: #4b5563; }
+.divide-gray-700 > :not([hidden]) ~ :not([hidden]) { border-color: #374151; }
+.divide-gray-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1f2937; }
+.divide-gray-900 > :not([hidden]) ~ :not([hidden]) { border-color: #111827; }
+.divide-gray-950 > :not([hidden]) ~ :not([hidden]) { border-color: #030712; }
+.divide-zinc-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fafafa; }
+.divide-zinc-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f4f4f5; }
+.divide-zinc-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e4e4e7; }
+.divide-zinc-300 > :not([hidden]) ~ :not([hidden]) { border-color: #d4d4d8; }
+.divide-zinc-400 > :not([hidden]) ~ :not([hidden]) { border-color: #a1a1aa; }
+.divide-zinc-500 > :not([hidden]) ~ :not([hidden]) { border-color: #71717a; }
+.divide-zinc-600 > :not([hidden]) ~ :not([hidden]) { border-color: #52525b; }
+.divide-zinc-700 > :not([hidden]) ~ :not([hidden]) { border-color: #3f3f46; }
+.divide-zinc-800 > :not([hidden]) ~ :not([hidden]) { border-color: #27272a; }
+.divide-zinc-900 > :not([hidden]) ~ :not([hidden]) { border-color: #18181b; }
+.divide-zinc-950 > :not([hidden]) ~ :not([hidden]) { border-color: #09090b; }
+.divide-neutral-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fafafa; }
+.divide-neutral-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f5f5f5; }
+.divide-neutral-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e5e5e5; }
+.divide-neutral-300 > :not([hidden]) ~ :not([hidden]) { border-color: #d4d4d4; }
+.divide-neutral-400 > :not([hidden]) ~ :not([hidden]) { border-color: #a3a3a3; }
+.divide-neutral-500 > :not([hidden]) ~ :not([hidden]) { border-color: #737373; }
+.divide-neutral-600 > :not([hidden]) ~ :not([hidden]) { border-color: #525252; }
+.divide-neutral-700 > :not([hidden]) ~ :not([hidden]) { border-color: #404040; }
+.divide-neutral-800 > :not([hidden]) ~ :not([hidden]) { border-color: #262626; }
+.divide-neutral-900 > :not([hidden]) ~ :not([hidden]) { border-color: #171717; }
+.divide-neutral-950 > :not([hidden]) ~ :not([hidden]) { border-color: #0a0a0a; }
+.divide-stone-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fafaf9; }
+.divide-stone-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f5f5f4; }
+.divide-stone-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e7e5e4; }
+.divide-stone-300 > :not([hidden]) ~ :not([hidden]) { border-color: #d6d3d1; }
+.divide-stone-400 > :not([hidden]) ~ :not([hidden]) { border-color: #a8a29e; }
+.divide-stone-500 > :not([hidden]) ~ :not([hidden]) { border-color: #78716c; }
+.divide-stone-600 > :not([hidden]) ~ :not([hidden]) { border-color: #57534e; }
+.divide-stone-700 > :not([hidden]) ~ :not([hidden]) { border-color: #44403c; }
+.divide-stone-800 > :not([hidden]) ~ :not([hidden]) { border-color: #292524; }
+.divide-stone-900 > :not([hidden]) ~ :not([hidden]) { border-color: #1c1917; }
+.divide-stone-950 > :not([hidden]) ~ :not([hidden]) { border-color: #0c0a09; }
+.divide-red-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fef2f2; }
+.divide-red-100 > :not([hidden]) ~ :not([hidden]) { border-color: #fee2e2; }
+.divide-red-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fecaca; }
+.divide-red-300 > :not([hidden]) ~ :not([hidden]) { border-color: #fca5a5; }
+.divide-red-400 > :not([hidden]) ~ :not([hidden]) { border-color: #f87171; }
+.divide-red-500 > :not([hidden]) ~ :not([hidden]) { border-color: #ef4444; }
+.divide-red-600 > :not([hidden]) ~ :not([hidden]) { border-color: #dc2626; }
+.divide-red-700 > :not([hidden]) ~ :not([hidden]) { border-color: #b91c1c; }
+.divide-red-800 > :not([hidden]) ~ :not([hidden]) { border-color: #991b1b; }
+.divide-red-900 > :not([hidden]) ~ :not([hidden]) { border-color: #7f1d1d; }
+.divide-red-950 > :not([hidden]) ~ :not([hidden]) { border-color: #450a0a; }
+.divide-orange-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fff7ed; }
+.divide-orange-100 > :not([hidden]) ~ :not([hidden]) { border-color: #ffedd5; }
+.divide-orange-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fed7aa; }
+.divide-orange-300 > :not([hidden]) ~ :not([hidden]) { border-color: #fdba74; }
+.divide-orange-400 > :not([hidden]) ~ :not([hidden]) { border-color: #fb923c; }
+.divide-orange-500 > :not([hidden]) ~ :not([hidden]) { border-color: #f97316; }
+.divide-orange-600 > :not([hidden]) ~ :not([hidden]) { border-color: #ea580c; }
+.divide-orange-700 > :not([hidden]) ~ :not([hidden]) { border-color: #c2410c; }
+.divide-orange-800 > :not([hidden]) ~ :not([hidden]) { border-color: #9a3412; }
+.divide-orange-900 > :not([hidden]) ~ :not([hidden]) { border-color: #7c2d12; }
+.divide-orange-950 > :not([hidden]) ~ :not([hidden]) { border-color: #431407; }
+.divide-amber-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fffbeb; }
+.divide-amber-100 > :not([hidden]) ~ :not([hidden]) { border-color: #fef3c7; }
+.divide-amber-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fde68a; }
+.divide-amber-300 > :not([hidden]) ~ :not([hidden]) { border-color: #fcd34d; }
+.divide-amber-400 > :not([hidden]) ~ :not([hidden]) { border-color: #fbbf24; }
+.divide-amber-500 > :not([hidden]) ~ :not([hidden]) { border-color: #f59e0b; }
+.divide-amber-600 > :not([hidden]) ~ :not([hidden]) { border-color: #d97706; }
+.divide-amber-700 > :not([hidden]) ~ :not([hidden]) { border-color: #b45309; }
+.divide-amber-800 > :not([hidden]) ~ :not([hidden]) { border-color: #92400e; }
+.divide-amber-900 > :not([hidden]) ~ :not([hidden]) { border-color: #78350f; }
+.divide-amber-950 > :not([hidden]) ~ :not([hidden]) { border-color: #451a03; }
+.divide-yellow-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fefce8; }
+.divide-yellow-100 > :not([hidden]) ~ :not([hidden]) { border-color: #fef9c3; }
+.divide-yellow-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fef08a; }
+.divide-yellow-300 > :not([hidden]) ~ :not([hidden]) { border-color: #fde047; }
+.divide-yellow-400 > :not([hidden]) ~ :not([hidden]) { border-color: #facc15; }
+.divide-yellow-500 > :not([hidden]) ~ :not([hidden]) { border-color: #eab308; }
+.divide-yellow-600 > :not([hidden]) ~ :not([hidden]) { border-color: #ca8a04; }
+.divide-yellow-700 > :not([hidden]) ~ :not([hidden]) { border-color: #a16207; }
+.divide-yellow-800 > :not([hidden]) ~ :not([hidden]) { border-color: #854d0e; }
+.divide-yellow-900 > :not([hidden]) ~ :not([hidden]) { border-color: #713f12; }
+.divide-yellow-950 > :not([hidden]) ~ :not([hidden]) { border-color: #422006; }
+.divide-lime-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f7fee7; }
+.divide-lime-100 > :not([hidden]) ~ :not([hidden]) { border-color: #ecfccb; }
+.divide-lime-200 > :not([hidden]) ~ :not([hidden]) { border-color: #d9f99d; }
+.divide-lime-300 > :not([hidden]) ~ :not([hidden]) { border-color: #bef264; }
+.divide-lime-400 > :not([hidden]) ~ :not([hidden]) { border-color: #a3e635; }
+.divide-lime-500 > :not([hidden]) ~ :not([hidden]) { border-color: #84cc16; }
+.divide-lime-600 > :not([hidden]) ~ :not([hidden]) { border-color: #65a30d; }
+.divide-lime-700 > :not([hidden]) ~ :not([hidden]) { border-color: #4d7c0f; }
+.divide-lime-800 > :not([hidden]) ~ :not([hidden]) { border-color: #3f6212; }
+.divide-lime-900 > :not([hidden]) ~ :not([hidden]) { border-color: #365314; }
+.divide-lime-950 > :not([hidden]) ~ :not([hidden]) { border-color: #1a2e05; }
+.divide-green-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f0fdf4; }
+.divide-green-100 > :not([hidden]) ~ :not([hidden]) { border-color: #dcfce7; }
+.divide-green-200 > :not([hidden]) ~ :not([hidden]) { border-color: #bbf7d0; }
+.divide-green-300 > :not([hidden]) ~ :not([hidden]) { border-color: #86efac; }
+.divide-green-400 > :not([hidden]) ~ :not([hidden]) { border-color: #4ade80; }
+.divide-green-500 > :not([hidden]) ~ :not([hidden]) { border-color: #22c55e; }
+.divide-green-600 > :not([hidden]) ~ :not([hidden]) { border-color: #16a34a; }
+.divide-green-700 > :not([hidden]) ~ :not([hidden]) { border-color: #15803d; }
+.divide-green-800 > :not([hidden]) ~ :not([hidden]) { border-color: #166534; }
+.divide-green-900 > :not([hidden]) ~ :not([hidden]) { border-color: #14532d; }
+.divide-green-950 > :not([hidden]) ~ :not([hidden]) { border-color: #052e16; }
+.divide-emerald-50 > :not([hidden]) ~ :not([hidden]) { border-color: #ecfdf5; }
+.divide-emerald-100 > :not([hidden]) ~ :not([hidden]) { border-color: #d1fae5; }
+.divide-emerald-200 > :not([hidden]) ~ :not([hidden]) { border-color: #a7f3d0; }
+.divide-emerald-300 > :not([hidden]) ~ :not([hidden]) { border-color: #6ee7b7; }
+.divide-emerald-400 > :not([hidden]) ~ :not([hidden]) { border-color: #34d399; }
+.divide-emerald-500 > :not([hidden]) ~ :not([hidden]) { border-color: #10b981; }
+.divide-emerald-600 > :not([hidden]) ~ :not([hidden]) { border-color: #059669; }
+.divide-emerald-700 > :not([hidden]) ~ :not([hidden]) { border-color: #047857; }
+.divide-emerald-800 > :not([hidden]) ~ :not([hidden]) { border-color: #065f46; }
+.divide-emerald-900 > :not([hidden]) ~ :not([hidden]) { border-color: #064e3b; }
+.divide-emerald-950 > :not([hidden]) ~ :not([hidden]) { border-color: #022c22; }
+.divide-teal-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f0fdfa; }
+.divide-teal-100 > :not([hidden]) ~ :not([hidden]) { border-color: #ccfbf1; }
+.divide-teal-200 > :not([hidden]) ~ :not([hidden]) { border-color: #99f6e4; }
+.divide-teal-300 > :not([hidden]) ~ :not([hidden]) { border-color: #5eead4; }
+.divide-teal-400 > :not([hidden]) ~ :not([hidden]) { border-color: #2dd4bf; }
+.divide-teal-500 > :not([hidden]) ~ :not([hidden]) { border-color: #14b8a6; }
+.divide-teal-600 > :not([hidden]) ~ :not([hidden]) { border-color: #0d9488; }
+.divide-teal-700 > :not([hidden]) ~ :not([hidden]) { border-color: #0f766e; }
+.divide-teal-800 > :not([hidden]) ~ :not([hidden]) { border-color: #115e59; }
+.divide-teal-900 > :not([hidden]) ~ :not([hidden]) { border-color: #134e4a; }
+.divide-teal-950 > :not([hidden]) ~ :not([hidden]) { border-color: #042f2e; }
+.divide-cyan-50 > :not([hidden]) ~ :not([hidden]) { border-color: #ecfeff; }
+.divide-cyan-100 > :not([hidden]) ~ :not([hidden]) { border-color: #cffafe; }
+.divide-cyan-200 > :not([hidden]) ~ :not([hidden]) { border-color: #a5f3fc; }
+.divide-cyan-300 > :not([hidden]) ~ :not([hidden]) { border-color: #67e8f9; }
+.divide-cyan-400 > :not([hidden]) ~ :not([hidden]) { border-color: #22d3ee; }
+.divide-cyan-500 > :not([hidden]) ~ :not([hidden]) { border-color: #06b6d4; }
+.divide-cyan-600 > :not([hidden]) ~ :not([hidden]) { border-color: #0891b2; }
+.divide-cyan-700 > :not([hidden]) ~ :not([hidden]) { border-color: #0e7490; }
+.divide-cyan-800 > :not([hidden]) ~ :not([hidden]) { border-color: #155e75; }
+.divide-cyan-900 > :not([hidden]) ~ :not([hidden]) { border-color: #164e63; }
+.divide-cyan-950 > :not([hidden]) ~ :not([hidden]) { border-color: #083344; }
+.divide-sky-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f0f9ff; }
+.divide-sky-100 > :not([hidden]) ~ :not([hidden]) { border-color: #e0f2fe; }
+.divide-sky-200 > :not([hidden]) ~ :not([hidden]) { border-color: #bae6fd; }
+.divide-sky-300 > :not([hidden]) ~ :not([hidden]) { border-color: #7dd3fc; }
+.divide-sky-400 > :not([hidden]) ~ :not([hidden]) { border-color: #38bdf8; }
+.divide-sky-500 > :not([hidden]) ~ :not([hidden]) { border-color: #0ea5e9; }
+.divide-sky-600 > :not([hidden]) ~ :not([hidden]) { border-color: #0284c7; }
+.divide-sky-700 > :not([hidden]) ~ :not([hidden]) { border-color: #0369a1; }
+.divide-sky-800 > :not([hidden]) ~ :not([hidden]) { border-color: #075985; }
+.divide-sky-900 > :not([hidden]) ~ :not([hidden]) { border-color: #0c4a6e; }
+.divide-sky-950 > :not([hidden]) ~ :not([hidden]) { border-color: #082f49; }
+.divide-blue-50 > :not([hidden]) ~ :not([hidden]) { border-color: #eff6ff; }
+.divide-blue-100 > :not([hidden]) ~ :not([hidden]) { border-color: #dbeafe; }
+.divide-blue-200 > :not([hidden]) ~ :not([hidden]) { border-color: #bfdbfe; }
+.divide-blue-300 > :not([hidden]) ~ :not([hidden]) { border-color: #93c5fd; }
+.divide-blue-400 > :not([hidden]) ~ :not([hidden]) { border-color: #60a5fa; }
+.divide-blue-500 > :not([hidden]) ~ :not([hidden]) { border-color: #3b82f6; }
+.divide-blue-600 > :not([hidden]) ~ :not([hidden]) { border-color: #2563eb; }
+.divide-blue-700 > :not([hidden]) ~ :not([hidden]) { border-color: #1d4ed8; }
+.divide-blue-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1e40af; }
+.divide-blue-900 > :not([hidden]) ~ :not([hidden]) { border-color: #1e3a8a; }
+.divide-blue-950 > :not([hidden]) ~ :not([hidden]) { border-color: #172554; }
+.divide-indigo-50 > :not([hidden]) ~ :not([hidden]) { border-color: #eef2ff; }
+.divide-indigo-100 > :not([hidden]) ~ :not([hidden]) { border-color: #e0e7ff; }
+.divide-indigo-200 > :not([hidden]) ~ :not([hidden]) { border-color: #c7d2fe; }
+.divide-indigo-300 > :not([hidden]) ~ :not([hidden]) { border-color: #a5b4fc; }
+.divide-indigo-400 > :not([hidden]) ~ :not([hidden]) { border-color: #818cf8; }
+.divide-indigo-500 > :not([hidden]) ~ :not([hidden]) { border-color: #6366f1; }
+.divide-indigo-600 > :not([hidden]) ~ :not([hidden]) { border-color: #4f46e5; }
+.divide-indigo-700 > :not([hidden]) ~ :not([hidden]) { border-color: #4338ca; }
+.divide-indigo-800 > :not([hidden]) ~ :not([hidden]) { border-color: #3730a3; }
+.divide-indigo-900 > :not([hidden]) ~ :not([hidden]) { border-color: #312e81; }
+.divide-indigo-950 > :not([hidden]) ~ :not([hidden]) { border-color: #1e1b4b; }
+.divide-violet-50 > :not([hidden]) ~ :not([hidden]) { border-color: #f5f3ff; }
+.divide-violet-100 > :not([hidden]) ~ :not([hidden]) { border-color: #ede9fe; }
+.divide-violet-200 > :not([hidden]) ~ :not([hidden]) { border-color: #ddd6fe; }
+.divide-violet-300 > :not([hidden]) ~ :not([hidden]) { border-color: #c4b5fd; }
+.divide-violet-400 > :not([hidden]) ~ :not([hidden]) { border-color: #a78bfa; }
+.divide-violet-500 > :not([hidden]) ~ :not([hidden]) { border-color: #8b5cf6; }
+.divide-violet-600 > :not([hidden]) ~ :not([hidden]) { border-color: #7c3aed; }
+.divide-violet-700 > :not([hidden]) ~ :not([hidden]) { border-color: #6d28d9; }
+.divide-violet-800 > :not([hidden]) ~ :not([hidden]) { border-color: #5b21b6; }
+.divide-violet-900 > :not([hidden]) ~ :not([hidden]) { border-color: #4c1d95; }
+.divide-violet-950 > :not([hidden]) ~ :not([hidden]) { border-color: #2e1065; }
+.divide-purple-50 > :not([hidden]) ~ :not([hidden]) { border-color: #faf5ff; }
+.divide-purple-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f3e8ff; }
+.divide-purple-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e9d5ff; }
+.divide-purple-300 > :not([hidden]) ~ :not([hidden]) { border-color: #d8b4fe; }
+.divide-purple-400 > :not([hidden]) ~ :not([hidden]) { border-color: #c084fc; }
+.divide-purple-500 > :not([hidden]) ~ :not([hidden]) { border-color: #a855f7; }
+.divide-purple-600 > :not([hidden]) ~ :not([hidden]) { border-color: #9333ea; }
+.divide-purple-700 > :not([hidden]) ~ :not([hidden]) { border-color: #7e22ce; }
+.divide-purple-800 > :not([hidden]) ~ :not([hidden]) { border-color: #6b21a8; }
+.divide-purple-900 > :not([hidden]) ~ :not([hidden]) { border-color: #581c87; }
+.divide-purple-950 > :not([hidden]) ~ :not([hidden]) { border-color: #3b0764; }
+.divide-fuchsia-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fdf4ff; }
+.divide-fuchsia-100 > :not([hidden]) ~ :not([hidden]) { border-color: #fae8ff; }
+.divide-fuchsia-200 > :not([hidden]) ~ :not([hidden]) { border-color: #f5d0fe; }
+.divide-fuchsia-300 > :not([hidden]) ~ :not([hidden]) { border-color: #f0abfc; }
+.divide-fuchsia-400 > :not([hidden]) ~ :not([hidden]) { border-color: #e879f9; }
+.divide-fuchsia-500 > :not([hidden]) ~ :not([hidden]) { border-color: #d946ef; }
+.divide-fuchsia-600 > :not([hidden]) ~ :not([hidden]) { border-color: #c026d3; }
+.divide-fuchsia-700 > :not([hidden]) ~ :not([hidden]) { border-color: #a21caf; }
+.divide-fuchsia-800 > :not([hidden]) ~ :not([hidden]) { border-color: #86198f; }
+.divide-fuchsia-900 > :not([hidden]) ~ :not([hidden]) { border-color: #701a75; }
+.divide-fuchsia-950 > :not([hidden]) ~ :not([hidden]) { border-color: #4a044e; }
+.divide-pink-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fdf2f8; }
+.divide-pink-100 > :not([hidden]) ~ :not([hidden]) { border-color: #fce7f3; }
+.divide-pink-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fbcfe8; }
+.divide-pink-300 > :not([hidden]) ~ :not([hidden]) { border-color: #f9a8d4; }
+.divide-pink-400 > :not([hidden]) ~ :not([hidden]) { border-color: #f472b6; }
+.divide-pink-500 > :not([hidden]) ~ :not([hidden]) { border-color: #ec4899; }
+.divide-pink-600 > :not([hidden]) ~ :not([hidden]) { border-color: #db2777; }
+.divide-pink-700 > :not([hidden]) ~ :not([hidden]) { border-color: #be185d; }
+.divide-pink-800 > :not([hidden]) ~ :not([hidden]) { border-color: #9d174d; }
+.divide-pink-900 > :not([hidden]) ~ :not([hidden]) { border-color: #831843; }
+.divide-pink-950 > :not([hidden]) ~ :not([hidden]) { border-color: #500724; }
+.divide-rose-50 > :not([hidden]) ~ :not([hidden]) { border-color: #fff1f2; }
+.divide-rose-100 > :not([hidden]) ~ :not([hidden]) { border-color: #ffe4e6; }
+.divide-rose-200 > :not([hidden]) ~ :not([hidden]) { border-color: #fecdd3; }
+.divide-rose-300 > :not([hidden]) ~ :not([hidden]) { border-color: #fda4af; }
+.divide-rose-400 > :not([hidden]) ~ :not([hidden]) { border-color: #fb7185; }
+.divide-rose-500 > :not([hidden]) ~ :not([hidden]) { border-color: #f43f5e; }
+.divide-rose-600 > :not([hidden]) ~ :not([hidden]) { border-color: #e11d48; }
+.divide-rose-700 > :not([hidden]) ~ :not([hidden]) { border-color: #be123c; }
+.divide-rose-800 > :not([hidden]) ~ :not([hidden]) { border-color: #9f1239; }
+.divide-rose-900 > :not([hidden]) ~ :not([hidden]) { border-color: #881337; }
+.divide-rose-950 > :not([hidden]) ~ :not([hidden]) { border-color: #4c0519; }
 
 /* ==========================================================================
-   Outline & Ring Utilities
+   Outline Utilities
    ========================================================================== */
 .outline-none { outline: 2px solid transparent; outline-offset: 2px; }
 .outline { outline-style: solid; }
+.outline-0 { outline-width: 0px; }
 .outline-1 { outline-width: 1px; }
 .outline-2 { outline-width: 2px; }
+.outline-4 { outline-width: 4px; }
+.outline-8 { outline-width: 8px; }
 .outline-dashed { outline-style: dashed; }
 .outline-dotted { outline-style: dotted; }
+.outline-double { outline-style: double; }
+
+/* Outline Offsets */
+.outline-offset-0 { outline-offset: 0px; }
 .outline-offset-1 { outline-offset: 1px; }
 .outline-offset-2 { outline-offset: 2px; }
+.outline-offset-4 { outline-offset: 4px; }
+.outline-offset-8 { outline-offset: 8px; }
 
-/* Ring Simulation */
+/* Outline Colors */
+.outline-inherit { outline-color: inherit; }
+.outline-current { outline-color: currentColor; }
+.outline-transparent { outline-color: transparent; }
+.outline-black { outline-color: #000000; }
+.outline-white { outline-color: #ffffff; }
+.outline-primary { outline-color: var(--color-primary); }
+.outline-primary-hover { outline-color: var(--color-primary-hover); }
+.outline-primary-light { outline-color: var(--color-primary-light); }
+.outline-primary-dark { outline-color: var(--color-primary-dark, #064e3b); }
+.outline-secondary { outline-color: var(--color-secondary); }
+.outline-secondary-hover { outline-color: var(--color-secondary-hover); }
+.outline-secondary-light { outline-color: var(--color-secondary-light); }
+.outline-secondary-dark { outline-color: var(--color-secondary-dark, #1e293b); }
+.outline-accent { outline-color: var(--color-accent); }
+.outline-accent-hover { outline-color: var(--color-accent-hover); }
+.outline-accent-light { outline-color: var(--color-accent-light); }
+.outline-accent-dark { outline-color: var(--color-accent-dark, #78350f); }
+.outline-success { outline-color: var(--color-success); }
+.outline-warning { outline-color: var(--color-warning); }
+.outline-danger { outline-color: var(--color-danger); }
+.outline-info { outline-color: var(--color-info); }
+.outline-slate-50 { outline-color: #f8fafc; }
+.outline-slate-100 { outline-color: #f1f5f9; }
+.outline-slate-200 { outline-color: #e2e8f0; }
+.outline-slate-300 { outline-color: #cbd5e1; }
+.outline-slate-400 { outline-color: #94a3b8; }
+.outline-slate-500 { outline-color: #64748b; }
+.outline-slate-600 { outline-color: #475569; }
+.outline-slate-700 { outline-color: #334155; }
+.outline-slate-800 { outline-color: #1e293b; }
+.outline-slate-900 { outline-color: #0f172a; }
+.outline-slate-950 { outline-color: #020617; }
+.outline-gray-50 { outline-color: #f9fafb; }
+.outline-gray-100 { outline-color: #f3f4f6; }
+.outline-gray-200 { outline-color: #e5e7eb; }
+.outline-gray-300 { outline-color: #d1d5db; }
+.outline-gray-400 { outline-color: #9ca3af; }
+.outline-gray-500 { outline-color: #6b7280; }
+.outline-gray-600 { outline-color: #4b5563; }
+.outline-gray-700 { outline-color: #374151; }
+.outline-gray-800 { outline-color: #1f2937; }
+.outline-gray-900 { outline-color: #111827; }
+.outline-gray-950 { outline-color: #030712; }
+.outline-zinc-50 { outline-color: #fafafa; }
+.outline-zinc-100 { outline-color: #f4f4f5; }
+.outline-zinc-200 { outline-color: #e4e4e7; }
+.outline-zinc-300 { outline-color: #d4d4d8; }
+.outline-zinc-400 { outline-color: #a1a1aa; }
+.outline-zinc-500 { outline-color: #71717a; }
+.outline-zinc-600 { outline-color: #52525b; }
+.outline-zinc-700 { outline-color: #3f3f46; }
+.outline-zinc-800 { outline-color: #27272a; }
+.outline-zinc-900 { outline-color: #18181b; }
+.outline-zinc-950 { outline-color: #09090b; }
+.outline-neutral-50 { outline-color: #fafafa; }
+.outline-neutral-100 { outline-color: #f5f5f5; }
+.outline-neutral-200 { outline-color: #e5e5e5; }
+.outline-neutral-300 { outline-color: #d4d4d4; }
+.outline-neutral-400 { outline-color: #a3a3a3; }
+.outline-neutral-500 { outline-color: #737373; }
+.outline-neutral-600 { outline-color: #525252; }
+.outline-neutral-700 { outline-color: #404040; }
+.outline-neutral-800 { outline-color: #262626; }
+.outline-neutral-900 { outline-color: #171717; }
+.outline-neutral-950 { outline-color: #0a0a0a; }
+.outline-stone-50 { outline-color: #fafaf9; }
+.outline-stone-100 { outline-color: #f5f5f4; }
+.outline-stone-200 { outline-color: #e7e5e4; }
+.outline-stone-300 { outline-color: #d6d3d1; }
+.outline-stone-400 { outline-color: #a8a29e; }
+.outline-stone-500 { outline-color: #78716c; }
+.outline-stone-600 { outline-color: #57534e; }
+.outline-stone-700 { outline-color: #44403c; }
+.outline-stone-800 { outline-color: #292524; }
+.outline-stone-900 { outline-color: #1c1917; }
+.outline-stone-950 { outline-color: #0c0a09; }
+.outline-red-50 { outline-color: #fef2f2; }
+.outline-red-100 { outline-color: #fee2e2; }
+.outline-red-200 { outline-color: #fecaca; }
+.outline-red-300 { outline-color: #fca5a5; }
+.outline-red-400 { outline-color: #f87171; }
+.outline-red-500 { outline-color: #ef4444; }
+.outline-red-600 { outline-color: #dc2626; }
+.outline-red-700 { outline-color: #b91c1c; }
+.outline-red-800 { outline-color: #991b1b; }
+.outline-red-900 { outline-color: #7f1d1d; }
+.outline-red-950 { outline-color: #450a0a; }
+.outline-orange-50 { outline-color: #fff7ed; }
+.outline-orange-100 { outline-color: #ffedd5; }
+.outline-orange-200 { outline-color: #fed7aa; }
+.outline-orange-300 { outline-color: #fdba74; }
+.outline-orange-400 { outline-color: #fb923c; }
+.outline-orange-500 { outline-color: #f97316; }
+.outline-orange-600 { outline-color: #ea580c; }
+.outline-orange-700 { outline-color: #c2410c; }
+.outline-orange-800 { outline-color: #9a3412; }
+.outline-orange-900 { outline-color: #7c2d12; }
+.outline-orange-950 { outline-color: #431407; }
+.outline-amber-50 { outline-color: #fffbeb; }
+.outline-amber-100 { outline-color: #fef3c7; }
+.outline-amber-200 { outline-color: #fde68a; }
+.outline-amber-300 { outline-color: #fcd34d; }
+.outline-amber-400 { outline-color: #fbbf24; }
+.outline-amber-500 { outline-color: #f59e0b; }
+.outline-amber-600 { outline-color: #d97706; }
+.outline-amber-700 { outline-color: #b45309; }
+.outline-amber-800 { outline-color: #92400e; }
+.outline-amber-900 { outline-color: #78350f; }
+.outline-amber-950 { outline-color: #451a03; }
+.outline-yellow-50 { outline-color: #fefce8; }
+.outline-yellow-100 { outline-color: #fef9c3; }
+.outline-yellow-200 { outline-color: #fef08a; }
+.outline-yellow-300 { outline-color: #fde047; }
+.outline-yellow-400 { outline-color: #facc15; }
+.outline-yellow-500 { outline-color: #eab308; }
+.outline-yellow-600 { outline-color: #ca8a04; }
+.outline-yellow-700 { outline-color: #a16207; }
+.outline-yellow-800 { outline-color: #854d0e; }
+.outline-yellow-900 { outline-color: #713f12; }
+.outline-yellow-950 { outline-color: #422006; }
+.outline-lime-50 { outline-color: #f7fee7; }
+.outline-lime-100 { outline-color: #ecfccb; }
+.outline-lime-200 { outline-color: #d9f99d; }
+.outline-lime-300 { outline-color: #bef264; }
+.outline-lime-400 { outline-color: #a3e635; }
+.outline-lime-500 { outline-color: #84cc16; }
+.outline-lime-600 { outline-color: #65a30d; }
+.outline-lime-700 { outline-color: #4d7c0f; }
+.outline-lime-800 { outline-color: #3f6212; }
+.outline-lime-900 { outline-color: #365314; }
+.outline-lime-950 { outline-color: #1a2e05; }
+.outline-green-50 { outline-color: #f0fdf4; }
+.outline-green-100 { outline-color: #dcfce7; }
+.outline-green-200 { outline-color: #bbf7d0; }
+.outline-green-300 { outline-color: #86efac; }
+.outline-green-400 { outline-color: #4ade80; }
+.outline-green-500 { outline-color: #22c55e; }
+.outline-green-600 { outline-color: #16a34a; }
+.outline-green-700 { outline-color: #15803d; }
+.outline-green-800 { outline-color: #166534; }
+.outline-green-900 { outline-color: #14532d; }
+.outline-green-950 { outline-color: #052e16; }
+.outline-emerald-50 { outline-color: #ecfdf5; }
+.outline-emerald-100 { outline-color: #d1fae5; }
+.outline-emerald-200 { outline-color: #a7f3d0; }
+.outline-emerald-300 { outline-color: #6ee7b7; }
+.outline-emerald-400 { outline-color: #34d399; }
+.outline-emerald-500 { outline-color: #10b981; }
+.outline-emerald-600 { outline-color: #059669; }
+.outline-emerald-700 { outline-color: #047857; }
+.outline-emerald-800 { outline-color: #065f46; }
+.outline-emerald-900 { outline-color: #064e3b; }
+.outline-emerald-950 { outline-color: #022c22; }
+.outline-teal-50 { outline-color: #f0fdfa; }
+.outline-teal-100 { outline-color: #ccfbf1; }
+.outline-teal-200 { outline-color: #99f6e4; }
+.outline-teal-300 { outline-color: #5eead4; }
+.outline-teal-400 { outline-color: #2dd4bf; }
+.outline-teal-500 { outline-color: #14b8a6; }
+.outline-teal-600 { outline-color: #0d9488; }
+.outline-teal-700 { outline-color: #0f766e; }
+.outline-teal-800 { outline-color: #115e59; }
+.outline-teal-900 { outline-color: #134e4a; }
+.outline-teal-950 { outline-color: #042f2e; }
+.outline-cyan-50 { outline-color: #ecfeff; }
+.outline-cyan-100 { outline-color: #cffafe; }
+.outline-cyan-200 { outline-color: #a5f3fc; }
+.outline-cyan-300 { outline-color: #67e8f9; }
+.outline-cyan-400 { outline-color: #22d3ee; }
+.outline-cyan-500 { outline-color: #06b6d4; }
+.outline-cyan-600 { outline-color: #0891b2; }
+.outline-cyan-700 { outline-color: #0e7490; }
+.outline-cyan-800 { outline-color: #155e75; }
+.outline-cyan-900 { outline-color: #164e63; }
+.outline-cyan-950 { outline-color: #083344; }
+.outline-sky-50 { outline-color: #f0f9ff; }
+.outline-sky-100 { outline-color: #e0f2fe; }
+.outline-sky-200 { outline-color: #bae6fd; }
+.outline-sky-300 { outline-color: #7dd3fc; }
+.outline-sky-400 { outline-color: #38bdf8; }
+.outline-sky-500 { outline-color: #0ea5e9; }
+.outline-sky-600 { outline-color: #0284c7; }
+.outline-sky-700 { outline-color: #0369a1; }
+.outline-sky-800 { outline-color: #075985; }
+.outline-sky-900 { outline-color: #0c4a6e; }
+.outline-sky-950 { outline-color: #082f49; }
+.outline-blue-50 { outline-color: #eff6ff; }
+.outline-blue-100 { outline-color: #dbeafe; }
+.outline-blue-200 { outline-color: #bfdbfe; }
+.outline-blue-300 { outline-color: #93c5fd; }
+.outline-blue-400 { outline-color: #60a5fa; }
+.outline-blue-500 { outline-color: #3b82f6; }
+.outline-blue-600 { outline-color: #2563eb; }
+.outline-blue-700 { outline-color: #1d4ed8; }
+.outline-blue-800 { outline-color: #1e40af; }
+.outline-blue-900 { outline-color: #1e3a8a; }
+.outline-blue-950 { outline-color: #172554; }
+.outline-indigo-50 { outline-color: #eef2ff; }
+.outline-indigo-100 { outline-color: #e0e7ff; }
+.outline-indigo-200 { outline-color: #c7d2fe; }
+.outline-indigo-300 { outline-color: #a5b4fc; }
+.outline-indigo-400 { outline-color: #818cf8; }
+.outline-indigo-500 { outline-color: #6366f1; }
+.outline-indigo-600 { outline-color: #4f46e5; }
+.outline-indigo-700 { outline-color: #4338ca; }
+.outline-indigo-800 { outline-color: #3730a3; }
+.outline-indigo-900 { outline-color: #312e81; }
+.outline-indigo-950 { outline-color: #1e1b4b; }
+.outline-violet-50 { outline-color: #f5f3ff; }
+.outline-violet-100 { outline-color: #ede9fe; }
+.outline-violet-200 { outline-color: #ddd6fe; }
+.outline-violet-300 { outline-color: #c4b5fd; }
+.outline-violet-400 { outline-color: #a78bfa; }
+.outline-violet-500 { outline-color: #8b5cf6; }
+.outline-violet-600 { outline-color: #7c3aed; }
+.outline-violet-700 { outline-color: #6d28d9; }
+.outline-violet-800 { outline-color: #5b21b6; }
+.outline-violet-900 { outline-color: #4c1d95; }
+.outline-violet-950 { outline-color: #2e1065; }
+.outline-purple-50 { outline-color: #faf5ff; }
+.outline-purple-100 { outline-color: #f3e8ff; }
+.outline-purple-200 { outline-color: #e9d5ff; }
+.outline-purple-300 { outline-color: #d8b4fe; }
+.outline-purple-400 { outline-color: #c084fc; }
+.outline-purple-500 { outline-color: #a855f7; }
+.outline-purple-600 { outline-color: #9333ea; }
+.outline-purple-700 { outline-color: #7e22ce; }
+.outline-purple-800 { outline-color: #6b21a8; }
+.outline-purple-900 { outline-color: #581c87; }
+.outline-purple-950 { outline-color: #3b0764; }
+.outline-fuchsia-50 { outline-color: #fdf4ff; }
+.outline-fuchsia-100 { outline-color: #fae8ff; }
+.outline-fuchsia-200 { outline-color: #f5d0fe; }
+.outline-fuchsia-300 { outline-color: #f0abfc; }
+.outline-fuchsia-400 { outline-color: #e879f9; }
+.outline-fuchsia-500 { outline-color: #d946ef; }
+.outline-fuchsia-600 { outline-color: #c026d3; }
+.outline-fuchsia-700 { outline-color: #a21caf; }
+.outline-fuchsia-800 { outline-color: #86198f; }
+.outline-fuchsia-900 { outline-color: #701a75; }
+.outline-fuchsia-950 { outline-color: #4a044e; }
+.outline-pink-50 { outline-color: #fdf2f8; }
+.outline-pink-100 { outline-color: #fce7f3; }
+.outline-pink-200 { outline-color: #fbcfe8; }
+.outline-pink-300 { outline-color: #f9a8d4; }
+.outline-pink-400 { outline-color: #f472b6; }
+.outline-pink-500 { outline-color: #ec4899; }
+.outline-pink-600 { outline-color: #db2777; }
+.outline-pink-700 { outline-color: #be185d; }
+.outline-pink-800 { outline-color: #9d174d; }
+.outline-pink-900 { outline-color: #831843; }
+.outline-pink-950 { outline-color: #500724; }
+.outline-rose-50 { outline-color: #fff1f2; }
+.outline-rose-100 { outline-color: #ffe4e6; }
+.outline-rose-200 { outline-color: #fecdd3; }
+.outline-rose-300 { outline-color: #fda4af; }
+.outline-rose-400 { outline-color: #fb7185; }
+.outline-rose-500 { outline-color: #f43f5e; }
+.outline-rose-600 { outline-color: #e11d48; }
+.outline-rose-700 { outline-color: #be123c; }
+.outline-rose-800 { outline-color: #9f1239; }
+.outline-rose-900 { outline-color: #881337; }
+.outline-rose-950 { outline-color: #4c0519; }
+
+/* ==========================================================================
+   Ring Utilities
+   ========================================================================== */
 .ring-0 { box-shadow: 0 0 0 0px var(--color-primary); }
 .ring-1 { box-shadow: 0 0 0 1px var(--color-primary); }
 .ring-2 { box-shadow: 0 0 0 2px var(--color-primary); }
+.ring { box-shadow: 0 0 0 3px var(--color-primary); }
 .ring-4 { box-shadow: 0 0 0 4px var(--color-primary); }
+.ring-8 { box-shadow: 0 0 0 8px var(--color-primary); }
+.ring-inset { --tw-ring-inset: inset; }
 
+/* Ring Offsets */
+.ring-offset-0 { outline-offset: 0px; --tw-ring-offset-width: 0px; }
+.ring-offset-1 { outline-offset: 1px; --tw-ring-offset-width: 1px; }
+.ring-offset-2 { outline-offset: 2px; --tw-ring-offset-width: 2px; }
+.ring-offset-4 { outline-offset: 4px; --tw-ring-offset-width: 4px; }
+.ring-offset-8 { outline-offset: 8px; --tw-ring-offset-width: 8px; }
+
+/* Ring Colors */
+.ring-inherit { box-shadow: 0 0 0 2px inherit; }
+.ring-current { box-shadow: 0 0 0 2px currentColor; }
+.ring-transparent { box-shadow: 0 0 0 2px transparent; }
+.ring-black { box-shadow: 0 0 0 2px #000000; }
+.ring-white { box-shadow: 0 0 0 2px #ffffff; }
 .ring-primary { box-shadow: 0 0 0 2px var(--color-primary); }
+.ring-primary-hover { box-shadow: 0 0 0 2px var(--color-primary-hover); }
+.ring-primary-light { box-shadow: 0 0 0 2px var(--color-primary-light); }
+.ring-primary-dark { box-shadow: 0 0 0 2px var(--color-primary-dark, #064e3b); }
 .ring-secondary { box-shadow: 0 0 0 2px var(--color-secondary); }
+.ring-secondary-hover { box-shadow: 0 0 0 2px var(--color-secondary-hover); }
+.ring-secondary-light { box-shadow: 0 0 0 2px var(--color-secondary-light); }
+.ring-secondary-dark { box-shadow: 0 0 0 2px var(--color-secondary-dark, #1e293b); }
 .ring-accent { box-shadow: 0 0 0 2px var(--color-accent); }
+.ring-accent-hover { box-shadow: 0 0 0 2px var(--color-accent-hover); }
+.ring-accent-light { box-shadow: 0 0 0 2px var(--color-accent-light); }
+.ring-accent-dark { box-shadow: 0 0 0 2px var(--color-accent-dark, #78350f); }
+.ring-success { box-shadow: 0 0 0 2px var(--color-success); }
+.ring-warning { box-shadow: 0 0 0 2px var(--color-warning); }
 .ring-danger { box-shadow: 0 0 0 2px var(--color-danger); }
+.ring-info { box-shadow: 0 0 0 2px var(--color-info); }
+.ring-slate-50 { box-shadow: 0 0 0 2px #f8fafc; }
+.ring-slate-100 { box-shadow: 0 0 0 2px #f1f5f9; }
 .ring-slate-200 { box-shadow: 0 0 0 2px #e2e8f0; }
+.ring-slate-300 { box-shadow: 0 0 0 2px #cbd5e1; }
+.ring-slate-400 { box-shadow: 0 0 0 2px #94a3b8; }
+.ring-slate-500 { box-shadow: 0 0 0 2px #64748b; }
+.ring-slate-600 { box-shadow: 0 0 0 2px #475569; }
+.ring-slate-700 { box-shadow: 0 0 0 2px #334155; }
+.ring-slate-800 { box-shadow: 0 0 0 2px #1e293b; }
+.ring-slate-900 { box-shadow: 0 0 0 2px #0f172a; }
+.ring-slate-950 { box-shadow: 0 0 0 2px #020617; }
+.ring-gray-50 { box-shadow: 0 0 0 2px #f9fafb; }
+.ring-gray-100 { box-shadow: 0 0 0 2px #f3f4f6; }
+.ring-gray-200 { box-shadow: 0 0 0 2px #e5e7eb; }
+.ring-gray-300 { box-shadow: 0 0 0 2px #d1d5db; }
+.ring-gray-400 { box-shadow: 0 0 0 2px #9ca3af; }
+.ring-gray-500 { box-shadow: 0 0 0 2px #6b7280; }
+.ring-gray-600 { box-shadow: 0 0 0 2px #4b5563; }
+.ring-gray-700 { box-shadow: 0 0 0 2px #374151; }
+.ring-gray-800 { box-shadow: 0 0 0 2px #1f2937; }
+.ring-gray-900 { box-shadow: 0 0 0 2px #111827; }
+.ring-gray-950 { box-shadow: 0 0 0 2px #030712; }
+.ring-zinc-50 { box-shadow: 0 0 0 2px #fafafa; }
+.ring-zinc-100 { box-shadow: 0 0 0 2px #f4f4f5; }
+.ring-zinc-200 { box-shadow: 0 0 0 2px #e4e4e7; }
+.ring-zinc-300 { box-shadow: 0 0 0 2px #d4d4d8; }
+.ring-zinc-400 { box-shadow: 0 0 0 2px #a1a1aa; }
+.ring-zinc-500 { box-shadow: 0 0 0 2px #71717a; }
+.ring-zinc-600 { box-shadow: 0 0 0 2px #52525b; }
+.ring-zinc-700 { box-shadow: 0 0 0 2px #3f3f46; }
+.ring-zinc-800 { box-shadow: 0 0 0 2px #27272a; }
+.ring-zinc-900 { box-shadow: 0 0 0 2px #18181b; }
+.ring-zinc-950 { box-shadow: 0 0 0 2px #09090b; }
+.ring-neutral-50 { box-shadow: 0 0 0 2px #fafafa; }
+.ring-neutral-100 { box-shadow: 0 0 0 2px #f5f5f5; }
+.ring-neutral-200 { box-shadow: 0 0 0 2px #e5e5e5; }
+.ring-neutral-300 { box-shadow: 0 0 0 2px #d4d4d4; }
+.ring-neutral-400 { box-shadow: 0 0 0 2px #a3a3a3; }
+.ring-neutral-500 { box-shadow: 0 0 0 2px #737373; }
+.ring-neutral-600 { box-shadow: 0 0 0 2px #525252; }
+.ring-neutral-700 { box-shadow: 0 0 0 2px #404040; }
+.ring-neutral-800 { box-shadow: 0 0 0 2px #262626; }
+.ring-neutral-900 { box-shadow: 0 0 0 2px #171717; }
+.ring-neutral-950 { box-shadow: 0 0 0 2px #0a0a0a; }
+.ring-stone-50 { box-shadow: 0 0 0 2px #fafaf9; }
+.ring-stone-100 { box-shadow: 0 0 0 2px #f5f5f4; }
+.ring-stone-200 { box-shadow: 0 0 0 2px #e7e5e4; }
+.ring-stone-300 { box-shadow: 0 0 0 2px #d6d3d1; }
+.ring-stone-400 { box-shadow: 0 0 0 2px #a8a29e; }
+.ring-stone-500 { box-shadow: 0 0 0 2px #78716c; }
+.ring-stone-600 { box-shadow: 0 0 0 2px #57534e; }
+.ring-stone-700 { box-shadow: 0 0 0 2px #44403c; }
+.ring-stone-800 { box-shadow: 0 0 0 2px #292524; }
+.ring-stone-900 { box-shadow: 0 0 0 2px #1c1917; }
+.ring-stone-950 { box-shadow: 0 0 0 2px #0c0a09; }
+.ring-red-50 { box-shadow: 0 0 0 2px #fef2f2; }
+.ring-red-100 { box-shadow: 0 0 0 2px #fee2e2; }
+.ring-red-200 { box-shadow: 0 0 0 2px #fecaca; }
+.ring-red-300 { box-shadow: 0 0 0 2px #fca5a5; }
+.ring-red-400 { box-shadow: 0 0 0 2px #f87171; }
+.ring-red-500 { box-shadow: 0 0 0 2px #ef4444; }
+.ring-red-600 { box-shadow: 0 0 0 2px #dc2626; }
+.ring-red-700 { box-shadow: 0 0 0 2px #b91c1c; }
+.ring-red-800 { box-shadow: 0 0 0 2px #991b1b; }
+.ring-red-900 { box-shadow: 0 0 0 2px #7f1d1d; }
+.ring-red-950 { box-shadow: 0 0 0 2px #450a0a; }
+.ring-orange-50 { box-shadow: 0 0 0 2px #fff7ed; }
+.ring-orange-100 { box-shadow: 0 0 0 2px #ffedd5; }
+.ring-orange-200 { box-shadow: 0 0 0 2px #fed7aa; }
+.ring-orange-300 { box-shadow: 0 0 0 2px #fdba74; }
+.ring-orange-400 { box-shadow: 0 0 0 2px #fb923c; }
+.ring-orange-500 { box-shadow: 0 0 0 2px #f97316; }
+.ring-orange-600 { box-shadow: 0 0 0 2px #ea580c; }
+.ring-orange-700 { box-shadow: 0 0 0 2px #c2410c; }
+.ring-orange-800 { box-shadow: 0 0 0 2px #9a3412; }
+.ring-orange-900 { box-shadow: 0 0 0 2px #7c2d12; }
+.ring-orange-950 { box-shadow: 0 0 0 2px #431407; }
+.ring-amber-50 { box-shadow: 0 0 0 2px #fffbeb; }
+.ring-amber-100 { box-shadow: 0 0 0 2px #fef3c7; }
+.ring-amber-200 { box-shadow: 0 0 0 2px #fde68a; }
+.ring-amber-300 { box-shadow: 0 0 0 2px #fcd34d; }
+.ring-amber-400 { box-shadow: 0 0 0 2px #fbbf24; }
+.ring-amber-500 { box-shadow: 0 0 0 2px #f59e0b; }
+.ring-amber-600 { box-shadow: 0 0 0 2px #d97706; }
+.ring-amber-700 { box-shadow: 0 0 0 2px #b45309; }
+.ring-amber-800 { box-shadow: 0 0 0 2px #92400e; }
+.ring-amber-900 { box-shadow: 0 0 0 2px #78350f; }
+.ring-amber-950 { box-shadow: 0 0 0 2px #451a03; }
+.ring-yellow-50 { box-shadow: 0 0 0 2px #fefce8; }
+.ring-yellow-100 { box-shadow: 0 0 0 2px #fef9c3; }
+.ring-yellow-200 { box-shadow: 0 0 0 2px #fef08a; }
+.ring-yellow-300 { box-shadow: 0 0 0 2px #fde047; }
+.ring-yellow-400 { box-shadow: 0 0 0 2px #facc15; }
+.ring-yellow-500 { box-shadow: 0 0 0 2px #eab308; }
+.ring-yellow-600 { box-shadow: 0 0 0 2px #ca8a04; }
+.ring-yellow-700 { box-shadow: 0 0 0 2px #a16207; }
+.ring-yellow-800 { box-shadow: 0 0 0 2px #854d0e; }
+.ring-yellow-900 { box-shadow: 0 0 0 2px #713f12; }
+.ring-yellow-950 { box-shadow: 0 0 0 2px #422006; }
+.ring-lime-50 { box-shadow: 0 0 0 2px #f7fee7; }
+.ring-lime-100 { box-shadow: 0 0 0 2px #ecfccb; }
+.ring-lime-200 { box-shadow: 0 0 0 2px #d9f99d; }
+.ring-lime-300 { box-shadow: 0 0 0 2px #bef264; }
+.ring-lime-400 { box-shadow: 0 0 0 2px #a3e635; }
+.ring-lime-500 { box-shadow: 0 0 0 2px #84cc16; }
+.ring-lime-600 { box-shadow: 0 0 0 2px #65a30d; }
+.ring-lime-700 { box-shadow: 0 0 0 2px #4d7c0f; }
+.ring-lime-800 { box-shadow: 0 0 0 2px #3f6212; }
+.ring-lime-900 { box-shadow: 0 0 0 2px #365314; }
+.ring-lime-950 { box-shadow: 0 0 0 2px #1a2e05; }
+.ring-green-50 { box-shadow: 0 0 0 2px #f0fdf4; }
+.ring-green-100 { box-shadow: 0 0 0 2px #dcfce7; }
+.ring-green-200 { box-shadow: 0 0 0 2px #bbf7d0; }
+.ring-green-300 { box-shadow: 0 0 0 2px #86efac; }
+.ring-green-400 { box-shadow: 0 0 0 2px #4ade80; }
+.ring-green-500 { box-shadow: 0 0 0 2px #22c55e; }
+.ring-green-600 { box-shadow: 0 0 0 2px #16a34a; }
+.ring-green-700 { box-shadow: 0 0 0 2px #15803d; }
+.ring-green-800 { box-shadow: 0 0 0 2px #166534; }
+.ring-green-900 { box-shadow: 0 0 0 2px #14532d; }
+.ring-green-950 { box-shadow: 0 0 0 2px #052e16; }
+.ring-emerald-50 { box-shadow: 0 0 0 2px #ecfdf5; }
+.ring-emerald-100 { box-shadow: 0 0 0 2px #d1fae5; }
+.ring-emerald-200 { box-shadow: 0 0 0 2px #a7f3d0; }
+.ring-emerald-300 { box-shadow: 0 0 0 2px #6ee7b7; }
+.ring-emerald-400 { box-shadow: 0 0 0 2px #34d399; }
 .ring-emerald-500 { box-shadow: 0 0 0 2px #10b981; }
+.ring-emerald-600 { box-shadow: 0 0 0 2px #059669; }
+.ring-emerald-700 { box-shadow: 0 0 0 2px #047857; }
+.ring-emerald-800 { box-shadow: 0 0 0 2px #065f46; }
+.ring-emerald-900 { box-shadow: 0 0 0 2px #064e3b; }
+.ring-emerald-950 { box-shadow: 0 0 0 2px #022c22; }
+.ring-teal-50 { box-shadow: 0 0 0 2px #f0fdfa; }
+.ring-teal-100 { box-shadow: 0 0 0 2px #ccfbf1; }
+.ring-teal-200 { box-shadow: 0 0 0 2px #99f6e4; }
+.ring-teal-300 { box-shadow: 0 0 0 2px #5eead4; }
+.ring-teal-400 { box-shadow: 0 0 0 2px #2dd4bf; }
+.ring-teal-500 { box-shadow: 0 0 0 2px #14b8a6; }
+.ring-teal-600 { box-shadow: 0 0 0 2px #0d9488; }
+.ring-teal-700 { box-shadow: 0 0 0 2px #0f766e; }
+.ring-teal-800 { box-shadow: 0 0 0 2px #115e59; }
+.ring-teal-900 { box-shadow: 0 0 0 2px #134e4a; }
+.ring-teal-950 { box-shadow: 0 0 0 2px #042f2e; }
+.ring-cyan-50 { box-shadow: 0 0 0 2px #ecfeff; }
+.ring-cyan-100 { box-shadow: 0 0 0 2px #cffafe; }
+.ring-cyan-200 { box-shadow: 0 0 0 2px #a5f3fc; }
+.ring-cyan-300 { box-shadow: 0 0 0 2px #67e8f9; }
+.ring-cyan-400 { box-shadow: 0 0 0 2px #22d3ee; }
+.ring-cyan-500 { box-shadow: 0 0 0 2px #06b6d4; }
+.ring-cyan-600 { box-shadow: 0 0 0 2px #0891b2; }
+.ring-cyan-700 { box-shadow: 0 0 0 2px #0e7490; }
+.ring-cyan-800 { box-shadow: 0 0 0 2px #155e75; }
+.ring-cyan-900 { box-shadow: 0 0 0 2px #164e63; }
+.ring-cyan-950 { box-shadow: 0 0 0 2px #083344; }
+.ring-sky-50 { box-shadow: 0 0 0 2px #f0f9ff; }
+.ring-sky-100 { box-shadow: 0 0 0 2px #e0f2fe; }
+.ring-sky-200 { box-shadow: 0 0 0 2px #bae6fd; }
+.ring-sky-300 { box-shadow: 0 0 0 2px #7dd3fc; }
+.ring-sky-400 { box-shadow: 0 0 0 2px #38bdf8; }
+.ring-sky-500 { box-shadow: 0 0 0 2px #0ea5e9; }
+.ring-sky-600 { box-shadow: 0 0 0 2px #0284c7; }
+.ring-sky-700 { box-shadow: 0 0 0 2px #0369a1; }
+.ring-sky-800 { box-shadow: 0 0 0 2px #075985; }
+.ring-sky-900 { box-shadow: 0 0 0 2px #0c4a6e; }
+.ring-sky-950 { box-shadow: 0 0 0 2px #082f49; }
+.ring-blue-50 { box-shadow: 0 0 0 2px #eff6ff; }
+.ring-blue-100 { box-shadow: 0 0 0 2px #dbeafe; }
+.ring-blue-200 { box-shadow: 0 0 0 2px #bfdbfe; }
+.ring-blue-300 { box-shadow: 0 0 0 2px #93c5fd; }
+.ring-blue-400 { box-shadow: 0 0 0 2px #60a5fa; }
+.ring-blue-500 { box-shadow: 0 0 0 2px #3b82f6; }
+.ring-blue-600 { box-shadow: 0 0 0 2px #2563eb; }
+.ring-blue-700 { box-shadow: 0 0 0 2px #1d4ed8; }
+.ring-blue-800 { box-shadow: 0 0 0 2px #1e40af; }
+.ring-blue-900 { box-shadow: 0 0 0 2px #1e3a8a; }
+.ring-blue-950 { box-shadow: 0 0 0 2px #172554; }
+.ring-indigo-50 { box-shadow: 0 0 0 2px #eef2ff; }
+.ring-indigo-100 { box-shadow: 0 0 0 2px #e0e7ff; }
+.ring-indigo-200 { box-shadow: 0 0 0 2px #c7d2fe; }
+.ring-indigo-300 { box-shadow: 0 0 0 2px #a5b4fc; }
+.ring-indigo-400 { box-shadow: 0 0 0 2px #818cf8; }
+.ring-indigo-500 { box-shadow: 0 0 0 2px #6366f1; }
+.ring-indigo-600 { box-shadow: 0 0 0 2px #4f46e5; }
+.ring-indigo-700 { box-shadow: 0 0 0 2px #4338ca; }
+.ring-indigo-800 { box-shadow: 0 0 0 2px #3730a3; }
+.ring-indigo-900 { box-shadow: 0 0 0 2px #312e81; }
+.ring-indigo-950 { box-shadow: 0 0 0 2px #1e1b4b; }
+.ring-violet-50 { box-shadow: 0 0 0 2px #f5f3ff; }
+.ring-violet-100 { box-shadow: 0 0 0 2px #ede9fe; }
+.ring-violet-200 { box-shadow: 0 0 0 2px #ddd6fe; }
+.ring-violet-300 { box-shadow: 0 0 0 2px #c4b5fd; }
+.ring-violet-400 { box-shadow: 0 0 0 2px #a78bfa; }
+.ring-violet-500 { box-shadow: 0 0 0 2px #8b5cf6; }
+.ring-violet-600 { box-shadow: 0 0 0 2px #7c3aed; }
+.ring-violet-700 { box-shadow: 0 0 0 2px #6d28d9; }
+.ring-violet-800 { box-shadow: 0 0 0 2px #5b21b6; }
+.ring-violet-900 { box-shadow: 0 0 0 2px #4c1d95; }
+.ring-violet-950 { box-shadow: 0 0 0 2px #2e1065; }
+.ring-purple-50 { box-shadow: 0 0 0 2px #faf5ff; }
+.ring-purple-100 { box-shadow: 0 0 0 2px #f3e8ff; }
+.ring-purple-200 { box-shadow: 0 0 0 2px #e9d5ff; }
+.ring-purple-300 { box-shadow: 0 0 0 2px #d8b4fe; }
+.ring-purple-400 { box-shadow: 0 0 0 2px #c084fc; }
+.ring-purple-500 { box-shadow: 0 0 0 2px #a855f7; }
+.ring-purple-600 { box-shadow: 0 0 0 2px #9333ea; }
+.ring-purple-700 { box-shadow: 0 0 0 2px #7e22ce; }
+.ring-purple-800 { box-shadow: 0 0 0 2px #6b21a8; }
+.ring-purple-900 { box-shadow: 0 0 0 2px #581c87; }
+.ring-purple-950 { box-shadow: 0 0 0 2px #3b0764; }
+.ring-fuchsia-50 { box-shadow: 0 0 0 2px #fdf4ff; }
+.ring-fuchsia-100 { box-shadow: 0 0 0 2px #fae8ff; }
+.ring-fuchsia-200 { box-shadow: 0 0 0 2px #f5d0fe; }
+.ring-fuchsia-300 { box-shadow: 0 0 0 2px #f0abfc; }
+.ring-fuchsia-400 { box-shadow: 0 0 0 2px #e879f9; }
+.ring-fuchsia-500 { box-shadow: 0 0 0 2px #d946ef; }
+.ring-fuchsia-600 { box-shadow: 0 0 0 2px #c026d3; }
+.ring-fuchsia-700 { box-shadow: 0 0 0 2px #a21caf; }
+.ring-fuchsia-800 { box-shadow: 0 0 0 2px #86198f; }
+.ring-fuchsia-900 { box-shadow: 0 0 0 2px #701a75; }
+.ring-fuchsia-950 { box-shadow: 0 0 0 2px #4a044e; }
+.ring-pink-50 { box-shadow: 0 0 0 2px #fdf2f8; }
+.ring-pink-100 { box-shadow: 0 0 0 2px #fce7f3; }
+.ring-pink-200 { box-shadow: 0 0 0 2px #fbcfe8; }
+.ring-pink-300 { box-shadow: 0 0 0 2px #f9a8d4; }
+.ring-pink-400 { box-shadow: 0 0 0 2px #f472b6; }
+.ring-pink-500 { box-shadow: 0 0 0 2px #ec4899; }
+.ring-pink-600 { box-shadow: 0 0 0 2px #db2777; }
+.ring-pink-700 { box-shadow: 0 0 0 2px #be185d; }
+.ring-pink-800 { box-shadow: 0 0 0 2px #9d174d; }
+.ring-pink-900 { box-shadow: 0 0 0 2px #831843; }
+.ring-pink-950 { box-shadow: 0 0 0 2px #500724; }
+.ring-rose-50 { box-shadow: 0 0 0 2px #fff1f2; }
+.ring-rose-100 { box-shadow: 0 0 0 2px #ffe4e6; }
+.ring-rose-200 { box-shadow: 0 0 0 2px #fecdd3; }
+.ring-rose-300 { box-shadow: 0 0 0 2px #fda4af; }
+.ring-rose-400 { box-shadow: 0 0 0 2px #fb7185; }
+.ring-rose-500 { box-shadow: 0 0 0 2px #f43f5e; }
+.ring-rose-600 { box-shadow: 0 0 0 2px #e11d48; }
+.ring-rose-700 { box-shadow: 0 0 0 2px #be123c; }
+.ring-rose-800 { box-shadow: 0 0 0 2px #9f1239; }
+.ring-rose-900 { box-shadow: 0 0 0 2px #881337; }
+.ring-rose-950 { box-shadow: 0 0 0 2px #4c0519; }
 
-.ring-offset-1 { outline-offset: 1px; }
-.ring-offset-2 { outline-offset: 2px; }
+/* Ring Offset Colors */
+.ring-offset-inherit { --tw-ring-offset-color: inherit; }
+.ring-offset-current { --tw-ring-offset-color: currentColor; }
+.ring-offset-transparent { --tw-ring-offset-color: transparent; }
+.ring-offset-black { --tw-ring-offset-color: #000000; }
+.ring-offset-white { --tw-ring-offset-color: #ffffff; }
+.ring-offset-primary { --tw-ring-offset-color: var(--color-primary); }
+.ring-offset-primary-hover { --tw-ring-offset-color: var(--color-primary-hover); }
+.ring-offset-primary-light { --tw-ring-offset-color: var(--color-primary-light); }
+.ring-offset-primary-dark { --tw-ring-offset-color: var(--color-primary-dark, #064e3b); }
+.ring-offset-secondary { --tw-ring-offset-color: var(--color-secondary); }
+.ring-offset-secondary-hover { --tw-ring-offset-color: var(--color-secondary-hover); }
+.ring-offset-secondary-light { --tw-ring-offset-color: var(--color-secondary-light); }
+.ring-offset-secondary-dark { --tw-ring-offset-color: var(--color-secondary-dark, #1e293b); }
+.ring-offset-accent { --tw-ring-offset-color: var(--color-accent); }
+.ring-offset-accent-hover { --tw-ring-offset-color: var(--color-accent-hover); }
+.ring-offset-accent-light { --tw-ring-offset-color: var(--color-accent-light); }
+.ring-offset-accent-dark { --tw-ring-offset-color: var(--color-accent-dark, #78350f); }
+.ring-offset-success { --tw-ring-offset-color: var(--color-success); }
+.ring-offset-warning { --tw-ring-offset-color: var(--color-warning); }
+.ring-offset-danger { --tw-ring-offset-color: var(--color-danger); }
+.ring-offset-info { --tw-ring-offset-color: var(--color-info); }
+.ring-offset-slate-50 { --tw-ring-offset-color: #f8fafc; }
+.ring-offset-slate-100 { --tw-ring-offset-color: #f1f5f9; }
+.ring-offset-slate-200 { --tw-ring-offset-color: #e2e8f0; }
+.ring-offset-slate-300 { --tw-ring-offset-color: #cbd5e1; }
+.ring-offset-slate-400 { --tw-ring-offset-color: #94a3b8; }
+.ring-offset-slate-500 { --tw-ring-offset-color: #64748b; }
+.ring-offset-slate-600 { --tw-ring-offset-color: #475569; }
+.ring-offset-slate-700 { --tw-ring-offset-color: #334155; }
+.ring-offset-slate-800 { --tw-ring-offset-color: #1e293b; }
+.ring-offset-slate-900 { --tw-ring-offset-color: #0f172a; }
+.ring-offset-slate-950 { --tw-ring-offset-color: #020617; }
+.ring-offset-gray-50 { --tw-ring-offset-color: #f9fafb; }
+.ring-offset-gray-100 { --tw-ring-offset-color: #f3f4f6; }
+.ring-offset-gray-200 { --tw-ring-offset-color: #e5e7eb; }
+.ring-offset-gray-300 { --tw-ring-offset-color: #d1d5db; }
+.ring-offset-gray-400 { --tw-ring-offset-color: #9ca3af; }
+.ring-offset-gray-500 { --tw-ring-offset-color: #6b7280; }
+.ring-offset-gray-600 { --tw-ring-offset-color: #4b5563; }
+.ring-offset-gray-700 { --tw-ring-offset-color: #374151; }
+.ring-offset-gray-800 { --tw-ring-offset-color: #1f2937; }
+.ring-offset-gray-900 { --tw-ring-offset-color: #111827; }
+.ring-offset-gray-950 { --tw-ring-offset-color: #030712; }
+.ring-offset-zinc-50 { --tw-ring-offset-color: #fafafa; }
+.ring-offset-zinc-100 { --tw-ring-offset-color: #f4f4f5; }
+.ring-offset-zinc-200 { --tw-ring-offset-color: #e4e4e7; }
+.ring-offset-zinc-300 { --tw-ring-offset-color: #d4d4d8; }
+.ring-offset-zinc-400 { --tw-ring-offset-color: #a1a1aa; }
+.ring-offset-zinc-500 { --tw-ring-offset-color: #71717a; }
+.ring-offset-zinc-600 { --tw-ring-offset-color: #52525b; }
+.ring-offset-zinc-700 { --tw-ring-offset-color: #3f3f46; }
+.ring-offset-zinc-800 { --tw-ring-offset-color: #27272a; }
+.ring-offset-zinc-900 { --tw-ring-offset-color: #18181b; }
+.ring-offset-zinc-950 { --tw-ring-offset-color: #09090b; }
+.ring-offset-neutral-50 { --tw-ring-offset-color: #fafafa; }
+.ring-offset-neutral-100 { --tw-ring-offset-color: #f5f5f5; }
+.ring-offset-neutral-200 { --tw-ring-offset-color: #e5e5e5; }
+.ring-offset-neutral-300 { --tw-ring-offset-color: #d4d4d4; }
+.ring-offset-neutral-400 { --tw-ring-offset-color: #a3a3a3; }
+.ring-offset-neutral-500 { --tw-ring-offset-color: #737373; }
+.ring-offset-neutral-600 { --tw-ring-offset-color: #525252; }
+.ring-offset-neutral-700 { --tw-ring-offset-color: #404040; }
+.ring-offset-neutral-800 { --tw-ring-offset-color: #262626; }
+.ring-offset-neutral-900 { --tw-ring-offset-color: #171717; }
+.ring-offset-neutral-950 { --tw-ring-offset-color: #0a0a0a; }
+.ring-offset-stone-50 { --tw-ring-offset-color: #fafaf9; }
+.ring-offset-stone-100 { --tw-ring-offset-color: #f5f5f4; }
+.ring-offset-stone-200 { --tw-ring-offset-color: #e7e5e4; }
+.ring-offset-stone-300 { --tw-ring-offset-color: #d6d3d1; }
+.ring-offset-stone-400 { --tw-ring-offset-color: #a8a29e; }
+.ring-offset-stone-500 { --tw-ring-offset-color: #78716c; }
+.ring-offset-stone-600 { --tw-ring-offset-color: #57534e; }
+.ring-offset-stone-700 { --tw-ring-offset-color: #44403c; }
+.ring-offset-stone-800 { --tw-ring-offset-color: #292524; }
+.ring-offset-stone-900 { --tw-ring-offset-color: #1c1917; }
+.ring-offset-stone-950 { --tw-ring-offset-color: #0c0a09; }
+.ring-offset-red-50 { --tw-ring-offset-color: #fef2f2; }
+.ring-offset-red-100 { --tw-ring-offset-color: #fee2e2; }
+.ring-offset-red-200 { --tw-ring-offset-color: #fecaca; }
+.ring-offset-red-300 { --tw-ring-offset-color: #fca5a5; }
+.ring-offset-red-400 { --tw-ring-offset-color: #f87171; }
+.ring-offset-red-500 { --tw-ring-offset-color: #ef4444; }
+.ring-offset-red-600 { --tw-ring-offset-color: #dc2626; }
+.ring-offset-red-700 { --tw-ring-offset-color: #b91c1c; }
+.ring-offset-red-800 { --tw-ring-offset-color: #991b1b; }
+.ring-offset-red-900 { --tw-ring-offset-color: #7f1d1d; }
+.ring-offset-red-950 { --tw-ring-offset-color: #450a0a; }
+.ring-offset-orange-50 { --tw-ring-offset-color: #fff7ed; }
+.ring-offset-orange-100 { --tw-ring-offset-color: #ffedd5; }
+.ring-offset-orange-200 { --tw-ring-offset-color: #fed7aa; }
+.ring-offset-orange-300 { --tw-ring-offset-color: #fdba74; }
+.ring-offset-orange-400 { --tw-ring-offset-color: #fb923c; }
+.ring-offset-orange-500 { --tw-ring-offset-color: #f97316; }
+.ring-offset-orange-600 { --tw-ring-offset-color: #ea580c; }
+.ring-offset-orange-700 { --tw-ring-offset-color: #c2410c; }
+.ring-offset-orange-800 { --tw-ring-offset-color: #9a3412; }
+.ring-offset-orange-900 { --tw-ring-offset-color: #7c2d12; }
+.ring-offset-orange-950 { --tw-ring-offset-color: #431407; }
+.ring-offset-amber-50 { --tw-ring-offset-color: #fffbeb; }
+.ring-offset-amber-100 { --tw-ring-offset-color: #fef3c7; }
+.ring-offset-amber-200 { --tw-ring-offset-color: #fde68a; }
+.ring-offset-amber-300 { --tw-ring-offset-color: #fcd34d; }
+.ring-offset-amber-400 { --tw-ring-offset-color: #fbbf24; }
+.ring-offset-amber-500 { --tw-ring-offset-color: #f59e0b; }
+.ring-offset-amber-600 { --tw-ring-offset-color: #d97706; }
+.ring-offset-amber-700 { --tw-ring-offset-color: #b45309; }
+.ring-offset-amber-800 { --tw-ring-offset-color: #92400e; }
+.ring-offset-amber-900 { --tw-ring-offset-color: #78350f; }
+.ring-offset-amber-950 { --tw-ring-offset-color: #451a03; }
+.ring-offset-yellow-50 { --tw-ring-offset-color: #fefce8; }
+.ring-offset-yellow-100 { --tw-ring-offset-color: #fef9c3; }
+.ring-offset-yellow-200 { --tw-ring-offset-color: #fef08a; }
+.ring-offset-yellow-300 { --tw-ring-offset-color: #fde047; }
+.ring-offset-yellow-400 { --tw-ring-offset-color: #facc15; }
+.ring-offset-yellow-500 { --tw-ring-offset-color: #eab308; }
+.ring-offset-yellow-600 { --tw-ring-offset-color: #ca8a04; }
+.ring-offset-yellow-700 { --tw-ring-offset-color: #a16207; }
+.ring-offset-yellow-800 { --tw-ring-offset-color: #854d0e; }
+.ring-offset-yellow-900 { --tw-ring-offset-color: #713f12; }
+.ring-offset-yellow-950 { --tw-ring-offset-color: #422006; }
+.ring-offset-lime-50 { --tw-ring-offset-color: #f7fee7; }
+.ring-offset-lime-100 { --tw-ring-offset-color: #ecfccb; }
+.ring-offset-lime-200 { --tw-ring-offset-color: #d9f99d; }
+.ring-offset-lime-300 { --tw-ring-offset-color: #bef264; }
+.ring-offset-lime-400 { --tw-ring-offset-color: #a3e635; }
+.ring-offset-lime-500 { --tw-ring-offset-color: #84cc16; }
+.ring-offset-lime-600 { --tw-ring-offset-color: #65a30d; }
+.ring-offset-lime-700 { --tw-ring-offset-color: #4d7c0f; }
+.ring-offset-lime-800 { --tw-ring-offset-color: #3f6212; }
+.ring-offset-lime-900 { --tw-ring-offset-color: #365314; }
+.ring-offset-lime-950 { --tw-ring-offset-color: #1a2e05; }
+.ring-offset-green-50 { --tw-ring-offset-color: #f0fdf4; }
+.ring-offset-green-100 { --tw-ring-offset-color: #dcfce7; }
+.ring-offset-green-200 { --tw-ring-offset-color: #bbf7d0; }
+.ring-offset-green-300 { --tw-ring-offset-color: #86efac; }
+.ring-offset-green-400 { --tw-ring-offset-color: #4ade80; }
+.ring-offset-green-500 { --tw-ring-offset-color: #22c55e; }
+.ring-offset-green-600 { --tw-ring-offset-color: #16a34a; }
+.ring-offset-green-700 { --tw-ring-offset-color: #15803d; }
+.ring-offset-green-800 { --tw-ring-offset-color: #166534; }
+.ring-offset-green-900 { --tw-ring-offset-color: #14532d; }
+.ring-offset-green-950 { --tw-ring-offset-color: #052e16; }
+.ring-offset-emerald-50 { --tw-ring-offset-color: #ecfdf5; }
+.ring-offset-emerald-100 { --tw-ring-offset-color: #d1fae5; }
+.ring-offset-emerald-200 { --tw-ring-offset-color: #a7f3d0; }
+.ring-offset-emerald-300 { --tw-ring-offset-color: #6ee7b7; }
+.ring-offset-emerald-400 { --tw-ring-offset-color: #34d399; }
+.ring-offset-emerald-500 { --tw-ring-offset-color: #10b981; }
+.ring-offset-emerald-600 { --tw-ring-offset-color: #059669; }
+.ring-offset-emerald-700 { --tw-ring-offset-color: #047857; }
+.ring-offset-emerald-800 { --tw-ring-offset-color: #065f46; }
+.ring-offset-emerald-900 { --tw-ring-offset-color: #064e3b; }
+.ring-offset-emerald-950 { --tw-ring-offset-color: #022c22; }
+.ring-offset-teal-50 { --tw-ring-offset-color: #f0fdfa; }
+.ring-offset-teal-100 { --tw-ring-offset-color: #ccfbf1; }
+.ring-offset-teal-200 { --tw-ring-offset-color: #99f6e4; }
+.ring-offset-teal-300 { --tw-ring-offset-color: #5eead4; }
+.ring-offset-teal-400 { --tw-ring-offset-color: #2dd4bf; }
+.ring-offset-teal-500 { --tw-ring-offset-color: #14b8a6; }
+.ring-offset-teal-600 { --tw-ring-offset-color: #0d9488; }
+.ring-offset-teal-700 { --tw-ring-offset-color: #0f766e; }
+.ring-offset-teal-800 { --tw-ring-offset-color: #115e59; }
+.ring-offset-teal-900 { --tw-ring-offset-color: #134e4a; }
+.ring-offset-teal-950 { --tw-ring-offset-color: #042f2e; }
+.ring-offset-cyan-50 { --tw-ring-offset-color: #ecfeff; }
+.ring-offset-cyan-100 { --tw-ring-offset-color: #cffafe; }
+.ring-offset-cyan-200 { --tw-ring-offset-color: #a5f3fc; }
+.ring-offset-cyan-300 { --tw-ring-offset-color: #67e8f9; }
+.ring-offset-cyan-400 { --tw-ring-offset-color: #22d3ee; }
+.ring-offset-cyan-500 { --tw-ring-offset-color: #06b6d4; }
+.ring-offset-cyan-600 { --tw-ring-offset-color: #0891b2; }
+.ring-offset-cyan-700 { --tw-ring-offset-color: #0e7490; }
+.ring-offset-cyan-800 { --tw-ring-offset-color: #155e75; }
+.ring-offset-cyan-900 { --tw-ring-offset-color: #164e63; }
+.ring-offset-cyan-950 { --tw-ring-offset-color: #083344; }
+.ring-offset-sky-50 { --tw-ring-offset-color: #f0f9ff; }
+.ring-offset-sky-100 { --tw-ring-offset-color: #e0f2fe; }
+.ring-offset-sky-200 { --tw-ring-offset-color: #bae6fd; }
+.ring-offset-sky-300 { --tw-ring-offset-color: #7dd3fc; }
+.ring-offset-sky-400 { --tw-ring-offset-color: #38bdf8; }
+.ring-offset-sky-500 { --tw-ring-offset-color: #0ea5e9; }
+.ring-offset-sky-600 { --tw-ring-offset-color: #0284c7; }
+.ring-offset-sky-700 { --tw-ring-offset-color: #0369a1; }
+.ring-offset-sky-800 { --tw-ring-offset-color: #075985; }
+.ring-offset-sky-900 { --tw-ring-offset-color: #0c4a6e; }
+.ring-offset-sky-950 { --tw-ring-offset-color: #082f49; }
+.ring-offset-blue-50 { --tw-ring-offset-color: #eff6ff; }
+.ring-offset-blue-100 { --tw-ring-offset-color: #dbeafe; }
+.ring-offset-blue-200 { --tw-ring-offset-color: #bfdbfe; }
+.ring-offset-blue-300 { --tw-ring-offset-color: #93c5fd; }
+.ring-offset-blue-400 { --tw-ring-offset-color: #60a5fa; }
+.ring-offset-blue-500 { --tw-ring-offset-color: #3b82f6; }
+.ring-offset-blue-600 { --tw-ring-offset-color: #2563eb; }
+.ring-offset-blue-700 { --tw-ring-offset-color: #1d4ed8; }
+.ring-offset-blue-800 { --tw-ring-offset-color: #1e40af; }
+.ring-offset-blue-900 { --tw-ring-offset-color: #1e3a8a; }
+.ring-offset-blue-950 { --tw-ring-offset-color: #172554; }
+.ring-offset-indigo-50 { --tw-ring-offset-color: #eef2ff; }
+.ring-offset-indigo-100 { --tw-ring-offset-color: #e0e7ff; }
+.ring-offset-indigo-200 { --tw-ring-offset-color: #c7d2fe; }
+.ring-offset-indigo-300 { --tw-ring-offset-color: #a5b4fc; }
+.ring-offset-indigo-400 { --tw-ring-offset-color: #818cf8; }
+.ring-offset-indigo-500 { --tw-ring-offset-color: #6366f1; }
+.ring-offset-indigo-600 { --tw-ring-offset-color: #4f46e5; }
+.ring-offset-indigo-700 { --tw-ring-offset-color: #4338ca; }
+.ring-offset-indigo-800 { --tw-ring-offset-color: #3730a3; }
+.ring-offset-indigo-900 { --tw-ring-offset-color: #312e81; }
+.ring-offset-indigo-950 { --tw-ring-offset-color: #1e1b4b; }
+.ring-offset-violet-50 { --tw-ring-offset-color: #f5f3ff; }
+.ring-offset-violet-100 { --tw-ring-offset-color: #ede9fe; }
+.ring-offset-violet-200 { --tw-ring-offset-color: #ddd6fe; }
+.ring-offset-violet-300 { --tw-ring-offset-color: #c4b5fd; }
+.ring-offset-violet-400 { --tw-ring-offset-color: #a78bfa; }
+.ring-offset-violet-500 { --tw-ring-offset-color: #8b5cf6; }
+.ring-offset-violet-600 { --tw-ring-offset-color: #7c3aed; }
+.ring-offset-violet-700 { --tw-ring-offset-color: #6d28d9; }
+.ring-offset-violet-800 { --tw-ring-offset-color: #5b21b6; }
+.ring-offset-violet-900 { --tw-ring-offset-color: #4c1d95; }
+.ring-offset-violet-950 { --tw-ring-offset-color: #2e1065; }
+.ring-offset-purple-50 { --tw-ring-offset-color: #faf5ff; }
+.ring-offset-purple-100 { --tw-ring-offset-color: #f3e8ff; }
+.ring-offset-purple-200 { --tw-ring-offset-color: #e9d5ff; }
+.ring-offset-purple-300 { --tw-ring-offset-color: #d8b4fe; }
+.ring-offset-purple-400 { --tw-ring-offset-color: #c084fc; }
+.ring-offset-purple-500 { --tw-ring-offset-color: #a855f7; }
+.ring-offset-purple-600 { --tw-ring-offset-color: #9333ea; }
+.ring-offset-purple-700 { --tw-ring-offset-color: #7e22ce; }
+.ring-offset-purple-800 { --tw-ring-offset-color: #6b21a8; }
+.ring-offset-purple-900 { --tw-ring-offset-color: #581c87; }
+.ring-offset-purple-950 { --tw-ring-offset-color: #3b0764; }
+.ring-offset-fuchsia-50 { --tw-ring-offset-color: #fdf4ff; }
+.ring-offset-fuchsia-100 { --tw-ring-offset-color: #fae8ff; }
+.ring-offset-fuchsia-200 { --tw-ring-offset-color: #f5d0fe; }
+.ring-offset-fuchsia-300 { --tw-ring-offset-color: #f0abfc; }
+.ring-offset-fuchsia-400 { --tw-ring-offset-color: #e879f9; }
+.ring-offset-fuchsia-500 { --tw-ring-offset-color: #d946ef; }
+.ring-offset-fuchsia-600 { --tw-ring-offset-color: #c026d3; }
+.ring-offset-fuchsia-700 { --tw-ring-offset-color: #a21caf; }
+.ring-offset-fuchsia-800 { --tw-ring-offset-color: #86198f; }
+.ring-offset-fuchsia-900 { --tw-ring-offset-color: #701a75; }
+.ring-offset-fuchsia-950 { --tw-ring-offset-color: #4a044e; }
+.ring-offset-pink-50 { --tw-ring-offset-color: #fdf2f8; }
+.ring-offset-pink-100 { --tw-ring-offset-color: #fce7f3; }
+.ring-offset-pink-200 { --tw-ring-offset-color: #fbcfe8; }
+.ring-offset-pink-300 { --tw-ring-offset-color: #f9a8d4; }
+.ring-offset-pink-400 { --tw-ring-offset-color: #f472b6; }
+.ring-offset-pink-500 { --tw-ring-offset-color: #ec4899; }
+.ring-offset-pink-600 { --tw-ring-offset-color: #db2777; }
+.ring-offset-pink-700 { --tw-ring-offset-color: #be185d; }
+.ring-offset-pink-800 { --tw-ring-offset-color: #9d174d; }
+.ring-offset-pink-900 { --tw-ring-offset-color: #831843; }
+.ring-offset-pink-950 { --tw-ring-offset-color: #500724; }
+.ring-offset-rose-50 { --tw-ring-offset-color: #fff1f2; }
+.ring-offset-rose-100 { --tw-ring-offset-color: #ffe4e6; }
+.ring-offset-rose-200 { --tw-ring-offset-color: #fecdd3; }
+.ring-offset-rose-300 { --tw-ring-offset-color: #fda4af; }
+.ring-offset-rose-400 { --tw-ring-offset-color: #fb7185; }
+.ring-offset-rose-500 { --tw-ring-offset-color: #f43f5e; }
+.ring-offset-rose-600 { --tw-ring-offset-color: #e11d48; }
+.ring-offset-rose-700 { --tw-ring-offset-color: #be123c; }
+.ring-offset-rose-800 { --tw-ring-offset-color: #9f1239; }
+.ring-offset-rose-900 { --tw-ring-offset-color: #881337; }
+.ring-offset-rose-950 { --tw-ring-offset-color: #4c0519; }
 
 /* ==========================================================================
-   Border Collapse Utilities
+   Border Collapse & Table Utilities
    ========================================================================== */
 .border-collapse { border-collapse: collapse; }
 .border-separate { border-collapse: separate; }
 
+/* Border Spacing */
+.border-spacing-0 { border-spacing: 0px; }
+.border-spacing-px { border-spacing: 1px; }
+.border-spacing-0\.5 { border-spacing: 0.125rem; }
+.border-spacing-1 { border-spacing: 0.25rem; }
+.border-spacing-1\.5 { border-spacing: 0.375rem; }
+.border-spacing-2 { border-spacing: 0.5rem; }
+.border-spacing-2\.5 { border-spacing: 0.625rem; }
+.border-spacing-3 { border-spacing: 0.75rem; }
+.border-spacing-4 { border-spacing: 1rem; }
+.border-spacing-5 { border-spacing: 1.25rem; }
+.border-spacing-6 { border-spacing: 1.5rem; }
+.border-spacing-8 { border-spacing: 2rem; }
+.border-spacing-10 { border-spacing: 2.5rem; }
+.border-spacing-12 { border-spacing: 3rem; }
+
+.border-spacing-x-0 { border-spacing: 0px 0; }
+.border-spacing-x-1 { border-spacing: 0.25rem 0; }
+.border-spacing-x-2 { border-spacing: 0.5rem 0; }
+.border-spacing-x-4 { border-spacing: 1rem 0; }
+.border-spacing-x-6 { border-spacing: 1.5rem 0; }
+.border-spacing-x-8 { border-spacing: 2rem 0; }
+
+.border-spacing-y-0 { border-spacing: 0 0px; }
+.border-spacing-y-1 { border-spacing: 0 0.25rem; }
+.border-spacing-y-2 { border-spacing: 0 0.5rem; }
+.border-spacing-y-4 { border-spacing: 0 1rem; }
+.border-spacing-y-6 { border-spacing: 0 1.5rem; }
+.border-spacing-y-8 { border-spacing: 0 2rem; }
+
+/* Table Layout & Caption */
+.table-auto { table-layout: auto; }
+.table-fixed { table-layout: fixed; }
+.caption-top { caption-side: top; }
+.caption-bottom { caption-side: bottom; }
+
 /* Structural Pseudo-Class Borders */
+.first\:border-t-0:first-child { border-top-width: 0px; }
 .last\:border-b-0:last-child { border-bottom-width: 0px; }
+.first\:rounded-t-lg:first-child { border-top-left-radius: 0.5rem; border-top-right-radius: 0.5rem; }
+.last\:rounded-b-lg:last-child { border-bottom-left-radius: 0.5rem; border-bottom-right-radius: 0.5rem; }

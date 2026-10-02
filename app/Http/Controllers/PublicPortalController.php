@@ -59,6 +59,6 @@ class PublicPortalController extends Controller
      */
     public function login(): View
     {
-        return view('public.login');
+        return view('auth.login');
     }
 }

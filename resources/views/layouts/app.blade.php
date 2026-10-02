@@ -27,7 +27,7 @@
 
         <!-- Page Content -->
         <main class="flex-1 p-4 md:p-6 w-full max-w-full" data-portal-content>
-            @include('components.flash-messages')
+            <x-commons.flash-messages />
             @yield('content')
         </main>
     </div>

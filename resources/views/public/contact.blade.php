@@ -3,29 +3,13 @@
 @section('title', 'Reach the HOA Office, Guardhouse, or Department — Barangay Bagong Nayon 1 HOA')
 
 @section('content')
-<!-- Hero Header Banner -->
-<x-ui.page-hero
-    tag="CONTACT US"
-    title="Reach the HOA office, the<br>guardhouse, or a specific<br>department"
-    subtitle="Walk in during office hours, call the hotlines, or send an inquiry online. Emergency and security lines are answered 24 hours a day."
-/>
-
-<div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20">
-    <!-- 1. 4-Column Quick Contact Cards -->
-    <x-public.contact.office-info />
-
-    <!-- 2. Split 2-Column Section: Inquiry Form & FAQs -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-        <x-public.contact.inquiry-form />
-        <x-public.contact.faq-accordion />
-    </div>
-</div>
+<x-public.contact.contact-view />
 @endsection
 
 @push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // FAQ Accordion Toggle (using data-* attributes and Tailwind 'hidden' utility)
+        // FAQ Accordion Toggle
         const faqToggles = document.querySelectorAll('[data-accordion-trigger]');
         faqToggles.forEach(btn => {
             btn.addEventListener('click', function () {

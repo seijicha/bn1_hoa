@@ -1,6 +1,7 @@
 /**
  * Typography Utilities
- * Font Family, Size, Weight, Tracking, Leading, Alignment, Colors, Transform, Decoration, Overflow
+ * Font Family, Size, Weight, Style, Tracking, Leading, Alignment, Colors, Transform,
+ * Decoration, Overflow, List Style, Indent, Content, Hyphens, Text Wrap, Placeholders, Markers
  */
 
 /* ==========================================================================
@@ -24,6 +25,8 @@
 .text-5xl { font-size: 3rem; line-height: 1; }
 .text-6xl { font-size: 3.75rem; line-height: 1; }
 .text-7xl { font-size: 4.5rem; line-height: 1; }
+.text-8xl { font-size: 6rem; line-height: 1; }
+.text-9xl { font-size: 8rem; line-height: 1; }
 
 /* ==========================================================================
    Font Weight
@@ -41,6 +44,17 @@
 /* Font Style */
 .italic { font-style: italic; }
 .not-italic { font-style: normal; }
+
+/* Font Variant Numeric */
+.normal-nums { font-variant-numeric: normal; }
+.ordinal { font-variant-numeric: ordinal; }
+.slashed-zero { font-variant-numeric: slashed-zero; }
+.lining-nums { font-variant-numeric: lining-nums; }
+.oldstyle-nums { font-variant-numeric: oldstyle-nums; }
+.proportional-nums { font-variant-numeric: proportional-nums; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.diagonal-fractions { font-variant-numeric: diagonal-fractions; }
+.stacked-fractions { font-variant-numeric: stacked-fractions; }
 
 /* ==========================================================================
    Letter Spacing (Tracking)
@@ -71,7 +85,7 @@
 .leading-10 { line-height: 2.5rem; }
 
 /* ==========================================================================
-   Text Alignment & Direction
+   Text Alignment & Vertical Alignment
    ========================================================================== */
 .text-left { text-align: left; }
 .text-center { text-align: center; }
@@ -80,32 +94,86 @@
 .text-start { text-align: start; }
 .text-end { text-align: end; }
 
+.align-baseline { vertical-align: baseline; }
+.align-top { vertical-align: top; }
+.align-middle { vertical-align: middle; }
+.align-bottom { vertical-align: bottom; }
+.align-text-top { vertical-align: text-top; }
+.align-text-bottom { vertical-align: text-bottom; }
+.align-sub { vertical-align: sub; }
+.align-super { vertical-align: super; }
+
 /* ==========================================================================
    Text Colors
    ========================================================================== */
 /* Brand Theme Tokens */
 .text-primary { color: var(--color-primary); }
 .text-primary-hover { color: var(--color-primary-hover); }
+.text-primary-light { color: var(--color-primary-light, #e0f2fe); }
+.text-primary-dark { color: var(--color-primary-dark, #0369a1); }
 .text-secondary { color: var(--color-secondary); }
 .text-secondary-hover { color: var(--color-secondary-hover); }
+.text-secondary-light { color: var(--color-secondary-light, #f1f5f9); }
+.text-secondary-dark { color: var(--color-secondary-dark, #0f172a); }
 .text-accent { color: var(--color-accent); }
 .text-accent-hover { color: var(--color-accent-hover); }
-.text-muted { color: var(--color-text-muted); }
+.text-accent-light { color: var(--color-accent-light, #fef3c7); }
+.text-accent-dark { color: var(--color-accent-dark, #b45309); }
+
+.text-muted { color: var(--color-text-muted, #64748b); }
+.text-light { color: var(--color-text-light, #f8fafc); }
+.text-dark { color: var(--color-text-dark, #0f172a); }
+.text-body { color: var(--color-text-body, #334155); }
+.text-heading { color: var(--color-text-heading, #0f172a); }
+.text-subtle { color: var(--color-text-subtle, #94a3b8); }
+.text-inverted { color: var(--color-text-inverted, #ffffff); }
+
 .text-white { color: #ffffff; }
-.text-white\/50 { color: rgba(255, 255, 255, 0.5); }
-.text-white\/75 { color: rgba(255, 255, 255, 0.75); }
 .text-black { color: #000000; }
 .text-transparent { color: transparent; }
 .text-current { color: currentColor; }
 .text-inherit { color: inherit; }
 
 /* Semantic Status */
-.text-success { color: var(--color-success); }
-.text-warning { color: var(--color-warning); }
-.text-danger { color: var(--color-danger); }
-.text-info { color: var(--color-info); }
+.text-success { color: var(--color-success, #10b981); }
+.text-success-light { color: var(--color-success-light, #d1fae5); }
+.text-warning { color: var(--color-warning, #f59e0b); }
+.text-warning-light { color: var(--color-warning-light, #fef3c7); }
+.text-danger { color: var(--color-danger, #ef4444); }
+.text-danger-light { color: var(--color-danger-light, #fee2e2); }
+.text-info { color: var(--color-info, #3b82f6); }
+.text-info-light { color: var(--color-info-light, #dbeafe); }
 
-/* Tailwind Slate Scale */
+/* Text Alpha Modifiers */
+.text-white\/5 { color: rgba(255, 255, 255, 0.05); }
+.text-white\/10 { color: rgba(255, 255, 255, 0.1); }
+.text-white\/20 { color: rgba(255, 255, 255, 0.2); }
+.text-white\/25 { color: rgba(255, 255, 255, 0.25); }
+.text-white\/30 { color: rgba(255, 255, 255, 0.3); }
+.text-white\/40 { color: rgba(255, 255, 255, 0.4); }
+.text-white\/50 { color: rgba(255, 255, 255, 0.5); }
+.text-white\/60 { color: rgba(255, 255, 255, 0.6); }
+.text-white\/70 { color: rgba(255, 255, 255, 0.7); }
+.text-white\/75 { color: rgba(255, 255, 255, 0.75); }
+.text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+.text-white\/90 { color: rgba(255, 255, 255, 0.9); }
+.text-white\/95 { color: rgba(255, 255, 255, 0.95); }
+.text-black\/5 { color: rgba(0, 0, 0, 0.05); }
+.text-black\/10 { color: rgba(0, 0, 0, 0.1); }
+.text-black\/20 { color: rgba(0, 0, 0, 0.2); }
+.text-black\/25 { color: rgba(0, 0, 0, 0.25); }
+.text-black\/30 { color: rgba(0, 0, 0, 0.3); }
+.text-black\/40 { color: rgba(0, 0, 0, 0.4); }
+.text-black\/50 { color: rgba(0, 0, 0, 0.5); }
+.text-black\/60 { color: rgba(0, 0, 0, 0.6); }
+.text-black\/70 { color: rgba(0, 0, 0, 0.7); }
+.text-black\/75 { color: rgba(0, 0, 0, 0.75); }
+.text-black\/80 { color: rgba(0, 0, 0, 0.8); }
+.text-black\/90 { color: rgba(0, 0, 0, 0.9); }
+.text-black\/95 { color: rgba(0, 0, 0, 0.95); }
+
+/* All 22 Tailwind Color Palettes (50-950) */
+/* SLATE */
 .text-slate-50 { color: #f8fafc; }
 .text-slate-100 { color: #f1f5f9; }
 .text-slate-200 { color: #e2e8f0; }
@@ -118,33 +186,59 @@
 .text-slate-900 { color: #0f172a; }
 .text-slate-950 { color: #020617; }
 
-/* Tailwind Emerald Scale */
-.text-emerald-50 { color: #ecfdf5; }
-.text-emerald-100 { color: #d1fae5; }
-.text-emerald-200 { color: #a7f3d0; }
-.text-emerald-300 { color: #6ee7b7; }
-.text-emerald-400 { color: #34d399; }
-.text-emerald-500 { color: #10b981; }
-.text-emerald-600 { color: #059669; }
-.text-emerald-700 { color: #047857; }
-.text-emerald-800 { color: #065f46; }
-.text-emerald-900 { color: #064e3b; }
-.text-emerald-950 { color: #022c22; }
+/* GRAY */
+.text-gray-50 { color: #f9fafb; }
+.text-gray-100 { color: #f3f4f6; }
+.text-gray-200 { color: #e5e7eb; }
+.text-gray-300 { color: #d1d5db; }
+.text-gray-400 { color: #9ca3af; }
+.text-gray-500 { color: #6b7280; }
+.text-gray-600 { color: #4b5563; }
+.text-gray-700 { color: #374151; }
+.text-gray-800 { color: #1f2937; }
+.text-gray-900 { color: #111827; }
+.text-gray-950 { color: #030712; }
 
-/* Tailwind Amber Scale */
-.text-amber-50 { color: #fffbeb; }
-.text-amber-100 { color: #fef3c7; }
-.text-amber-200 { color: #fde68a; }
-.text-amber-300 { color: #fcd34d; }
-.text-amber-400 { color: #fbbf24; }
-.text-amber-500 { color: #f59e0b; }
-.text-amber-600 { color: #d97706; }
-.text-amber-700 { color: #b45309; }
-.text-amber-800 { color: #92400e; }
-.text-amber-900 { color: #78350f; }
-.text-amber-950 { color: #451a03; }
+/* ZINC */
+.text-zinc-50 { color: #fafafa; }
+.text-zinc-100 { color: #f4f4f5; }
+.text-zinc-200 { color: #e4e4e7; }
+.text-zinc-300 { color: #d4d4d8; }
+.text-zinc-400 { color: #a1a1aa; }
+.text-zinc-500 { color: #71717a; }
+.text-zinc-600 { color: #52525b; }
+.text-zinc-700 { color: #3f3f46; }
+.text-zinc-800 { color: #27272a; }
+.text-zinc-900 { color: #18181b; }
+.text-zinc-950 { color: #09090b; }
 
-/* Tailwind Red Scale */
+/* NEUTRAL */
+.text-neutral-50 { color: #fafafa; }
+.text-neutral-100 { color: #f5f5f5; }
+.text-neutral-200 { color: #e5e5e5; }
+.text-neutral-300 { color: #d4d4d4; }
+.text-neutral-400 { color: #a3a3a3; }
+.text-neutral-500 { color: #737373; }
+.text-neutral-600 { color: #525252; }
+.text-neutral-700 { color: #404040; }
+.text-neutral-800 { color: #262626; }
+.text-neutral-900 { color: #171717; }
+.text-neutral-950 { color: #0a0a0a; }
+
+/* STONE */
+.text-stone-50 { color: #fafaf9; }
+.text-stone-100 { color: #f5f5f4; }
+.text-stone-200 { color: #e7e5e4; }
+.text-stone-300 { color: #d6d3d1; }
+.text-stone-400 { color: #a8a29e; }
+.text-stone-500 { color: #78716c; }
+.text-stone-600 { color: #57534e; }
+.text-stone-700 { color: #44403c; }
+.text-stone-800 { color: #292524; }
+.text-stone-900 { color: #1c1917; }
+.text-stone-950 { color: #0c0a09; }
+
+/* RED */
 .text-red-50 { color: #fef2f2; }
 .text-red-100 { color: #fee2e2; }
 .text-red-200 { color: #fecaca; }
@@ -157,33 +251,85 @@
 .text-red-900 { color: #7f1d1d; }
 .text-red-950 { color: #450a0a; }
 
-/* Tailwind Blue Scale */
-.text-blue-50 { color: #eff6ff; }
-.text-blue-100 { color: #dbeafe; }
-.text-blue-200 { color: #bfdbfe; }
-.text-blue-300 { color: #93c5fd; }
-.text-blue-400 { color: #60a5fa; }
-.text-blue-500 { color: #3b82f6; }
-.text-blue-600 { color: #2563eb; }
-.text-blue-700 { color: #1d4ed8; }
-.text-blue-800 { color: #1e40af; }
-.text-blue-900 { color: #1e3a8a; }
-.text-blue-950 { color: #172554; }
+/* ORANGE */
+.text-orange-50 { color: #fff7ed; }
+.text-orange-100 { color: #ffedd5; }
+.text-orange-200 { color: #fed7aa; }
+.text-orange-300 { color: #fdba74; }
+.text-orange-400 { color: #fb923c; }
+.text-orange-500 { color: #f97316; }
+.text-orange-600 { color: #ea580c; }
+.text-orange-700 { color: #c2410c; }
+.text-orange-800 { color: #9a3412; }
+.text-orange-900 { color: #7c2d12; }
+.text-orange-950 { color: #431407; }
 
-/* Tailwind Purple Scale */
-.text-purple-50 { color: #faf5ff; }
-.text-purple-100 { color: #f3e8ff; }
-.text-purple-200 { color: #e9d5ff; }
-.text-purple-300 { color: #d8b4fe; }
-.text-purple-400 { color: #c084fc; }
-.text-purple-500 { color: #a855f7; }
-.text-purple-600 { color: #9333ea; }
-.text-purple-700 { color: #7e22ce; }
-.text-purple-800 { color: #6b21a8; }
-.text-purple-900 { color: #581c87; }
-.text-purple-950 { color: #3b0764; }
+/* AMBER */
+.text-amber-50 { color: #fffbeb; }
+.text-amber-100 { color: #fef3c7; }
+.text-amber-200 { color: #fde68a; }
+.text-amber-300 { color: #fcd34d; }
+.text-amber-400 { color: #fbbf24; }
+.text-amber-500 { color: #f59e0b; }
+.text-amber-600 { color: #d97706; }
+.text-amber-700 { color: #b45309; }
+.text-amber-800 { color: #92400e; }
+.text-amber-900 { color: #78350f; }
+.text-amber-950 { color: #451a03; }
 
-/* Tailwind Teal Scale */
+/* YELLOW */
+.text-yellow-50 { color: #fefce8; }
+.text-yellow-100 { color: #fef9c3; }
+.text-yellow-200 { color: #fef08a; }
+.text-yellow-300 { color: #fde047; }
+.text-yellow-400 { color: #facc15; }
+.text-yellow-500 { color: #eab308; }
+.text-yellow-600 { color: #ca8a04; }
+.text-yellow-700 { color: #a16207; }
+.text-yellow-800 { color: #854d0e; }
+.text-yellow-900 { color: #713f12; }
+.text-yellow-950 { color: #422006; }
+
+/* LIME */
+.text-lime-50 { color: #f7fee7; }
+.text-lime-100 { color: #ecfccb; }
+.text-lime-200 { color: #d9f99d; }
+.text-lime-300 { color: #bef264; }
+.text-lime-400 { color: #a3e635; }
+.text-lime-500 { color: #84cc16; }
+.text-lime-600 { color: #65a30d; }
+.text-lime-700 { color: #4d7c0f; }
+.text-lime-800 { color: #3f6212; }
+.text-lime-900 { color: #365314; }
+.text-lime-950 { color: #1a2e05; }
+
+/* GREEN */
+.text-green-50 { color: #f0fdf4; }
+.text-green-100 { color: #dcfce7; }
+.text-green-200 { color: #bbf7d0; }
+.text-green-300 { color: #86efac; }
+.text-green-400 { color: #4ade80; }
+.text-green-500 { color: #22c55e; }
+.text-green-600 { color: #16a34a; }
+.text-green-700 { color: #15803d; }
+.text-green-800 { color: #166534; }
+.text-green-900 { color: #14532d; }
+.text-green-950 { color: #052e16; }
+
+/* EMERALD */
+.text-emerald-50 { color: #ecfdf5; }
+.text-emerald-100 { color: #d1fae5; }
+.text-emerald-200 { color: #a7f3d0; }
+.text-emerald-300 { color: #6ee7b7; }
+.text-emerald-400 { color: #34d399; }
+.text-emerald-500 { color: #10b981; }
+.text-emerald-600 { color: #059669; }
+.text-emerald-700 { color: #047857; }
+.text-emerald-800 { color: #065f46; }
+.text-emerald-900 { color: #064e3b; }
+.text-emerald-950 { color: #022c22; }
+
+/* TEAL */
 .text-teal-50 { color: #f0fdfa; }
 .text-teal-100 { color: #ccfbf1; }
 .text-teal-200 { color: #99f6e4; }
@@ -196,19 +342,415 @@
 .text-teal-900 { color: #134e4a; }
 .text-teal-950 { color: #042f2e; }
 
+/* CYAN */
+.text-cyan-50 { color: #ecfeff; }
+.text-cyan-100 { color: #cffafe; }
+.text-cyan-200 { color: #a5f3fc; }
+.text-cyan-300 { color: #67e8f9; }
+.text-cyan-400 { color: #22d3ee; }
+.text-cyan-500 { color: #06b6d4; }
+.text-cyan-600 { color: #0891b2; }
+.text-cyan-700 { color: #0e7490; }
+.text-cyan-800 { color: #155e75; }
+.text-cyan-900 { color: #164e63; }
+.text-cyan-950 { color: #083344; }
+
+/* SKY */
+.text-sky-50 { color: #f0f9ff; }
+.text-sky-100 { color: #e0f2fe; }
+.text-sky-200 { color: #bae6fd; }
+.text-sky-300 { color: #7dd3fc; }
+.text-sky-400 { color: #38bdf8; }
+.text-sky-500 { color: #0ea5e9; }
+.text-sky-600 { color: #0284c7; }
+.text-sky-700 { color: #0369a1; }
+.text-sky-800 { color: #075985; }
+.text-sky-900 { color: #0c4a6e; }
+.text-sky-950 { color: #082f49; }
+
+/* BLUE */
+.text-blue-50 { color: #eff6ff; }
+.text-blue-100 { color: #dbeafe; }
+.text-blue-200 { color: #bfdbfe; }
+.text-blue-300 { color: #93c5fd; }
+.text-blue-400 { color: #60a5fa; }
+.text-blue-500 { color: #3b82f6; }
+.text-blue-600 { color: #2563eb; }
+.text-blue-700 { color: #1d4ed8; }
+.text-blue-800 { color: #1e40af; }
+.text-blue-900 { color: #1e3a8a; }
+.text-blue-950 { color: #172554; }
+
+/* INDIGO */
+.text-indigo-50 { color: #eef2ff; }
+.text-indigo-100 { color: #e0e7ff; }
+.text-indigo-200 { color: #c7d2fe; }
+.text-indigo-300 { color: #a5b4fc; }
+.text-indigo-400 { color: #818cf8; }
+.text-indigo-500 { color: #6366f1; }
+.text-indigo-600 { color: #4f46e5; }
+.text-indigo-700 { color: #4338ca; }
+.text-indigo-800 { color: #3730a3; }
+.text-indigo-900 { color: #312e81; }
+.text-indigo-950 { color: #1e1b4b; }
+
+/* VIOLET */
+.text-violet-50 { color: #f5f3ff; }
+.text-violet-100 { color: #ede9fe; }
+.text-violet-200 { color: #ddd6fe; }
+.text-violet-300 { color: #c4b5fd; }
+.text-violet-400 { color: #a78bfa; }
+.text-violet-500 { color: #8b5cf6; }
+.text-violet-600 { color: #7c3aed; }
+.text-violet-700 { color: #6d28d9; }
+.text-violet-800 { color: #5b21b6; }
+.text-violet-900 { color: #4c1d95; }
+.text-violet-950 { color: #2e1065; }
+
+/* PURPLE */
+.text-purple-50 { color: #faf5ff; }
+.text-purple-100 { color: #f3e8ff; }
+.text-purple-200 { color: #e9d5ff; }
+.text-purple-300 { color: #d8b4fe; }
+.text-purple-400 { color: #c084fc; }
+.text-purple-500 { color: #a855f7; }
+.text-purple-600 { color: #9333ea; }
+.text-purple-700 { color: #7e22ce; }
+.text-purple-800 { color: #6b21a8; }
+.text-purple-900 { color: #581c87; }
+.text-purple-950 { color: #3b0764; }
+
+/* FUCHSIA */
+.text-fuchsia-50 { color: #fdf4ff; }
+.text-fuchsia-100 { color: #fae8ff; }
+.text-fuchsia-200 { color: #f5d0fe; }
+.text-fuchsia-300 { color: #f0abfc; }
+.text-fuchsia-400 { color: #e879f9; }
+.text-fuchsia-500 { color: #d946ef; }
+.text-fuchsia-600 { color: #c026d3; }
+.text-fuchsia-700 { color: #a21caf; }
+.text-fuchsia-800 { color: #86198f; }
+.text-fuchsia-900 { color: #701a75; }
+.text-fuchsia-950 { color: #4a044e; }
+
+/* PINK */
+.text-pink-50 { color: #fdf2f8; }
+.text-pink-100 { color: #fce7f3; }
+.text-pink-200 { color: #fbcfe8; }
+.text-pink-300 { color: #f9a8d4; }
+.text-pink-400 { color: #f472b6; }
+.text-pink-500 { color: #ec4899; }
+.text-pink-600 { color: #db2777; }
+.text-pink-700 { color: #be185d; }
+.text-pink-800 { color: #9d174d; }
+.text-pink-900 { color: #831843; }
+.text-pink-950 { color: #500724; }
+
+/* ROSE */
+.text-rose-50 { color: #fff1f2; }
+.text-rose-100 { color: #ffe4e6; }
+.text-rose-200 { color: #fecdd3; }
+.text-rose-300 { color: #fda4af; }
+.text-rose-400 { color: #fb7185; }
+.text-rose-500 { color: #f43f5e; }
+.text-rose-600 { color: #e11d48; }
+.text-rose-700 { color: #be123c; }
+.text-rose-800 { color: #9f1239; }
+.text-rose-900 { color: #881337; }
+.text-rose-950 { color: #4c0519; }
+
 /* ==========================================================================
-   Text Decoration, Transform & Wrapping
+   Text Decoration (Line, Color, Style, Thickness, Offset)
    ========================================================================== */
 .underline { text-decoration-line: underline; }
 .overline { text-decoration-line: overline; }
 .line-through { text-decoration-line: line-through; }
 .no-underline { text-decoration-line: none; }
 
+/* Decoration Colors */
+.decoration-inherit { text-decoration-color: inherit; }
+.decoration-current { text-decoration-color: currentColor; }
+.decoration-transparent { text-decoration-color: transparent; }
+.decoration-white { text-decoration-color: #ffffff; }
+.decoration-black { text-decoration-color: #000000; }
+.decoration-primary { text-decoration-color: var(--color-primary); }
+.decoration-secondary { text-decoration-color: var(--color-secondary); }
+.decoration-accent { text-decoration-color: var(--color-accent); }
+.decoration-success { text-decoration-color: var(--color-success, #10b981); }
+.decoration-warning { text-decoration-color: var(--color-warning, #f59e0b); }
+.decoration-danger { text-decoration-color: var(--color-danger, #ef4444); }
+.decoration-info { text-decoration-color: var(--color-info, #3b82f6); }
+
+.decoration-slate-50 { text-decoration-color: #f8fafc; }
+.decoration-slate-100 { text-decoration-color: #f1f5f9; }
+.decoration-slate-200 { text-decoration-color: #e2e8f0; }
+.decoration-slate-300 { text-decoration-color: #cbd5e1; }
+.decoration-slate-400 { text-decoration-color: #94a3b8; }
+.decoration-slate-500 { text-decoration-color: #64748b; }
+.decoration-slate-600 { text-decoration-color: #475569; }
+.decoration-slate-700 { text-decoration-color: #334155; }
+.decoration-slate-800 { text-decoration-color: #1e293b; }
+.decoration-slate-900 { text-decoration-color: #0f172a; }
+.decoration-slate-950 { text-decoration-color: #020617; }
+.decoration-gray-50 { text-decoration-color: #f9fafb; }
+.decoration-gray-100 { text-decoration-color: #f3f4f6; }
+.decoration-gray-200 { text-decoration-color: #e5e7eb; }
+.decoration-gray-300 { text-decoration-color: #d1d5db; }
+.decoration-gray-400 { text-decoration-color: #9ca3af; }
+.decoration-gray-500 { text-decoration-color: #6b7280; }
+.decoration-gray-600 { text-decoration-color: #4b5563; }
+.decoration-gray-700 { text-decoration-color: #374151; }
+.decoration-gray-800 { text-decoration-color: #1f2937; }
+.decoration-gray-900 { text-decoration-color: #111827; }
+.decoration-gray-950 { text-decoration-color: #030712; }
+.decoration-zinc-50 { text-decoration-color: #fafafa; }
+.decoration-zinc-100 { text-decoration-color: #f4f4f5; }
+.decoration-zinc-200 { text-decoration-color: #e4e4e7; }
+.decoration-zinc-300 { text-decoration-color: #d4d4d8; }
+.decoration-zinc-400 { text-decoration-color: #a1a1aa; }
+.decoration-zinc-500 { text-decoration-color: #71717a; }
+.decoration-zinc-600 { text-decoration-color: #52525b; }
+.decoration-zinc-700 { text-decoration-color: #3f3f46; }
+.decoration-zinc-800 { text-decoration-color: #27272a; }
+.decoration-zinc-900 { text-decoration-color: #18181b; }
+.decoration-zinc-950 { text-decoration-color: #09090b; }
+.decoration-neutral-50 { text-decoration-color: #fafafa; }
+.decoration-neutral-100 { text-decoration-color: #f5f5f5; }
+.decoration-neutral-200 { text-decoration-color: #e5e5e5; }
+.decoration-neutral-300 { text-decoration-color: #d4d4d4; }
+.decoration-neutral-400 { text-decoration-color: #a3a3a3; }
+.decoration-neutral-500 { text-decoration-color: #737373; }
+.decoration-neutral-600 { text-decoration-color: #525252; }
+.decoration-neutral-700 { text-decoration-color: #404040; }
+.decoration-neutral-800 { text-decoration-color: #262626; }
+.decoration-neutral-900 { text-decoration-color: #171717; }
+.decoration-neutral-950 { text-decoration-color: #0a0a0a; }
+.decoration-stone-50 { text-decoration-color: #fafaf9; }
+.decoration-stone-100 { text-decoration-color: #f5f5f4; }
+.decoration-stone-200 { text-decoration-color: #e7e5e4; }
+.decoration-stone-300 { text-decoration-color: #d6d3d1; }
+.decoration-stone-400 { text-decoration-color: #a8a29e; }
+.decoration-stone-500 { text-decoration-color: #78716c; }
+.decoration-stone-600 { text-decoration-color: #57534e; }
+.decoration-stone-700 { text-decoration-color: #44403c; }
+.decoration-stone-800 { text-decoration-color: #292524; }
+.decoration-stone-900 { text-decoration-color: #1c1917; }
+.decoration-stone-950 { text-decoration-color: #0c0a09; }
+.decoration-red-50 { text-decoration-color: #fef2f2; }
+.decoration-red-100 { text-decoration-color: #fee2e2; }
+.decoration-red-200 { text-decoration-color: #fecaca; }
+.decoration-red-300 { text-decoration-color: #fca5a5; }
+.decoration-red-400 { text-decoration-color: #f87171; }
+.decoration-red-500 { text-decoration-color: #ef4444; }
+.decoration-red-600 { text-decoration-color: #dc2626; }
+.decoration-red-700 { text-decoration-color: #b91c1c; }
+.decoration-red-800 { text-decoration-color: #991b1b; }
+.decoration-red-900 { text-decoration-color: #7f1d1d; }
+.decoration-red-950 { text-decoration-color: #450a0a; }
+.decoration-orange-50 { text-decoration-color: #fff7ed; }
+.decoration-orange-100 { text-decoration-color: #ffedd5; }
+.decoration-orange-200 { text-decoration-color: #fed7aa; }
+.decoration-orange-300 { text-decoration-color: #fdba74; }
+.decoration-orange-400 { text-decoration-color: #fb923c; }
+.decoration-orange-500 { text-decoration-color: #f97316; }
+.decoration-orange-600 { text-decoration-color: #ea580c; }
+.decoration-orange-700 { text-decoration-color: #c2410c; }
+.decoration-orange-800 { text-decoration-color: #9a3412; }
+.decoration-orange-900 { text-decoration-color: #7c2d12; }
+.decoration-orange-950 { text-decoration-color: #431407; }
+.decoration-amber-50 { text-decoration-color: #fffbeb; }
+.decoration-amber-100 { text-decoration-color: #fef3c7; }
+.decoration-amber-200 { text-decoration-color: #fde68a; }
+.decoration-amber-300 { text-decoration-color: #fcd34d; }
+.decoration-amber-400 { text-decoration-color: #fbbf24; }
+.decoration-amber-500 { text-decoration-color: #f59e0b; }
+.decoration-amber-600 { text-decoration-color: #d97706; }
+.decoration-amber-700 { text-decoration-color: #b45309; }
+.decoration-amber-800 { text-decoration-color: #92400e; }
+.decoration-amber-900 { text-decoration-color: #78350f; }
+.decoration-amber-950 { text-decoration-color: #451a03; }
+.decoration-yellow-50 { text-decoration-color: #fefce8; }
+.decoration-yellow-100 { text-decoration-color: #fef9c3; }
+.decoration-yellow-200 { text-decoration-color: #fef08a; }
+.decoration-yellow-300 { text-decoration-color: #fde047; }
+.decoration-yellow-400 { text-decoration-color: #facc15; }
+.decoration-yellow-500 { text-decoration-color: #eab308; }
+.decoration-yellow-600 { text-decoration-color: #ca8a04; }
+.decoration-yellow-700 { text-decoration-color: #a16207; }
+.decoration-yellow-800 { text-decoration-color: #854d0e; }
+.decoration-yellow-900 { text-decoration-color: #713f12; }
+.decoration-yellow-950 { text-decoration-color: #422006; }
+.decoration-lime-50 { text-decoration-color: #f7fee7; }
+.decoration-lime-100 { text-decoration-color: #ecfccb; }
+.decoration-lime-200 { text-decoration-color: #d9f99d; }
+.decoration-lime-300 { text-decoration-color: #bef264; }
+.decoration-lime-400 { text-decoration-color: #a3e635; }
+.decoration-lime-500 { text-decoration-color: #84cc16; }
+.decoration-lime-600 { text-decoration-color: #65a30d; }
+.decoration-lime-700 { text-decoration-color: #4d7c0f; }
+.decoration-lime-800 { text-decoration-color: #3f6212; }
+.decoration-lime-900 { text-decoration-color: #365314; }
+.decoration-lime-950 { text-decoration-color: #1a2e05; }
+.decoration-green-50 { text-decoration-color: #f0fdf4; }
+.decoration-green-100 { text-decoration-color: #dcfce7; }
+.decoration-green-200 { text-decoration-color: #bbf7d0; }
+.decoration-green-300 { text-decoration-color: #86efac; }
+.decoration-green-400 { text-decoration-color: #4ade80; }
+.decoration-green-500 { text-decoration-color: #22c55e; }
+.decoration-green-600 { text-decoration-color: #16a34a; }
+.decoration-green-700 { text-decoration-color: #15803d; }
+.decoration-green-800 { text-decoration-color: #166534; }
+.decoration-green-900 { text-decoration-color: #14532d; }
+.decoration-green-950 { text-decoration-color: #052e16; }
+.decoration-emerald-50 { text-decoration-color: #ecfdf5; }
+.decoration-emerald-100 { text-decoration-color: #d1fae5; }
+.decoration-emerald-200 { text-decoration-color: #a7f3d0; }
+.decoration-emerald-300 { text-decoration-color: #6ee7b7; }
+.decoration-emerald-400 { text-decoration-color: #34d399; }
+.decoration-emerald-500 { text-decoration-color: #10b981; }
+.decoration-emerald-600 { text-decoration-color: #059669; }
+.decoration-emerald-700 { text-decoration-color: #047857; }
+.decoration-emerald-800 { text-decoration-color: #065f46; }
+.decoration-emerald-900 { text-decoration-color: #064e3b; }
+.decoration-emerald-950 { text-decoration-color: #022c22; }
+.decoration-teal-50 { text-decoration-color: #f0fdfa; }
+.decoration-teal-100 { text-decoration-color: #ccfbf1; }
+.decoration-teal-200 { text-decoration-color: #99f6e4; }
+.decoration-teal-300 { text-decoration-color: #5eead4; }
+.decoration-teal-400 { text-decoration-color: #2dd4bf; }
+.decoration-teal-500 { text-decoration-color: #14b8a6; }
+.decoration-teal-600 { text-decoration-color: #0d9488; }
+.decoration-teal-700 { text-decoration-color: #0f766e; }
+.decoration-teal-800 { text-decoration-color: #115e59; }
+.decoration-teal-900 { text-decoration-color: #134e4a; }
+.decoration-teal-950 { text-decoration-color: #042f2e; }
+.decoration-cyan-50 { text-decoration-color: #ecfeff; }
+.decoration-cyan-100 { text-decoration-color: #cffafe; }
+.decoration-cyan-200 { text-decoration-color: #a5f3fc; }
+.decoration-cyan-300 { text-decoration-color: #67e8f9; }
+.decoration-cyan-400 { text-decoration-color: #22d3ee; }
+.decoration-cyan-500 { text-decoration-color: #06b6d4; }
+.decoration-cyan-600 { text-decoration-color: #0891b2; }
+.decoration-cyan-700 { text-decoration-color: #0e7490; }
+.decoration-cyan-800 { text-decoration-color: #155e75; }
+.decoration-cyan-900 { text-decoration-color: #164e63; }
+.decoration-cyan-950 { text-decoration-color: #083344; }
+.decoration-sky-50 { text-decoration-color: #f0f9ff; }
+.decoration-sky-100 { text-decoration-color: #e0f2fe; }
+.decoration-sky-200 { text-decoration-color: #bae6fd; }
+.decoration-sky-300 { text-decoration-color: #7dd3fc; }
+.decoration-sky-400 { text-decoration-color: #38bdf8; }
+.decoration-sky-500 { text-decoration-color: #0ea5e9; }
+.decoration-sky-600 { text-decoration-color: #0284c7; }
+.decoration-sky-700 { text-decoration-color: #0369a1; }
+.decoration-sky-800 { text-decoration-color: #075985; }
+.decoration-sky-900 { text-decoration-color: #0c4a6e; }
+.decoration-sky-950 { text-decoration-color: #082f49; }
+.decoration-blue-50 { text-decoration-color: #eff6ff; }
+.decoration-blue-100 { text-decoration-color: #dbeafe; }
+.decoration-blue-200 { text-decoration-color: #bfdbfe; }
+.decoration-blue-300 { text-decoration-color: #93c5fd; }
+.decoration-blue-400 { text-decoration-color: #60a5fa; }
+.decoration-blue-500 { text-decoration-color: #3b82f6; }
+.decoration-blue-600 { text-decoration-color: #2563eb; }
+.decoration-blue-700 { text-decoration-color: #1d4ed8; }
+.decoration-blue-800 { text-decoration-color: #1e40af; }
+.decoration-blue-900 { text-decoration-color: #1e3a8a; }
+.decoration-blue-950 { text-decoration-color: #172554; }
+.decoration-indigo-50 { text-decoration-color: #eef2ff; }
+.decoration-indigo-100 { text-decoration-color: #e0e7ff; }
+.decoration-indigo-200 { text-decoration-color: #c7d2fe; }
+.decoration-indigo-300 { text-decoration-color: #a5b4fc; }
+.decoration-indigo-400 { text-decoration-color: #818cf8; }
+.decoration-indigo-500 { text-decoration-color: #6366f1; }
+.decoration-indigo-600 { text-decoration-color: #4f46e5; }
+.decoration-indigo-700 { text-decoration-color: #4338ca; }
+.decoration-indigo-800 { text-decoration-color: #3730a3; }
+.decoration-indigo-900 { text-decoration-color: #312e81; }
+.decoration-indigo-950 { text-decoration-color: #1e1b4b; }
+.decoration-violet-50 { text-decoration-color: #f5f3ff; }
+.decoration-violet-100 { text-decoration-color: #ede9fe; }
+.decoration-violet-200 { text-decoration-color: #ddd6fe; }
+.decoration-violet-300 { text-decoration-color: #c4b5fd; }
+.decoration-violet-400 { text-decoration-color: #a78bfa; }
+.decoration-violet-500 { text-decoration-color: #8b5cf6; }
+.decoration-violet-600 { text-decoration-color: #7c3aed; }
+.decoration-violet-700 { text-decoration-color: #6d28d9; }
+.decoration-violet-800 { text-decoration-color: #5b21b6; }
+.decoration-violet-900 { text-decoration-color: #4c1d95; }
+.decoration-violet-950 { text-decoration-color: #2e1065; }
+.decoration-purple-50 { text-decoration-color: #faf5ff; }
+.decoration-purple-100 { text-decoration-color: #f3e8ff; }
+.decoration-purple-200 { text-decoration-color: #e9d5ff; }
+.decoration-purple-300 { text-decoration-color: #d8b4fe; }
+.decoration-purple-400 { text-decoration-color: #c084fc; }
+.decoration-purple-500 { text-decoration-color: #a855f7; }
+.decoration-purple-600 { text-decoration-color: #9333ea; }
+.decoration-purple-700 { text-decoration-color: #7e22ce; }
+.decoration-purple-800 { text-decoration-color: #6b21a8; }
+.decoration-purple-900 { text-decoration-color: #581c87; }
+.decoration-purple-950 { text-decoration-color: #3b0764; }
+.decoration-fuchsia-50 { text-decoration-color: #fdf4ff; }
+.decoration-fuchsia-100 { text-decoration-color: #fae8ff; }
+.decoration-fuchsia-200 { text-decoration-color: #f5d0fe; }
+.decoration-fuchsia-300 { text-decoration-color: #f0abfc; }
+.decoration-fuchsia-400 { text-decoration-color: #e879f9; }
+.decoration-fuchsia-500 { text-decoration-color: #d946ef; }
+.decoration-fuchsia-600 { text-decoration-color: #c026d3; }
+.decoration-fuchsia-700 { text-decoration-color: #a21caf; }
+.decoration-fuchsia-800 { text-decoration-color: #86198f; }
+.decoration-fuchsia-900 { text-decoration-color: #701a75; }
+.decoration-fuchsia-950 { text-decoration-color: #4a044e; }
+.decoration-pink-50 { text-decoration-color: #fdf2f8; }
+.decoration-pink-100 { text-decoration-color: #fce7f3; }
+.decoration-pink-200 { text-decoration-color: #fbcfe8; }
+.decoration-pink-300 { text-decoration-color: #f9a8d4; }
+.decoration-pink-400 { text-decoration-color: #f472b6; }
+.decoration-pink-500 { text-decoration-color: #ec4899; }
+.decoration-pink-600 { text-decoration-color: #db2777; }
+.decoration-pink-700 { text-decoration-color: #be185d; }
+.decoration-pink-800 { text-decoration-color: #9d174d; }
+.decoration-pink-900 { text-decoration-color: #831843; }
+.decoration-pink-950 { text-decoration-color: #500724; }
+.decoration-rose-50 { text-decoration-color: #fff1f2; }
+.decoration-rose-100 { text-decoration-color: #ffe4e6; }
+.decoration-rose-200 { text-decoration-color: #fecdd3; }
+.decoration-rose-300 { text-decoration-color: #fda4af; }
+.decoration-rose-400 { text-decoration-color: #fb7185; }
+.decoration-rose-500 { text-decoration-color: #f43f5e; }
+.decoration-rose-600 { text-decoration-color: #e11d48; }
+.decoration-rose-700 { text-decoration-color: #be123c; }
+.decoration-rose-800 { text-decoration-color: #9f1239; }
+.decoration-rose-900 { text-decoration-color: #881337; }
+.decoration-rose-950 { text-decoration-color: #4c0519; }
+
+/* Decoration Style */
+.decoration-solid { text-decoration-style: solid; }
+.decoration-double { text-decoration-style: double; }
+.decoration-dotted { text-decoration-style: dotted; }
+.decoration-dashed { text-decoration-style: dashed; }
+.decoration-wavy { text-decoration-style: wavy; }
+
+/* Decoration Thickness */
+.decoration-auto { text-decoration-thickness: auto; }
+.decoration-from-font { text-decoration-thickness: from-font; }
+.decoration-0 { text-decoration-thickness: 0px; }
+.decoration-1 { text-decoration-thickness: 1px; }
+.decoration-2 { text-decoration-thickness: 2px; }
+.decoration-4 { text-decoration-thickness: 4px; }
+.decoration-8 { text-decoration-thickness: 8px; }
+
+/* Underline Offset */
+.underline-offset-auto { text-underline-offset: auto; }
+.underline-offset-0 { text-underline-offset: 0px; }
 .underline-offset-1 { text-underline-offset: 1px; }
 .underline-offset-2 { text-underline-offset: 2px; }
 .underline-offset-4 { text-underline-offset: 4px; }
 .underline-offset-8 { text-underline-offset: 8px; }
 
+/* ==========================================================================
+   Text Transform, Truncate, Wrap & Break
+   ========================================================================== */
 .uppercase { text-transform: uppercase; }
 .lowercase { text-transform: lowercase; }
 .capitalize { text-transform: capitalize; }
@@ -222,16 +764,103 @@
 .text-ellipsis { text-overflow: ellipsis; }
 .text-clip { text-overflow: clip; }
 
+.text-wrap { text-wrap: wrap; }
+.text-nowrap { text-wrap: nowrap; }
+.text-balance { text-wrap: balance; }
+.text-pretty { text-wrap: pretty; }
+
 .whitespace-normal { white-space: normal; }
 .whitespace-nowrap { white-space: nowrap; }
 .whitespace-pre { white-space: pre; }
 .whitespace-pre-line { white-space: pre-line; }
 .whitespace-pre-wrap { white-space: pre-wrap; }
+.whitespace-break-spaces { white-space: break-spaces; }
 
 .break-normal { overflow-wrap: normal; word-break: normal; }
 .break-words { overflow-wrap: break-word; }
 .break-all { word-break: break-all; }
 .break-keep { word-break: keep-all; }
+
+/* Hyphens */
+.hyphens-none { hyphens: none; }
+.hyphens-manual { hyphens: manual; }
+.hyphens-auto { hyphens: auto; }
+
+/* Content */
+.content-none { content: none; }
+
+/* ==========================================================================
+   Text Indent (0-96 and negatives)
+   ========================================================================== */
+.indent-0 { text-indent: 0px; }
+.indent-1 { text-indent: 0.25rem; }
+.indent-2 { text-indent: 0.5rem; }
+.indent-3 { text-indent: 0.75rem; }
+.indent-4 { text-indent: 1rem; }
+.indent-5 { text-indent: 1.25rem; }
+.indent-6 { text-indent: 1.5rem; }
+.indent-7 { text-indent: 1.75rem; }
+.indent-8 { text-indent: 2rem; }
+.indent-9 { text-indent: 2.25rem; }
+.indent-10 { text-indent: 2.5rem; }
+.indent-11 { text-indent: 2.75rem; }
+.indent-12 { text-indent: 3rem; }
+.indent-14 { text-indent: 3.5rem; }
+.indent-16 { text-indent: 4rem; }
+.indent-20 { text-indent: 5rem; }
+.indent-24 { text-indent: 6rem; }
+.indent-28 { text-indent: 7rem; }
+.indent-32 { text-indent: 8rem; }
+.indent-36 { text-indent: 9rem; }
+.indent-40 { text-indent: 10rem; }
+.indent-44 { text-indent: 11rem; }
+.indent-48 { text-indent: 12rem; }
+.indent-52 { text-indent: 13rem; }
+.indent-56 { text-indent: 14rem; }
+.indent-60 { text-indent: 15rem; }
+.indent-64 { text-indent: 16rem; }
+.indent-72 { text-indent: 18rem; }
+.indent-80 { text-indent: 20rem; }
+.indent-96 { text-indent: 24rem; }
+.indent-px { text-indent: 1px; }
+.indent-0\.5 { text-indent: 0.125rem; }
+.indent-1\.5 { text-indent: 0.375rem; }
+.indent-2\.5 { text-indent: 0.625rem; }
+.indent-3\.5 { text-indent: 0.875rem; }
+.-indent-1 { text-indent: -0.25rem; }
+.-indent-2 { text-indent: -0.5rem; }
+.-indent-3 { text-indent: -0.75rem; }
+.-indent-4 { text-indent: -1rem; }
+.-indent-5 { text-indent: -1.25rem; }
+.-indent-6 { text-indent: -1.5rem; }
+.-indent-7 { text-indent: -1.75rem; }
+.-indent-8 { text-indent: -2rem; }
+.-indent-9 { text-indent: -2.25rem; }
+.-indent-10 { text-indent: -2.5rem; }
+.-indent-11 { text-indent: -2.75rem; }
+.-indent-12 { text-indent: -3rem; }
+.-indent-14 { text-indent: -3.5rem; }
+.-indent-16 { text-indent: -4rem; }
+.-indent-20 { text-indent: -5rem; }
+.-indent-24 { text-indent: -6rem; }
+.-indent-28 { text-indent: -7rem; }
+.-indent-32 { text-indent: -8rem; }
+.-indent-36 { text-indent: -9rem; }
+.-indent-40 { text-indent: -10rem; }
+.-indent-44 { text-indent: -11rem; }
+.-indent-48 { text-indent: -12rem; }
+.-indent-52 { text-indent: -13rem; }
+.-indent-56 { text-indent: -14rem; }
+.-indent-60 { text-indent: -15rem; }
+.-indent-64 { text-indent: -16rem; }
+.-indent-72 { text-indent: -18rem; }
+.-indent-80 { text-indent: -20rem; }
+.-indent-96 { text-indent: -24rem; }
+.-indent-px { text-indent: -1px; }
+.-indent-0\.5 { text-indent: -0.125rem; }
+.-indent-1\.5 { text-indent: -0.375rem; }
+.-indent-2\.5 { text-indent: -0.625rem; }
+.-indent-3\.5 { text-indent: -0.875rem; }
 
 /* ==========================================================================
    List Style & Marker Utilities
@@ -239,30 +868,527 @@
 .list-none { list-style-type: none; }
 .list-disc { list-style-type: disc; }
 .list-decimal { list-style-type: decimal; }
+.list-square { list-style-type: square; }
+.list-roman { list-style-type: lower-roman; }
+.list-lower-roman { list-style-type: lower-roman; }
+.list-upper-roman { list-style-type: upper-roman; }
+.list-alpha { list-style-type: lower-alpha; }
+.list-lower-alpha { list-style-type: lower-alpha; }
+.list-upper-alpha { list-style-type: upper-alpha; }
+
 .list-inside { list-style-position: inside; }
 .list-outside { list-style-position: outside; }
+.list-image-none { list-style-image: none; }
 
-.marker\:text-accent *::marker,
-.marker\:text-accent::marker {
-    color: var(--color-accent);
-}
+/* Marker Colors */
+.marker\:text-primary *::marker, .marker\:text-primary::marker { color: var(--color-primary); }
+.marker\:text-secondary *::marker, .marker\:text-secondary::marker { color: var(--color-secondary); }
+.marker\:text-accent *::marker, .marker\:text-accent::marker { color: var(--color-accent); }
+.marker\:text-white *::marker, .marker\:text-white::marker { color: #ffffff; }
+.marker\:text-black *::marker, .marker\:text-black::marker { color: #000000; }
+.marker\:text-current *::marker, .marker\:text-current::marker { color: currentColor; }
 
-.marker\:text-primary *::marker,
-.marker\:text-primary::marker {
-    color: var(--color-primary);
-}
+.marker\:text-slate-50 *::marker, .marker\:text-slate-50::marker { color: #f8fafc; }
+.marker\:text-slate-100 *::marker, .marker\:text-slate-100::marker { color: #f1f5f9; }
+.marker\:text-slate-200 *::marker, .marker\:text-slate-200::marker { color: #e2e8f0; }
+.marker\:text-slate-300 *::marker, .marker\:text-slate-300::marker { color: #cbd5e1; }
+.marker\:text-slate-400 *::marker, .marker\:text-slate-400::marker { color: #94a3b8; }
+.marker\:text-slate-500 *::marker, .marker\:text-slate-500::marker { color: #64748b; }
+.marker\:text-slate-600 *::marker, .marker\:text-slate-600::marker { color: #475569; }
+.marker\:text-slate-700 *::marker, .marker\:text-slate-700::marker { color: #334155; }
+.marker\:text-slate-800 *::marker, .marker\:text-slate-800::marker { color: #1e293b; }
+.marker\:text-slate-900 *::marker, .marker\:text-slate-900::marker { color: #0f172a; }
+.marker\:text-slate-950 *::marker, .marker\:text-slate-950::marker { color: #020617; }
+.marker\:text-gray-50 *::marker, .marker\:text-gray-50::marker { color: #f9fafb; }
+.marker\:text-gray-100 *::marker, .marker\:text-gray-100::marker { color: #f3f4f6; }
+.marker\:text-gray-200 *::marker, .marker\:text-gray-200::marker { color: #e5e7eb; }
+.marker\:text-gray-300 *::marker, .marker\:text-gray-300::marker { color: #d1d5db; }
+.marker\:text-gray-400 *::marker, .marker\:text-gray-400::marker { color: #9ca3af; }
+.marker\:text-gray-500 *::marker, .marker\:text-gray-500::marker { color: #6b7280; }
+.marker\:text-gray-600 *::marker, .marker\:text-gray-600::marker { color: #4b5563; }
+.marker\:text-gray-700 *::marker, .marker\:text-gray-700::marker { color: #374151; }
+.marker\:text-gray-800 *::marker, .marker\:text-gray-800::marker { color: #1f2937; }
+.marker\:text-gray-900 *::marker, .marker\:text-gray-900::marker { color: #111827; }
+.marker\:text-gray-950 *::marker, .marker\:text-gray-950::marker { color: #030712; }
+.marker\:text-zinc-50 *::marker, .marker\:text-zinc-50::marker { color: #fafafa; }
+.marker\:text-zinc-100 *::marker, .marker\:text-zinc-100::marker { color: #f4f4f5; }
+.marker\:text-zinc-200 *::marker, .marker\:text-zinc-200::marker { color: #e4e4e7; }
+.marker\:text-zinc-300 *::marker, .marker\:text-zinc-300::marker { color: #d4d4d8; }
+.marker\:text-zinc-400 *::marker, .marker\:text-zinc-400::marker { color: #a1a1aa; }
+.marker\:text-zinc-500 *::marker, .marker\:text-zinc-500::marker { color: #71717a; }
+.marker\:text-zinc-600 *::marker, .marker\:text-zinc-600::marker { color: #52525b; }
+.marker\:text-zinc-700 *::marker, .marker\:text-zinc-700::marker { color: #3f3f46; }
+.marker\:text-zinc-800 *::marker, .marker\:text-zinc-800::marker { color: #27272a; }
+.marker\:text-zinc-900 *::marker, .marker\:text-zinc-900::marker { color: #18181b; }
+.marker\:text-zinc-950 *::marker, .marker\:text-zinc-950::marker { color: #09090b; }
+.marker\:text-neutral-50 *::marker, .marker\:text-neutral-50::marker { color: #fafafa; }
+.marker\:text-neutral-100 *::marker, .marker\:text-neutral-100::marker { color: #f5f5f5; }
+.marker\:text-neutral-200 *::marker, .marker\:text-neutral-200::marker { color: #e5e5e5; }
+.marker\:text-neutral-300 *::marker, .marker\:text-neutral-300::marker { color: #d4d4d4; }
+.marker\:text-neutral-400 *::marker, .marker\:text-neutral-400::marker { color: #a3a3a3; }
+.marker\:text-neutral-500 *::marker, .marker\:text-neutral-500::marker { color: #737373; }
+.marker\:text-neutral-600 *::marker, .marker\:text-neutral-600::marker { color: #525252; }
+.marker\:text-neutral-700 *::marker, .marker\:text-neutral-700::marker { color: #404040; }
+.marker\:text-neutral-800 *::marker, .marker\:text-neutral-800::marker { color: #262626; }
+.marker\:text-neutral-900 *::marker, .marker\:text-neutral-900::marker { color: #171717; }
+.marker\:text-neutral-950 *::marker, .marker\:text-neutral-950::marker { color: #0a0a0a; }
+.marker\:text-stone-50 *::marker, .marker\:text-stone-50::marker { color: #fafaf9; }
+.marker\:text-stone-100 *::marker, .marker\:text-stone-100::marker { color: #f5f5f4; }
+.marker\:text-stone-200 *::marker, .marker\:text-stone-200::marker { color: #e7e5e4; }
+.marker\:text-stone-300 *::marker, .marker\:text-stone-300::marker { color: #d6d3d1; }
+.marker\:text-stone-400 *::marker, .marker\:text-stone-400::marker { color: #a8a29e; }
+.marker\:text-stone-500 *::marker, .marker\:text-stone-500::marker { color: #78716c; }
+.marker\:text-stone-600 *::marker, .marker\:text-stone-600::marker { color: #57534e; }
+.marker\:text-stone-700 *::marker, .marker\:text-stone-700::marker { color: #44403c; }
+.marker\:text-stone-800 *::marker, .marker\:text-stone-800::marker { color: #292524; }
+.marker\:text-stone-900 *::marker, .marker\:text-stone-900::marker { color: #1c1917; }
+.marker\:text-stone-950 *::marker, .marker\:text-stone-950::marker { color: #0c0a09; }
+.marker\:text-red-50 *::marker, .marker\:text-red-50::marker { color: #fef2f2; }
+.marker\:text-red-100 *::marker, .marker\:text-red-100::marker { color: #fee2e2; }
+.marker\:text-red-200 *::marker, .marker\:text-red-200::marker { color: #fecaca; }
+.marker\:text-red-300 *::marker, .marker\:text-red-300::marker { color: #fca5a5; }
+.marker\:text-red-400 *::marker, .marker\:text-red-400::marker { color: #f87171; }
+.marker\:text-red-500 *::marker, .marker\:text-red-500::marker { color: #ef4444; }
+.marker\:text-red-600 *::marker, .marker\:text-red-600::marker { color: #dc2626; }
+.marker\:text-red-700 *::marker, .marker\:text-red-700::marker { color: #b91c1c; }
+.marker\:text-red-800 *::marker, .marker\:text-red-800::marker { color: #991b1b; }
+.marker\:text-red-900 *::marker, .marker\:text-red-900::marker { color: #7f1d1d; }
+.marker\:text-red-950 *::marker, .marker\:text-red-950::marker { color: #450a0a; }
+.marker\:text-orange-50 *::marker, .marker\:text-orange-50::marker { color: #fff7ed; }
+.marker\:text-orange-100 *::marker, .marker\:text-orange-100::marker { color: #ffedd5; }
+.marker\:text-orange-200 *::marker, .marker\:text-orange-200::marker { color: #fed7aa; }
+.marker\:text-orange-300 *::marker, .marker\:text-orange-300::marker { color: #fdba74; }
+.marker\:text-orange-400 *::marker, .marker\:text-orange-400::marker { color: #fb923c; }
+.marker\:text-orange-500 *::marker, .marker\:text-orange-500::marker { color: #f97316; }
+.marker\:text-orange-600 *::marker, .marker\:text-orange-600::marker { color: #ea580c; }
+.marker\:text-orange-700 *::marker, .marker\:text-orange-700::marker { color: #c2410c; }
+.marker\:text-orange-800 *::marker, .marker\:text-orange-800::marker { color: #9a3412; }
+.marker\:text-orange-900 *::marker, .marker\:text-orange-900::marker { color: #7c2d12; }
+.marker\:text-orange-950 *::marker, .marker\:text-orange-950::marker { color: #431407; }
+.marker\:text-amber-50 *::marker, .marker\:text-amber-50::marker { color: #fffbeb; }
+.marker\:text-amber-100 *::marker, .marker\:text-amber-100::marker { color: #fef3c7; }
+.marker\:text-amber-200 *::marker, .marker\:text-amber-200::marker { color: #fde68a; }
+.marker\:text-amber-300 *::marker, .marker\:text-amber-300::marker { color: #fcd34d; }
+.marker\:text-amber-400 *::marker, .marker\:text-amber-400::marker { color: #fbbf24; }
+.marker\:text-amber-500 *::marker, .marker\:text-amber-500::marker { color: #f59e0b; }
+.marker\:text-amber-600 *::marker, .marker\:text-amber-600::marker { color: #d97706; }
+.marker\:text-amber-700 *::marker, .marker\:text-amber-700::marker { color: #b45309; }
+.marker\:text-amber-800 *::marker, .marker\:text-amber-800::marker { color: #92400e; }
+.marker\:text-amber-900 *::marker, .marker\:text-amber-900::marker { color: #78350f; }
+.marker\:text-amber-950 *::marker, .marker\:text-amber-950::marker { color: #451a03; }
+.marker\:text-yellow-50 *::marker, .marker\:text-yellow-50::marker { color: #fefce8; }
+.marker\:text-yellow-100 *::marker, .marker\:text-yellow-100::marker { color: #fef9c3; }
+.marker\:text-yellow-200 *::marker, .marker\:text-yellow-200::marker { color: #fef08a; }
+.marker\:text-yellow-300 *::marker, .marker\:text-yellow-300::marker { color: #fde047; }
+.marker\:text-yellow-400 *::marker, .marker\:text-yellow-400::marker { color: #facc15; }
+.marker\:text-yellow-500 *::marker, .marker\:text-yellow-500::marker { color: #eab308; }
+.marker\:text-yellow-600 *::marker, .marker\:text-yellow-600::marker { color: #ca8a04; }
+.marker\:text-yellow-700 *::marker, .marker\:text-yellow-700::marker { color: #a16207; }
+.marker\:text-yellow-800 *::marker, .marker\:text-yellow-800::marker { color: #854d0e; }
+.marker\:text-yellow-900 *::marker, .marker\:text-yellow-900::marker { color: #713f12; }
+.marker\:text-yellow-950 *::marker, .marker\:text-yellow-950::marker { color: #422006; }
+.marker\:text-lime-50 *::marker, .marker\:text-lime-50::marker { color: #f7fee7; }
+.marker\:text-lime-100 *::marker, .marker\:text-lime-100::marker { color: #ecfccb; }
+.marker\:text-lime-200 *::marker, .marker\:text-lime-200::marker { color: #d9f99d; }
+.marker\:text-lime-300 *::marker, .marker\:text-lime-300::marker { color: #bef264; }
+.marker\:text-lime-400 *::marker, .marker\:text-lime-400::marker { color: #a3e635; }
+.marker\:text-lime-500 *::marker, .marker\:text-lime-500::marker { color: #84cc16; }
+.marker\:text-lime-600 *::marker, .marker\:text-lime-600::marker { color: #65a30d; }
+.marker\:text-lime-700 *::marker, .marker\:text-lime-700::marker { color: #4d7c0f; }
+.marker\:text-lime-800 *::marker, .marker\:text-lime-800::marker { color: #3f6212; }
+.marker\:text-lime-900 *::marker, .marker\:text-lime-900::marker { color: #365314; }
+.marker\:text-lime-950 *::marker, .marker\:text-lime-950::marker { color: #1a2e05; }
+.marker\:text-green-50 *::marker, .marker\:text-green-50::marker { color: #f0fdf4; }
+.marker\:text-green-100 *::marker, .marker\:text-green-100::marker { color: #dcfce7; }
+.marker\:text-green-200 *::marker, .marker\:text-green-200::marker { color: #bbf7d0; }
+.marker\:text-green-300 *::marker, .marker\:text-green-300::marker { color: #86efac; }
+.marker\:text-green-400 *::marker, .marker\:text-green-400::marker { color: #4ade80; }
+.marker\:text-green-500 *::marker, .marker\:text-green-500::marker { color: #22c55e; }
+.marker\:text-green-600 *::marker, .marker\:text-green-600::marker { color: #16a34a; }
+.marker\:text-green-700 *::marker, .marker\:text-green-700::marker { color: #15803d; }
+.marker\:text-green-800 *::marker, .marker\:text-green-800::marker { color: #166534; }
+.marker\:text-green-900 *::marker, .marker\:text-green-900::marker { color: #14532d; }
+.marker\:text-green-950 *::marker, .marker\:text-green-950::marker { color: #052e16; }
+.marker\:text-emerald-50 *::marker, .marker\:text-emerald-50::marker { color: #ecfdf5; }
+.marker\:text-emerald-100 *::marker, .marker\:text-emerald-100::marker { color: #d1fae5; }
+.marker\:text-emerald-200 *::marker, .marker\:text-emerald-200::marker { color: #a7f3d0; }
+.marker\:text-emerald-300 *::marker, .marker\:text-emerald-300::marker { color: #6ee7b7; }
+.marker\:text-emerald-400 *::marker, .marker\:text-emerald-400::marker { color: #34d399; }
+.marker\:text-emerald-500 *::marker, .marker\:text-emerald-500::marker { color: #10b981; }
+.marker\:text-emerald-600 *::marker, .marker\:text-emerald-600::marker { color: #059669; }
+.marker\:text-emerald-700 *::marker, .marker\:text-emerald-700::marker { color: #047857; }
+.marker\:text-emerald-800 *::marker, .marker\:text-emerald-800::marker { color: #065f46; }
+.marker\:text-emerald-900 *::marker, .marker\:text-emerald-900::marker { color: #064e3b; }
+.marker\:text-emerald-950 *::marker, .marker\:text-emerald-950::marker { color: #022c22; }
+.marker\:text-teal-50 *::marker, .marker\:text-teal-50::marker { color: #f0fdfa; }
+.marker\:text-teal-100 *::marker, .marker\:text-teal-100::marker { color: #ccfbf1; }
+.marker\:text-teal-200 *::marker, .marker\:text-teal-200::marker { color: #99f6e4; }
+.marker\:text-teal-300 *::marker, .marker\:text-teal-300::marker { color: #5eead4; }
+.marker\:text-teal-400 *::marker, .marker\:text-teal-400::marker { color: #2dd4bf; }
+.marker\:text-teal-500 *::marker, .marker\:text-teal-500::marker { color: #14b8a6; }
+.marker\:text-teal-600 *::marker, .marker\:text-teal-600::marker { color: #0d9488; }
+.marker\:text-teal-700 *::marker, .marker\:text-teal-700::marker { color: #0f766e; }
+.marker\:text-teal-800 *::marker, .marker\:text-teal-800::marker { color: #115e59; }
+.marker\:text-teal-900 *::marker, .marker\:text-teal-900::marker { color: #134e4a; }
+.marker\:text-teal-950 *::marker, .marker\:text-teal-950::marker { color: #042f2e; }
+.marker\:text-cyan-50 *::marker, .marker\:text-cyan-50::marker { color: #ecfeff; }
+.marker\:text-cyan-100 *::marker, .marker\:text-cyan-100::marker { color: #cffafe; }
+.marker\:text-cyan-200 *::marker, .marker\:text-cyan-200::marker { color: #a5f3fc; }
+.marker\:text-cyan-300 *::marker, .marker\:text-cyan-300::marker { color: #67e8f9; }
+.marker\:text-cyan-400 *::marker, .marker\:text-cyan-400::marker { color: #22d3ee; }
+.marker\:text-cyan-500 *::marker, .marker\:text-cyan-500::marker { color: #06b6d4; }
+.marker\:text-cyan-600 *::marker, .marker\:text-cyan-600::marker { color: #0891b2; }
+.marker\:text-cyan-700 *::marker, .marker\:text-cyan-700::marker { color: #0e7490; }
+.marker\:text-cyan-800 *::marker, .marker\:text-cyan-800::marker { color: #155e75; }
+.marker\:text-cyan-900 *::marker, .marker\:text-cyan-900::marker { color: #164e63; }
+.marker\:text-cyan-950 *::marker, .marker\:text-cyan-950::marker { color: #083344; }
+.marker\:text-sky-50 *::marker, .marker\:text-sky-50::marker { color: #f0f9ff; }
+.marker\:text-sky-100 *::marker, .marker\:text-sky-100::marker { color: #e0f2fe; }
+.marker\:text-sky-200 *::marker, .marker\:text-sky-200::marker { color: #bae6fd; }
+.marker\:text-sky-300 *::marker, .marker\:text-sky-300::marker { color: #7dd3fc; }
+.marker\:text-sky-400 *::marker, .marker\:text-sky-400::marker { color: #38bdf8; }
+.marker\:text-sky-500 *::marker, .marker\:text-sky-500::marker { color: #0ea5e9; }
+.marker\:text-sky-600 *::marker, .marker\:text-sky-600::marker { color: #0284c7; }
+.marker\:text-sky-700 *::marker, .marker\:text-sky-700::marker { color: #0369a1; }
+.marker\:text-sky-800 *::marker, .marker\:text-sky-800::marker { color: #075985; }
+.marker\:text-sky-900 *::marker, .marker\:text-sky-900::marker { color: #0c4a6e; }
+.marker\:text-sky-950 *::marker, .marker\:text-sky-950::marker { color: #082f49; }
+.marker\:text-blue-50 *::marker, .marker\:text-blue-50::marker { color: #eff6ff; }
+.marker\:text-blue-100 *::marker, .marker\:text-blue-100::marker { color: #dbeafe; }
+.marker\:text-blue-200 *::marker, .marker\:text-blue-200::marker { color: #bfdbfe; }
+.marker\:text-blue-300 *::marker, .marker\:text-blue-300::marker { color: #93c5fd; }
+.marker\:text-blue-400 *::marker, .marker\:text-blue-400::marker { color: #60a5fa; }
+.marker\:text-blue-500 *::marker, .marker\:text-blue-500::marker { color: #3b82f6; }
+.marker\:text-blue-600 *::marker, .marker\:text-blue-600::marker { color: #2563eb; }
+.marker\:text-blue-700 *::marker, .marker\:text-blue-700::marker { color: #1d4ed8; }
+.marker\:text-blue-800 *::marker, .marker\:text-blue-800::marker { color: #1e40af; }
+.marker\:text-blue-900 *::marker, .marker\:text-blue-900::marker { color: #1e3a8a; }
+.marker\:text-blue-950 *::marker, .marker\:text-blue-950::marker { color: #172554; }
+.marker\:text-indigo-50 *::marker, .marker\:text-indigo-50::marker { color: #eef2ff; }
+.marker\:text-indigo-100 *::marker, .marker\:text-indigo-100::marker { color: #e0e7ff; }
+.marker\:text-indigo-200 *::marker, .marker\:text-indigo-200::marker { color: #c7d2fe; }
+.marker\:text-indigo-300 *::marker, .marker\:text-indigo-300::marker { color: #a5b4fc; }
+.marker\:text-indigo-400 *::marker, .marker\:text-indigo-400::marker { color: #818cf8; }
+.marker\:text-indigo-500 *::marker, .marker\:text-indigo-500::marker { color: #6366f1; }
+.marker\:text-indigo-600 *::marker, .marker\:text-indigo-600::marker { color: #4f46e5; }
+.marker\:text-indigo-700 *::marker, .marker\:text-indigo-700::marker { color: #4338ca; }
+.marker\:text-indigo-800 *::marker, .marker\:text-indigo-800::marker { color: #3730a3; }
+.marker\:text-indigo-900 *::marker, .marker\:text-indigo-900::marker { color: #312e81; }
+.marker\:text-indigo-950 *::marker, .marker\:text-indigo-950::marker { color: #1e1b4b; }
+.marker\:text-violet-50 *::marker, .marker\:text-violet-50::marker { color: #f5f3ff; }
+.marker\:text-violet-100 *::marker, .marker\:text-violet-100::marker { color: #ede9fe; }
+.marker\:text-violet-200 *::marker, .marker\:text-violet-200::marker { color: #ddd6fe; }
+.marker\:text-violet-300 *::marker, .marker\:text-violet-300::marker { color: #c4b5fd; }
+.marker\:text-violet-400 *::marker, .marker\:text-violet-400::marker { color: #a78bfa; }
+.marker\:text-violet-500 *::marker, .marker\:text-violet-500::marker { color: #8b5cf6; }
+.marker\:text-violet-600 *::marker, .marker\:text-violet-600::marker { color: #7c3aed; }
+.marker\:text-violet-700 *::marker, .marker\:text-violet-700::marker { color: #6d28d9; }
+.marker\:text-violet-800 *::marker, .marker\:text-violet-800::marker { color: #5b21b6; }
+.marker\:text-violet-900 *::marker, .marker\:text-violet-900::marker { color: #4c1d95; }
+.marker\:text-violet-950 *::marker, .marker\:text-violet-950::marker { color: #2e1065; }
+.marker\:text-purple-50 *::marker, .marker\:text-purple-50::marker { color: #faf5ff; }
+.marker\:text-purple-100 *::marker, .marker\:text-purple-100::marker { color: #f3e8ff; }
+.marker\:text-purple-200 *::marker, .marker\:text-purple-200::marker { color: #e9d5ff; }
+.marker\:text-purple-300 *::marker, .marker\:text-purple-300::marker { color: #d8b4fe; }
+.marker\:text-purple-400 *::marker, .marker\:text-purple-400::marker { color: #c084fc; }
+.marker\:text-purple-500 *::marker, .marker\:text-purple-500::marker { color: #a855f7; }
+.marker\:text-purple-600 *::marker, .marker\:text-purple-600::marker { color: #9333ea; }
+.marker\:text-purple-700 *::marker, .marker\:text-purple-700::marker { color: #7e22ce; }
+.marker\:text-purple-800 *::marker, .marker\:text-purple-800::marker { color: #6b21a8; }
+.marker\:text-purple-900 *::marker, .marker\:text-purple-900::marker { color: #581c87; }
+.marker\:text-purple-950 *::marker, .marker\:text-purple-950::marker { color: #3b0764; }
+.marker\:text-fuchsia-50 *::marker, .marker\:text-fuchsia-50::marker { color: #fdf4ff; }
+.marker\:text-fuchsia-100 *::marker, .marker\:text-fuchsia-100::marker { color: #fae8ff; }
+.marker\:text-fuchsia-200 *::marker, .marker\:text-fuchsia-200::marker { color: #f5d0fe; }
+.marker\:text-fuchsia-300 *::marker, .marker\:text-fuchsia-300::marker { color: #f0abfc; }
+.marker\:text-fuchsia-400 *::marker, .marker\:text-fuchsia-400::marker { color: #e879f9; }
+.marker\:text-fuchsia-500 *::marker, .marker\:text-fuchsia-500::marker { color: #d946ef; }
+.marker\:text-fuchsia-600 *::marker, .marker\:text-fuchsia-600::marker { color: #c026d3; }
+.marker\:text-fuchsia-700 *::marker, .marker\:text-fuchsia-700::marker { color: #a21caf; }
+.marker\:text-fuchsia-800 *::marker, .marker\:text-fuchsia-800::marker { color: #86198f; }
+.marker\:text-fuchsia-900 *::marker, .marker\:text-fuchsia-900::marker { color: #701a75; }
+.marker\:text-fuchsia-950 *::marker, .marker\:text-fuchsia-950::marker { color: #4a044e; }
+.marker\:text-pink-50 *::marker, .marker\:text-pink-50::marker { color: #fdf2f8; }
+.marker\:text-pink-100 *::marker, .marker\:text-pink-100::marker { color: #fce7f3; }
+.marker\:text-pink-200 *::marker, .marker\:text-pink-200::marker { color: #fbcfe8; }
+.marker\:text-pink-300 *::marker, .marker\:text-pink-300::marker { color: #f9a8d4; }
+.marker\:text-pink-400 *::marker, .marker\:text-pink-400::marker { color: #f472b6; }
+.marker\:text-pink-500 *::marker, .marker\:text-pink-500::marker { color: #ec4899; }
+.marker\:text-pink-600 *::marker, .marker\:text-pink-600::marker { color: #db2777; }
+.marker\:text-pink-700 *::marker, .marker\:text-pink-700::marker { color: #be185d; }
+.marker\:text-pink-800 *::marker, .marker\:text-pink-800::marker { color: #9d174d; }
+.marker\:text-pink-900 *::marker, .marker\:text-pink-900::marker { color: #831843; }
+.marker\:text-pink-950 *::marker, .marker\:text-pink-950::marker { color: #500724; }
+.marker\:text-rose-50 *::marker, .marker\:text-rose-50::marker { color: #fff1f2; }
+.marker\:text-rose-100 *::marker, .marker\:text-rose-100::marker { color: #ffe4e6; }
+.marker\:text-rose-200 *::marker, .marker\:text-rose-200::marker { color: #fecdd3; }
+.marker\:text-rose-300 *::marker, .marker\:text-rose-300::marker { color: #fda4af; }
+.marker\:text-rose-400 *::marker, .marker\:text-rose-400::marker { color: #fb7185; }
+.marker\:text-rose-500 *::marker, .marker\:text-rose-500::marker { color: #f43f5e; }
+.marker\:text-rose-600 *::marker, .marker\:text-rose-600::marker { color: #e11d48; }
+.marker\:text-rose-700 *::marker, .marker\:text-rose-700::marker { color: #be123c; }
+.marker\:text-rose-800 *::marker, .marker\:text-rose-800::marker { color: #9f1239; }
+.marker\:text-rose-900 *::marker, .marker\:text-rose-900::marker { color: #881337; }
+.marker\:text-rose-950 *::marker, .marker\:text-rose-950::marker { color: #4c0519; }
 
-.marker\:text-secondary *::marker,
-.marker\:text-secondary::marker {
-    color: var(--color-secondary);
-}
+/* ==========================================================================
+   Placeholder Colors
+   ========================================================================== */
+.placeholder-transparent::placeholder { color: transparent; }
+.placeholder-current::placeholder { color: currentColor; }
+.placeholder-white::placeholder { color: #ffffff; }
+.placeholder-black::placeholder { color: #000000; }
+.placeholder-primary::placeholder { color: var(--color-primary); }
+.placeholder-secondary::placeholder { color: var(--color-secondary); }
+.placeholder-accent::placeholder { color: var(--color-accent); }
+.placeholder-muted::placeholder { color: var(--color-text-muted, #94a3b8); }
 
-/* Placeholder Colors */
-.placeholder-slate-400::placeholder {
-    color: #94a3b8;
-}
+.placeholder-slate-50::placeholder { color: #f8fafc; }
+.placeholder-slate-100::placeholder { color: #f1f5f9; }
+.placeholder-slate-200::placeholder { color: #e2e8f0; }
+.placeholder-slate-300::placeholder { color: #cbd5e1; }
+.placeholder-slate-400::placeholder { color: #94a3b8; }
+.placeholder-slate-500::placeholder { color: #64748b; }
+.placeholder-slate-600::placeholder { color: #475569; }
+.placeholder-slate-700::placeholder { color: #334155; }
+.placeholder-slate-800::placeholder { color: #1e293b; }
+.placeholder-slate-900::placeholder { color: #0f172a; }
+.placeholder-slate-950::placeholder { color: #020617; }
+.placeholder-gray-50::placeholder { color: #f9fafb; }
+.placeholder-gray-100::placeholder { color: #f3f4f6; }
+.placeholder-gray-200::placeholder { color: #e5e7eb; }
+.placeholder-gray-300::placeholder { color: #d1d5db; }
+.placeholder-gray-400::placeholder { color: #9ca3af; }
+.placeholder-gray-500::placeholder { color: #6b7280; }
+.placeholder-gray-600::placeholder { color: #4b5563; }
+.placeholder-gray-700::placeholder { color: #374151; }
+.placeholder-gray-800::placeholder { color: #1f2937; }
+.placeholder-gray-900::placeholder { color: #111827; }
+.placeholder-gray-950::placeholder { color: #030712; }
+.placeholder-zinc-50::placeholder { color: #fafafa; }
+.placeholder-zinc-100::placeholder { color: #f4f4f5; }
+.placeholder-zinc-200::placeholder { color: #e4e4e7; }
+.placeholder-zinc-300::placeholder { color: #d4d4d8; }
+.placeholder-zinc-400::placeholder { color: #a1a1aa; }
+.placeholder-zinc-500::placeholder { color: #71717a; }
+.placeholder-zinc-600::placeholder { color: #52525b; }
+.placeholder-zinc-700::placeholder { color: #3f3f46; }
+.placeholder-zinc-800::placeholder { color: #27272a; }
+.placeholder-zinc-900::placeholder { color: #18181b; }
+.placeholder-zinc-950::placeholder { color: #09090b; }
+.placeholder-neutral-50::placeholder { color: #fafafa; }
+.placeholder-neutral-100::placeholder { color: #f5f5f5; }
+.placeholder-neutral-200::placeholder { color: #e5e5e5; }
+.placeholder-neutral-300::placeholder { color: #d4d4d4; }
+.placeholder-neutral-400::placeholder { color: #a3a3a3; }
+.placeholder-neutral-500::placeholder { color: #737373; }
+.placeholder-neutral-600::placeholder { color: #525252; }
+.placeholder-neutral-700::placeholder { color: #404040; }
+.placeholder-neutral-800::placeholder { color: #262626; }
+.placeholder-neutral-900::placeholder { color: #171717; }
+.placeholder-neutral-950::placeholder { color: #0a0a0a; }
+.placeholder-stone-50::placeholder { color: #fafaf9; }
+.placeholder-stone-100::placeholder { color: #f5f5f4; }
+.placeholder-stone-200::placeholder { color: #e7e5e4; }
+.placeholder-stone-300::placeholder { color: #d6d3d1; }
+.placeholder-stone-400::placeholder { color: #a8a29e; }
+.placeholder-stone-500::placeholder { color: #78716c; }
+.placeholder-stone-600::placeholder { color: #57534e; }
+.placeholder-stone-700::placeholder { color: #44403c; }
+.placeholder-stone-800::placeholder { color: #292524; }
+.placeholder-stone-900::placeholder { color: #1c1917; }
+.placeholder-stone-950::placeholder { color: #0c0a09; }
+.placeholder-red-50::placeholder { color: #fef2f2; }
+.placeholder-red-100::placeholder { color: #fee2e2; }
+.placeholder-red-200::placeholder { color: #fecaca; }
+.placeholder-red-300::placeholder { color: #fca5a5; }
+.placeholder-red-400::placeholder { color: #f87171; }
+.placeholder-red-500::placeholder { color: #ef4444; }
+.placeholder-red-600::placeholder { color: #dc2626; }
+.placeholder-red-700::placeholder { color: #b91c1c; }
+.placeholder-red-800::placeholder { color: #991b1b; }
+.placeholder-red-900::placeholder { color: #7f1d1d; }
+.placeholder-red-950::placeholder { color: #450a0a; }
+.placeholder-orange-50::placeholder { color: #fff7ed; }
+.placeholder-orange-100::placeholder { color: #ffedd5; }
+.placeholder-orange-200::placeholder { color: #fed7aa; }
+.placeholder-orange-300::placeholder { color: #fdba74; }
+.placeholder-orange-400::placeholder { color: #fb923c; }
+.placeholder-orange-500::placeholder { color: #f97316; }
+.placeholder-orange-600::placeholder { color: #ea580c; }
+.placeholder-orange-700::placeholder { color: #c2410c; }
+.placeholder-orange-800::placeholder { color: #9a3412; }
+.placeholder-orange-900::placeholder { color: #7c2d12; }
+.placeholder-orange-950::placeholder { color: #431407; }
+.placeholder-amber-50::placeholder { color: #fffbeb; }
+.placeholder-amber-100::placeholder { color: #fef3c7; }
+.placeholder-amber-200::placeholder { color: #fde68a; }
+.placeholder-amber-300::placeholder { color: #fcd34d; }
+.placeholder-amber-400::placeholder { color: #fbbf24; }
+.placeholder-amber-500::placeholder { color: #f59e0b; }
+.placeholder-amber-600::placeholder { color: #d97706; }
+.placeholder-amber-700::placeholder { color: #b45309; }
+.placeholder-amber-800::placeholder { color: #92400e; }
+.placeholder-amber-900::placeholder { color: #78350f; }
+.placeholder-amber-950::placeholder { color: #451a03; }
+.placeholder-yellow-50::placeholder { color: #fefce8; }
+.placeholder-yellow-100::placeholder { color: #fef9c3; }
+.placeholder-yellow-200::placeholder { color: #fef08a; }
+.placeholder-yellow-300::placeholder { color: #fde047; }
+.placeholder-yellow-400::placeholder { color: #facc15; }
+.placeholder-yellow-500::placeholder { color: #eab308; }
+.placeholder-yellow-600::placeholder { color: #ca8a04; }
+.placeholder-yellow-700::placeholder { color: #a16207; }
+.placeholder-yellow-800::placeholder { color: #854d0e; }
+.placeholder-yellow-900::placeholder { color: #713f12; }
+.placeholder-yellow-950::placeholder { color: #422006; }
+.placeholder-lime-50::placeholder { color: #f7fee7; }
+.placeholder-lime-100::placeholder { color: #ecfccb; }
+.placeholder-lime-200::placeholder { color: #d9f99d; }
+.placeholder-lime-300::placeholder { color: #bef264; }
+.placeholder-lime-400::placeholder { color: #a3e635; }
+.placeholder-lime-500::placeholder { color: #84cc16; }
+.placeholder-lime-600::placeholder { color: #65a30d; }
+.placeholder-lime-700::placeholder { color: #4d7c0f; }
+.placeholder-lime-800::placeholder { color: #3f6212; }
+.placeholder-lime-900::placeholder { color: #365314; }
+.placeholder-lime-950::placeholder { color: #1a2e05; }
+.placeholder-green-50::placeholder { color: #f0fdf4; }
+.placeholder-green-100::placeholder { color: #dcfce7; }
+.placeholder-green-200::placeholder { color: #bbf7d0; }
+.placeholder-green-300::placeholder { color: #86efac; }
+.placeholder-green-400::placeholder { color: #4ade80; }
+.placeholder-green-500::placeholder { color: #22c55e; }
+.placeholder-green-600::placeholder { color: #16a34a; }
+.placeholder-green-700::placeholder { color: #15803d; }
+.placeholder-green-800::placeholder { color: #166534; }
+.placeholder-green-900::placeholder { color: #14532d; }
+.placeholder-green-950::placeholder { color: #052e16; }
+.placeholder-emerald-50::placeholder { color: #ecfdf5; }
+.placeholder-emerald-100::placeholder { color: #d1fae5; }
+.placeholder-emerald-200::placeholder { color: #a7f3d0; }
+.placeholder-emerald-300::placeholder { color: #6ee7b7; }
+.placeholder-emerald-400::placeholder { color: #34d399; }
+.placeholder-emerald-500::placeholder { color: #10b981; }
+.placeholder-emerald-600::placeholder { color: #059669; }
+.placeholder-emerald-700::placeholder { color: #047857; }
+.placeholder-emerald-800::placeholder { color: #065f46; }
+.placeholder-emerald-900::placeholder { color: #064e3b; }
+.placeholder-emerald-950::placeholder { color: #022c22; }
+.placeholder-teal-50::placeholder { color: #f0fdfa; }
+.placeholder-teal-100::placeholder { color: #ccfbf1; }
+.placeholder-teal-200::placeholder { color: #99f6e4; }
+.placeholder-teal-300::placeholder { color: #5eead4; }
+.placeholder-teal-400::placeholder { color: #2dd4bf; }
+.placeholder-teal-500::placeholder { color: #14b8a6; }
+.placeholder-teal-600::placeholder { color: #0d9488; }
+.placeholder-teal-700::placeholder { color: #0f766e; }
+.placeholder-teal-800::placeholder { color: #115e59; }
+.placeholder-teal-900::placeholder { color: #134e4a; }
+.placeholder-teal-950::placeholder { color: #042f2e; }
+.placeholder-cyan-50::placeholder { color: #ecfeff; }
+.placeholder-cyan-100::placeholder { color: #cffafe; }
+.placeholder-cyan-200::placeholder { color: #a5f3fc; }
+.placeholder-cyan-300::placeholder { color: #67e8f9; }
+.placeholder-cyan-400::placeholder { color: #22d3ee; }
+.placeholder-cyan-500::placeholder { color: #06b6d4; }
+.placeholder-cyan-600::placeholder { color: #0891b2; }
+.placeholder-cyan-700::placeholder { color: #0e7490; }
+.placeholder-cyan-800::placeholder { color: #155e75; }
+.placeholder-cyan-900::placeholder { color: #164e63; }
+.placeholder-cyan-950::placeholder { color: #083344; }
+.placeholder-sky-50::placeholder { color: #f0f9ff; }
+.placeholder-sky-100::placeholder { color: #e0f2fe; }
+.placeholder-sky-200::placeholder { color: #bae6fd; }
+.placeholder-sky-300::placeholder { color: #7dd3fc; }
+.placeholder-sky-400::placeholder { color: #38bdf8; }
+.placeholder-sky-500::placeholder { color: #0ea5e9; }
+.placeholder-sky-600::placeholder { color: #0284c7; }
+.placeholder-sky-700::placeholder { color: #0369a1; }
+.placeholder-sky-800::placeholder { color: #075985; }
+.placeholder-sky-900::placeholder { color: #0c4a6e; }
+.placeholder-sky-950::placeholder { color: #082f49; }
+.placeholder-blue-50::placeholder { color: #eff6ff; }
+.placeholder-blue-100::placeholder { color: #dbeafe; }
+.placeholder-blue-200::placeholder { color: #bfdbfe; }
+.placeholder-blue-300::placeholder { color: #93c5fd; }
+.placeholder-blue-400::placeholder { color: #60a5fa; }
+.placeholder-blue-500::placeholder { color: #3b82f6; }
+.placeholder-blue-600::placeholder { color: #2563eb; }
+.placeholder-blue-700::placeholder { color: #1d4ed8; }
+.placeholder-blue-800::placeholder { color: #1e40af; }
+.placeholder-blue-900::placeholder { color: #1e3a8a; }
+.placeholder-blue-950::placeholder { color: #172554; }
+.placeholder-indigo-50::placeholder { color: #eef2ff; }
+.placeholder-indigo-100::placeholder { color: #e0e7ff; }
+.placeholder-indigo-200::placeholder { color: #c7d2fe; }
+.placeholder-indigo-300::placeholder { color: #a5b4fc; }
+.placeholder-indigo-400::placeholder { color: #818cf8; }
+.placeholder-indigo-500::placeholder { color: #6366f1; }
+.placeholder-indigo-600::placeholder { color: #4f46e5; }
+.placeholder-indigo-700::placeholder { color: #4338ca; }
+.placeholder-indigo-800::placeholder { color: #3730a3; }
+.placeholder-indigo-900::placeholder { color: #312e81; }
+.placeholder-indigo-950::placeholder { color: #1e1b4b; }
+.placeholder-violet-50::placeholder { color: #f5f3ff; }
+.placeholder-violet-100::placeholder { color: #ede9fe; }
+.placeholder-violet-200::placeholder { color: #ddd6fe; }
+.placeholder-violet-300::placeholder { color: #c4b5fd; }
+.placeholder-violet-400::placeholder { color: #a78bfa; }
+.placeholder-violet-500::placeholder { color: #8b5cf6; }
+.placeholder-violet-600::placeholder { color: #7c3aed; }
+.placeholder-violet-700::placeholder { color: #6d28d9; }
+.placeholder-violet-800::placeholder { color: #5b21b6; }
+.placeholder-violet-900::placeholder { color: #4c1d95; }
+.placeholder-violet-950::placeholder { color: #2e1065; }
+.placeholder-purple-50::placeholder { color: #faf5ff; }
+.placeholder-purple-100::placeholder { color: #f3e8ff; }
+.placeholder-purple-200::placeholder { color: #e9d5ff; }
+.placeholder-purple-300::placeholder { color: #d8b4fe; }
+.placeholder-purple-400::placeholder { color: #c084fc; }
+.placeholder-purple-500::placeholder { color: #a855f7; }
+.placeholder-purple-600::placeholder { color: #9333ea; }
+.placeholder-purple-700::placeholder { color: #7e22ce; }
+.placeholder-purple-800::placeholder { color: #6b21a8; }
+.placeholder-purple-900::placeholder { color: #581c87; }
+.placeholder-purple-950::placeholder { color: #3b0764; }
+.placeholder-fuchsia-50::placeholder { color: #fdf4ff; }
+.placeholder-fuchsia-100::placeholder { color: #fae8ff; }
+.placeholder-fuchsia-200::placeholder { color: #f5d0fe; }
+.placeholder-fuchsia-300::placeholder { color: #f0abfc; }
+.placeholder-fuchsia-400::placeholder { color: #e879f9; }
+.placeholder-fuchsia-500::placeholder { color: #d946ef; }
+.placeholder-fuchsia-600::placeholder { color: #c026d3; }
+.placeholder-fuchsia-700::placeholder { color: #a21caf; }
+.placeholder-fuchsia-800::placeholder { color: #86198f; }
+.placeholder-fuchsia-900::placeholder { color: #701a75; }
+.placeholder-fuchsia-950::placeholder { color: #4a044e; }
+.placeholder-pink-50::placeholder { color: #fdf2f8; }
+.placeholder-pink-100::placeholder { color: #fce7f3; }
+.placeholder-pink-200::placeholder { color: #fbcfe8; }
+.placeholder-pink-300::placeholder { color: #f9a8d4; }
+.placeholder-pink-400::placeholder { color: #f472b6; }
+.placeholder-pink-500::placeholder { color: #ec4899; }
+.placeholder-pink-600::placeholder { color: #db2777; }
+.placeholder-pink-700::placeholder { color: #be185d; }
+.placeholder-pink-800::placeholder { color: #9d174d; }
+.placeholder-pink-900::placeholder { color: #831843; }
+.placeholder-pink-950::placeholder { color: #500724; }
+.placeholder-rose-50::placeholder { color: #fff1f2; }
+.placeholder-rose-100::placeholder { color: #ffe4e6; }
+.placeholder-rose-200::placeholder { color: #fecdd3; }
+.placeholder-rose-300::placeholder { color: #fda4af; }
+.placeholder-rose-400::placeholder { color: #fb7185; }
+.placeholder-rose-500::placeholder { color: #f43f5e; }
+.placeholder-rose-600::placeholder { color: #e11d48; }
+.placeholder-rose-700::placeholder { color: #be123c; }
+.placeholder-rose-800::placeholder { color: #9f1239; }
+.placeholder-rose-900::placeholder { color: #881337; }
+.placeholder-rose-950::placeholder { color: #4c0519; }
 
-/* Font Smoothing */
+/* ==========================================================================
+   Font Smoothing
+   ========================================================================== */
 .antialiased {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;

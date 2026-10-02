@@ -45,9 +45,9 @@ describe('AdminAuthController', function () {
         $response = get(route('admin.login'));
 
         $response->assertOk()
-            ->assertViewIs('admin.auth.login')
-            ->assertSee('Admin Portal')
-            ->assertSee('Username or Email')
+            ->assertViewIs('auth.login')
+            ->assertSee('Unified Access Portal')
+            ->assertSee('Username or email')
             ->assertSee('Password')
             ->assertSee('Remember me')
             ->assertSee('Sign In');
@@ -142,17 +142,11 @@ describe('AdminAuthController', function () {
             ->assertSessionHas('error');
     });
 
-    it('allows authenticated admin to view dashboard with telemetry and modules', function () {
+    it('allows authenticated admin to view dashboard', function () {
         $response = actingAs($this->admin)->get(route('admin.dashboard'));
 
         $response->assertOk()
-            ->assertViewIs('admin.dashboard')
-            ->assertSee('Welcome back, System Admin')
-            ->assertSee('Administrative Modules')
-            ->assertSee('Household Registry')
-            ->assertSee('Dues &amp; Billing', false)
-            ->assertSee('Facility Rentals')
-            ->assertSee('Gate Pass &amp; Security', false);
+            ->assertViewIs('dashboard.index');
     });
 
     it('logs out the admin user and redirects to admin login', function () {

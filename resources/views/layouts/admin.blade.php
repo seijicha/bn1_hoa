@@ -84,23 +84,7 @@
 
     <!-- Flash Messages -->
     <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        @if (session('success'))
-            <x-ui.alert variant="success" class="mb-6">
-                {{ session('success') }}
-            </x-ui.alert>
-        @endif
-
-        @if (session('error'))
-            <x-ui.alert variant="danger" class="mb-6">
-                {{ session('error') }}
-            </x-ui.alert>
-        @endif
-
-        @if (session('info'))
-            <x-ui.alert variant="info" class="mb-6">
-                {{ session('info') }}
-            </x-ui.alert>
-        @endif
+        <x-commons.flash-messages />
     </div>
 
     <!-- Main Content Area -->

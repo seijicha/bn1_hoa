@@ -98,13 +98,11 @@ describe('PublicPortalController', function () {
         $response = get(route('login'));
 
         $response->assertOk()
-            ->assertViewIs('public.login')
-            ->assertSee('Welcome back!')
-            ->assertSee('You can sign in to access with your existing account.', false)
+            ->assertViewIs('auth.login')
+            ->assertSee('Unified Access Portal')
             ->assertSee('Sign In')
             ->assertSee('Username or email')
             ->assertSee('Remember me')
-            ->assertSee('Forgot password?')
-            ->assertSee('Create an Account');
+            ->assertSee('Forgot password?');
     });
 });

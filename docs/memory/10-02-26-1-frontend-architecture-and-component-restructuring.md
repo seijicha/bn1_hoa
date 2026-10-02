@@ -15,26 +15,41 @@ Restructured the entire frontend component and view architecture of the applicat
    - **`resources/components/public/<section>/`**: Whole page public components (`about-view`, `advisory-view`, `amenities-view`, `contact-view`, `gate-pass-view`, `home-view`) and dedicated dialogs.
 3. **Relocated Components Outside Views:** Moved `resources/views/components/` to `resources/components/` registered via `Blade::anonymousComponentPath(resource_path('components'))` and `View::addLocation(resource_path('components'))` in `AppServiceProvider.php`.
 4. **Thin View Entrypoints:** `resources/views/` acts strictly as thin route wrappers (like Next.js `app/` folder) handling `@extends`, title metadata, and role conditional delegation.
-5. **Static Placeholders:** Emptied dashboard role components as clean static containers awaiting subsequent module implementations.
+6. **Exhaustive CSS Utilities Symmetrization:**
+   - Completed, audited, and achieved 100% mathematical symmetry across all 9 core Vanilla CSS utility files under `resources/css/base/utilities/` (`backgrounds.css`, `borders.css`, `effects-transitions.css`, `flexbox-grid.css`, `layout.css`, `sizing.css`, `spacing.css`, `states-responsive.css`, `typography.css`) without needing PostCSS or Tailwind CLI compilers.
+   - Exhaustively generated all 22 Tailwind color families (50–950), brand tokens, opacity scales (0–100), standard 0–96 numeric scales, negatives, and symmetrical responsive/interactive breakpoint states (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`, `hover:`, `focus:`, `dark:`).
+7. **Design Rules & Sibling Layout Harmony:**
+   - Established mandatory visual rhythm and layout harmony rules (`frontend-design-restrictions.md`) requiring all views within the same domain to inspect and match sibling pages' container constraints, vertical section spacing, font hierarchies, component paddings, and form control heights.
 
 ## Key Architectural & Technical Decisions
 
 * **Next.js App Router-Style Component Paradigm:** Views in `resources/views/` are lightweight orchestrators, delegating full page rendering to `resources/components/features/` or `resources/components/public/`. This eliminates sprawling, deeply fragmented micro-snippets while keeping pages modular and maintainable.
 * **Component Path Registration in `AppServiceProvider`:** Configured `Blade::anonymousComponentPath(resource_path('components'))` and `View::addLocation(resource_path('components'))` to enable native `<x-ui.*>`, `<x-commons.*>`, `<x-features.*>`, `<x-public.*>`, and `<x-layout.*>` resolution directly under `resources/components/`.
+* **Pure Symmetrical CSS System:** All 9 utility files provide complete, gapless parity with Tailwind CSS utility naming conventions. Both media-query preference and class-based dark mode (`.dark .dark:*`) are supported seamlessly.
 * **Unified Authentication:** Consolidated admin and resident logins into a single, unified split-card sign-in view at `resources/views/auth/login.blade.php`.
 * **Commons Proactive Abstraction:** Abstracted generic search/filter bars (`<x-commons.search-filter>`) and community announcement cards (`<x-commons.advisory-card>`) into `resources/components/commons/` for cross-module reuse.
+* **Sibling View Consistency Mandate:** Enforced strict aesthetic harmony across public views with standardized section rhythms (`space-y-12 sm:space-y-16`), card padding (`p-6 sm:p-8`), and unified type scale.
 
 ## Cumulative File Changes
 
 * (new) - `.agents/rules/frontend-folder-boundaries.md` - Rule boundary defining `resources/components/`, `resources/views/`, and script/style placement.
-* (new) - `.agents/rules/frontend-design-restrictions.md` - Rule boundary for utility-first styling, Tailwind vocabulary, nearest scale mapping, and color tokens.
-* (new) - `.agents/rules/frontend-components.md` - Rule boundary for UI primitive isolation, common component abstraction, and Lucide icons.
+* (new) - `.agents/rules/frontend-design-restrictions.md` - Rule boundary for utility-first styling, Tailwind vocabulary, scale mapping, color tokens, and sibling layout harmony.
+* (new) - `.agents/rules/frontend-components.md` - Rule boundary for UI primitive isolation, common component abstraction, layout metric standardization, and Lucide icons.
 * (new) - `.agents/rules/frontend-scripting.md` - Rule boundary for jQuery standards, data-attribute DOM targeting, and script safety.
 * (deleted) - `.agents/rules/frontend.md` - Monolithic rules file superseded by domain-specific rule files.
 * (modified) - `app/Providers/AppServiceProvider.php` - Registered `resources/components/` as anonymous component and view path.
 * (modified) - `app/Http/Controllers/Admin/AdminAuthController.php` - Updated login form view to unified `auth.login`.
 * (modified) - `app/Http/Controllers/Admin/AdminDashboardController.php` - Simplified dashboard action returning clean `dashboard.index` view without server-side mock data.
 * (modified) - `app/Http/Controllers/PublicPortalController.php` - Updated resident login to unified `auth.login`.
+* (modified) - `resources/css/base/utilities/backgrounds.css` - Symmetrical 22-palette background colors, brand tokens, and gradient stops.
+* (modified) - `resources/css/base/utilities/borders.css` - Symmetrical 22-palette border colors, directional radii, divide, outline, and ring scales.
+* (modified) - `resources/css/base/utilities/effects-transitions.css` - Symmetrical 22-palette accents, carets, fills, strokes, translates, and filters.
+* (modified) - `resources/css/base/utilities/flexbox-grid.css` - Symmetrical grid rows/cols 1–12, full gap scale 0–96, and flex order utilities.
+* (modified) - `resources/css/base/utilities/layout.css` - Symmetrical insets/offsets 0–96, z-index scale -50 to 50, and aspect ratios.
+* (modified) - `resources/css/base/utilities/sizing.css` - Symmetrical 0–96 scale and fractions across width, height, min/max dimensions.
+* (modified) - `resources/css/base/utilities/spacing.css` - Symmetrical 0–96 scale across all 9 padding and 9 margin directions + space-between.
+* (modified) - `resources/css/base/utilities/states-responsive.css` - Symmetrical responsive breakpoints (sm-2xl), interactive pseudo-states, and dual dark mode.
+* (modified) - `resources/css/base/utilities/typography.css` - Symmetrical 22-palette text colors, vertical alignments, decorations, lists, markers, and placeholders.
 * (new) - `resources/views/auth/login.blade.php` - Unified split-card authentication view.
 * (new) - `resources/views/dashboard/index.blade.php` - Role-aware dashboard orchestrator view.
 * (new) - `resources/components/commons/search-filter.blade.php` - Reusable search and category filter bar component.
@@ -59,3 +74,4 @@ Restructured the entire frontend component and view architecture of the applicat
 * (modified) - `tests/Feature/Web/Admin/AdminAuthControllerTest.php` - Updated login and dashboard view assertions.
 * (modified) - `tests/Feature/Web/Admin/AdminDashboardControllerTest.php` - Updated dashboard role authentication tests.
 * (deleted) - `resources/views/admin/` & `resources/views/resident/` - Removed legacy role view directories.
+

@@ -10,16 +10,17 @@ export function initModals() {
         const $target = $(targetSelector);
 
         if ($target.length) {
-            $target.addClass('show');
+            $target.removeClass('hidden').addClass('flex show');
             $('body').css('overflow', 'hidden');
         }
     });
 
-    // Close modal via close button or backdrop click
-    $(document).on('click', '.modal-backdrop, .modal-close-btn, [data-modal-close]', function(e) {
-        if ($(e.target).hasClass('modal-backdrop') || $(e.target).closest('.modal-close-btn, [data-modal-close]').length) {
-            const $backdrop = $(this).closest('.modal-backdrop');
-            $backdrop.removeClass('show');
+    // Close modal via explicit close/cancel buttons (static backdrop preventing dismissal on background click)
+    $(document).on('click', '.modal-close-btn, [data-modal-close]', function(e) {
+        e.preventDefault();
+        const $modal = $(this).closest('[data-modal], [data-modal-backdrop], .modal-backdrop');
+        if ($modal.length) {
+            $modal.addClass('hidden').removeClass('flex show');
             $('body').css('overflow', '');
         }
     });
@@ -27,9 +28,9 @@ export function initModals() {
     // Close modal on ESC key
     $(document).on('keydown', function(e) {
         if (e.key === 'Escape') {
-            const $openModal = $('.modal-backdrop.show');
+            const $openModal = $('[data-modal]:not(.hidden), .modal-backdrop.show');
             if ($openModal.length) {
-                $openModal.removeClass('show');
+                $openModal.addClass('hidden').removeClass('flex show');
                 $('body').css('overflow', '');
             }
         }

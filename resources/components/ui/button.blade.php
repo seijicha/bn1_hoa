@@ -11,9 +11,9 @@
     $hasSlot = (bool) trim($slot);
 
     $sizeClasses = match ($size) {
-        'sm' => $hasSlot ? 'px-3.5 py-1.5 text-xs rounded-lg font-semibold' : 'w-7 h-7 sm:w-8 sm:h-8 p-0 text-xs rounded-lg font-semibold inline-flex items-center justify-center shrink-0',
-        'lg' => $hasSlot ? 'px-7 py-3.5 text-base rounded-xl font-semibold' : 'w-11 h-11 p-0 text-base rounded-xl font-semibold inline-flex items-center justify-center shrink-0',
-        default => $hasSlot ? 'px-5 py-2.5 text-sm rounded-lg font-semibold' : 'w-9 h-9 p-0 text-sm rounded-lg font-semibold inline-flex items-center justify-center shrink-0',
+        'sm' => $hasSlot ? 'px-3 py-1.5 text-xs rounded-lg font-semibold' : 'p-1.5 text-xs rounded-lg font-semibold inline-flex items-center justify-center shrink-0',
+        'lg' => $hasSlot ? 'px-6 py-3 text-base rounded-xl font-semibold' : 'p-3 text-base rounded-xl font-semibold inline-flex items-center justify-center shrink-0',
+        default => $hasSlot ? 'px-4 py-2 text-sm rounded-lg font-semibold' : 'p-2 text-sm rounded-lg font-semibold inline-flex items-center justify-center shrink-0',
     };
 
     $variantClasses = match ($variant) {
@@ -30,7 +30,7 @@
 
     $baseClasses = 'inline-flex items-center justify-center gap-2 font-medium leading-normal cursor-pointer no-underline transition duration-150 whitespace-nowrap select-none disabled:opacity-60 disabled:cursor-not-allowed disabled:pointer-events-none';
     $classes = $baseClasses . ' ' . $sizeClasses . ' ' . $variantClasses;
-    $iconSize = $size === 'sm' ? 15 : ($size === 'lg' ? 20 : 17);
+    $iconSize = $size === 'sm' ? 14 : ($size === 'lg' ? 20 : 16);
 @endphp
 
 @if ($href)

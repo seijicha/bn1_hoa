@@ -5,14 +5,16 @@
     'glass' => false,
     'headerAction' => null,
     'bodyClass' => 'p-4',
+    'overflow' => null,
 ])
 
 @php
     $hoverClass = $hover ? 'hover:-translate-y-1 hover:shadow-lg hover:border-slate-400' : '';
     $glassClass = $glass ? 'bg-white/85 backdrop-blur-md border-white/30' : 'bg-white border-slate-200';
+    $overflowClass = $overflow ? "overflow-{$overflow}" : '';
 @endphp
 
-<div {{ $attributes->merge(['class' => "border rounded-xl shadow-xs flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
+<div {{ $attributes->merge(['class' => "border rounded-xl shadow-xs flex flex-col transition duration-150 {$glassClass} {$hoverClass} {$overflowClass}"]) }} data-card>
     @if ($title || isset($header))
         <div class="px-4 py-3 border-b border-slate-100 bg-white flex items-center justify-between gap-3 shrink-0" data-card-header>
             @if (isset($header))

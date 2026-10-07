@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('mobile_number', 25)->nullable();
             $table->string('house_no', 50)->nullable();
             $table->string('street_name', 150)->nullable();
-            $table->string('residency_type', 50)->default('homeowner');
+            $table->string('residency_type', 50)->nullable()->default('homeowner');
             $table->string('proof_of_residency_path')->nullable();
             $table->string('role')->default('resident');
             $table->boolean('is_active')->default(true);

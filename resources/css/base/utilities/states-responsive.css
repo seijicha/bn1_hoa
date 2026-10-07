@@ -626,16 +626,32 @@
     .sm\:min-w-px { min-width: 1px; }
     .sm\:w-16 { width: 4rem; }
     .sm\:min-w-16 { min-width: 4rem; }
+    .sm\:w-20 { width: 5rem; }
+    .sm\:min-w-20 { min-width: 5rem; }
     .sm\:w-24 { width: 6rem; }
     .sm\:min-w-24 { min-width: 6rem; }
+    .sm\:w-28 { width: 7rem; }
+    .sm\:min-w-28 { min-width: 7rem; }
     .sm\:w-32 { width: 8rem; }
     .sm\:min-w-32 { min-width: 8rem; }
     .sm\:w-36 { width: 9rem; }
     .sm\:min-w-36 { min-width: 9rem; }
+    .sm\:w-40 { width: 10rem; }
+    .sm\:min-w-40 { min-width: 10rem; }
+    .sm\:w-44 { width: 11rem; }
+    .sm\:min-w-44 { min-width: 11rem; }
     .sm\:w-48 { width: 12rem; }
     .sm\:min-w-48 { min-width: 12rem; }
+    .sm\:w-52 { width: 13rem; }
+    .sm\:min-w-52 { min-width: 13rem; }
+    .sm\:w-56 { width: 14rem; }
+    .sm\:min-w-56 { min-width: 14rem; }
+    .sm\:w-60 { width: 15rem; }
+    .sm\:min-w-60 { min-width: 15rem; }
     .sm\:w-64 { width: 16rem; }
     .sm\:min-w-64 { min-width: 16rem; }
+    .sm\:w-72 { width: 18rem; }
+    .sm\:min-w-72 { min-width: 18rem; }
     .sm\:w-80 { width: 20rem; }
     .sm\:min-w-80 { min-width: 20rem; }
     .sm\:w-96 { width: 24rem; }
@@ -1377,16 +1393,32 @@
     .md\:min-w-px { min-width: 1px; }
     .md\:w-16 { width: 4rem; }
     .md\:min-w-16 { min-width: 4rem; }
+    .md\:w-20 { width: 5rem; }
+    .md\:min-w-20 { min-width: 5rem; }
     .md\:w-24 { width: 6rem; }
     .md\:min-w-24 { min-width: 6rem; }
+    .md\:w-28 { width: 7rem; }
+    .md\:min-w-28 { min-width: 7rem; }
     .md\:w-32 { width: 8rem; }
     .md\:min-w-32 { min-width: 8rem; }
     .md\:w-36 { width: 9rem; }
     .md\:min-w-36 { min-width: 9rem; }
+    .md\:w-40 { width: 10rem; }
+    .md\:min-w-40 { min-width: 10rem; }
+    .md\:w-44 { width: 11rem; }
+    .md\:min-w-44 { min-width: 11rem; }
     .md\:w-48 { width: 12rem; }
     .md\:min-w-48 { min-width: 12rem; }
+    .md\:w-52 { width: 13rem; }
+    .md\:min-w-52 { min-width: 13rem; }
+    .md\:w-56 { width: 14rem; }
+    .md\:min-w-56 { min-width: 14rem; }
+    .md\:w-60 { width: 15rem; }
+    .md\:min-w-60 { min-width: 15rem; }
     .md\:w-64 { width: 16rem; }
     .md\:min-w-64 { min-width: 16rem; }
+    .md\:w-72 { width: 18rem; }
+    .md\:min-w-72 { min-width: 18rem; }
     .md\:w-80 { width: 20rem; }
     .md\:min-w-80 { min-width: 20rem; }
     .md\:w-96 { width: 24rem; }
@@ -2128,16 +2160,32 @@
     .lg\:min-w-px { min-width: 1px; }
     .lg\:w-16 { width: 4rem; }
     .lg\:min-w-16 { min-width: 4rem; }
+    .lg\:w-20 { width: 5rem; }
+    .lg\:min-w-20 { min-width: 5rem; }
     .lg\:w-24 { width: 6rem; }
     .lg\:min-w-24 { min-width: 6rem; }
+    .lg\:w-28 { width: 7rem; }
+    .lg\:min-w-28 { min-width: 7rem; }
     .lg\:w-32 { width: 8rem; }
     .lg\:min-w-32 { min-width: 8rem; }
     .lg\:w-36 { width: 9rem; }
     .lg\:min-w-36 { min-width: 9rem; }
+    .lg\:w-40 { width: 10rem; }
+    .lg\:min-w-40 { min-width: 10rem; }
+    .lg\:w-44 { width: 11rem; }
+    .lg\:min-w-44 { min-width: 11rem; }
     .lg\:w-48 { width: 12rem; }
     .lg\:min-w-48 { min-width: 12rem; }
+    .lg\:w-52 { width: 13rem; }
+    .lg\:min-w-52 { min-width: 13rem; }
+    .lg\:w-56 { width: 14rem; }
+    .lg\:min-w-56 { min-width: 14rem; }
+    .lg\:w-60 { width: 15rem; }
+    .lg\:min-w-60 { min-width: 15rem; }
     .lg\:w-64 { width: 16rem; }
     .lg\:min-w-64 { min-width: 16rem; }
+    .lg\:w-72 { width: 18rem; }
+    .lg\:min-w-72 { min-width: 18rem; }
     .lg\:w-80 { width: 20rem; }
     .lg\:min-w-80 { min-width: 20rem; }
     .lg\:w-96 { width: 24rem; }
@@ -2879,16 +2927,32 @@
     .xl\:min-w-px { min-width: 1px; }
     .xl\:w-16 { width: 4rem; }
     .xl\:min-w-16 { min-width: 4rem; }
+    .xl\:w-20 { width: 5rem; }
+    .xl\:min-w-20 { min-width: 5rem; }
     .xl\:w-24 { width: 6rem; }
     .xl\:min-w-24 { min-width: 6rem; }
+    .xl\:w-28 { width: 7rem; }
+    .xl\:min-w-28 { min-width: 7rem; }
     .xl\:w-32 { width: 8rem; }
     .xl\:min-w-32 { min-width: 8rem; }
     .xl\:w-36 { width: 9rem; }
     .xl\:min-w-36 { min-width: 9rem; }
+    .xl\:w-40 { width: 10rem; }
+    .xl\:min-w-40 { min-width: 10rem; }
+    .xl\:w-44 { width: 11rem; }
+    .xl\:min-w-44 { min-width: 11rem; }
     .xl\:w-48 { width: 12rem; }
     .xl\:min-w-48 { min-width: 12rem; }
+    .xl\:w-52 { width: 13rem; }
+    .xl\:min-w-52 { min-width: 13rem; }
+    .xl\:w-56 { width: 14rem; }
+    .xl\:min-w-56 { min-width: 14rem; }
+    .xl\:w-60 { width: 15rem; }
+    .xl\:min-w-60 { min-width: 15rem; }
     .xl\:w-64 { width: 16rem; }
     .xl\:min-w-64 { min-width: 16rem; }
+    .xl\:w-72 { width: 18rem; }
+    .xl\:min-w-72 { min-width: 18rem; }
     .xl\:w-80 { width: 20rem; }
     .xl\:min-w-80 { min-width: 20rem; }
     .xl\:w-96 { width: 24rem; }
@@ -3626,16 +3690,32 @@
     .\32xl\:min-w-px { min-width: 1px; }
     .\32xl\:w-16 { width: 4rem; }
     .\32xl\:min-w-16 { min-width: 4rem; }
+    .\32xl\:w-20 { width: 5rem; }
+    .\32xl\:min-w-20 { min-width: 5rem; }
     .\32xl\:w-24 { width: 6rem; }
     .\32xl\:min-w-24 { min-width: 6rem; }
+    .\32xl\:w-28 { width: 7rem; }
+    .\32xl\:min-w-28 { min-width: 7rem; }
     .\32xl\:w-32 { width: 8rem; }
     .\32xl\:min-w-32 { min-width: 8rem; }
     .\32xl\:w-36 { width: 9rem; }
     .\32xl\:min-w-36 { min-width: 9rem; }
+    .\32xl\:w-40 { width: 10rem; }
+    .\32xl\:min-w-40 { min-width: 10rem; }
+    .\32xl\:w-44 { width: 11rem; }
+    .\32xl\:min-w-44 { min-width: 11rem; }
     .\32xl\:w-48 { width: 12rem; }
     .\32xl\:min-w-48 { min-width: 12rem; }
+    .\32xl\:w-52 { width: 13rem; }
+    .\32xl\:min-w-52 { min-width: 13rem; }
+    .\32xl\:w-56 { width: 14rem; }
+    .\32xl\:min-w-56 { min-width: 14rem; }
+    .\32xl\:w-60 { width: 15rem; }
+    .\32xl\:min-w-60 { min-width: 15rem; }
     .\32xl\:w-64 { width: 16rem; }
     .\32xl\:min-w-64 { min-width: 16rem; }
+    .\32xl\:w-72 { width: 18rem; }
+    .\32xl\:min-w-72 { min-width: 18rem; }
     .\32xl\:w-80 { width: 20rem; }
     .\32xl\:min-w-80 { min-width: 20rem; }
     .\32xl\:w-96 { width: 24rem; }

@@ -107,9 +107,10 @@
             variant="nav"
             title="Administration"
             icon="settings"
-            :defaultOpen="false"
+            :active="request()->routeIs('admin.users.*')"
+            :defaultOpen="request()->routeIs('admin.users.*')"
             :items="[
-                ['label' => 'User Management', 'href' => '#'],
+                ['label' => 'User Management', 'href' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*')],
                 ['label' => 'Roles & Permissions Matrix', 'href' => '#'],
                 ['label' => 'System Audit Trail', 'href' => '#'],
             ]"

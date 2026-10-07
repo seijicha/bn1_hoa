@@ -30,18 +30,18 @@
     $hasPrefix = (bool) ($prefix ?? $prefixText ?? false);
 
     $leftPadding = match (true) {
-        $hasPrefix => 'pl-24',
-        $icon && $iconPosition === 'left' => 'pl-10',
-        default => 'pl-3.5',
+        $hasPrefix => 'pl-20',
+        $icon && $iconPosition === 'left' => 'pl-9',
+        default => 'pl-3',
     };
 
     $rightPadding = match (true) {
-        $hasSuffix => 'pr-28 sm:pr-32',
-        $icon && $iconPosition === 'right' => 'pr-10',
-        default => 'pr-3.5',
+        $hasSuffix => 'pr-20',
+        $icon && $iconPosition === 'right' => 'pr-9',
+        default => 'pr-3',
     };
 
-    $inputClasses = "w-full py-2.5 text-sm leading-normal text-slate-800 border rounded-lg shadow-xs hover:shadow-sm transition duration-150 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100 {$leftPadding} {$rightPadding} {$stateClasses}";
+    $inputClasses = "w-full py-2 text-sm leading-normal text-slate-800 border rounded-lg shadow-xs hover:shadow-sm transition duration-150 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100 {$leftPadding} {$rightPadding} {$stateClasses}";
 @endphp
 
 <div class="{{ $wrapperClass }}" data-input-wrapper>
@@ -56,12 +56,12 @@
 
     <div class="relative flex items-center group">
         @if ($hasPrefix)
-            <span @if($prefixId) id="{{ $prefixId }}" @endif class="absolute left-2.5 text-xs sm:text-sm text-slate-500 font-medium px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200 pointer-events-none select-none">
+            <span @if($prefixId) id="{{ $prefixId }}" @endif class="absolute left-2 text-xs sm:text-sm text-slate-500 font-medium px-2 py-1 bg-slate-100 rounded-md border border-slate-200 pointer-events-none select-none">
                 {{ $prefix ?? $prefixText }}
             </span>
         @elseif ($icon && $iconPosition === 'left')
-            <span class="absolute left-3.5 text-slate-400 pointer-events-none flex items-center group-hover:text-slate-600 group-focus-within:text-primary transition duration-150">
-                <x-ui.icon :name="$icon" :size="18" />
+            <span class="absolute left-3 text-slate-400 pointer-events-none flex items-center group-hover:text-slate-600 group-focus-within:text-primary transition duration-150">
+                <x-ui.icon :name="$icon" :size="16" />
             </span>
         @endif
 
@@ -79,14 +79,14 @@
         />
 
         @if ($hasSuffix)
-            <div class="absolute right-2.5 flex items-center pointer-events-none">
-                <span @if($suffixId) id="{{ $suffixId }}" @endif class="text-xs sm:text-sm text-slate-500 font-medium px-2.5 py-1 bg-slate-100 rounded-md border border-slate-200 select-none whitespace-nowrap">
+            <div class="absolute right-2 flex items-center pointer-events-none">
+                <span @if($suffixId) id="{{ $suffixId }}" @endif class="text-xs sm:text-sm text-slate-500 font-medium px-2 py-1 bg-slate-100 rounded-md border border-slate-200 select-none whitespace-nowrap">
                     {{ $suffix ?? $suffixText }}
                 </span>
             </div>
         @elseif ($icon && $iconPosition === 'right')
-            <span class="absolute right-3.5 text-slate-400 pointer-events-none flex items-center group-hover:text-slate-600 group-focus-within:text-primary transition duration-150">
-                <x-ui.icon :name="$icon" :size="18" />
+            <span class="absolute right-3 text-slate-400 pointer-events-none flex items-center group-hover:text-slate-600 group-focus-within:text-primary transition duration-150">
+                <x-ui.icon :name="$icon" :size="16" />
             </span>
         @endif
     </div>

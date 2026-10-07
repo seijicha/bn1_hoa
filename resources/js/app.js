@@ -2,11 +2,15 @@ import './bootstrap';
 import { AjaxHelper } from './core/ajax-helper';
 import { initSidebar } from './core/sidebar';
 import { initModals } from './core/modal';
+import { initCustomSelects } from './core/custom-select';
+import { initUserManagement } from './features/users';
 
 // Initialize core client-side modules on DOM ready
 $(document).ready(function() {
     initSidebar();
     initModals();
+    initCustomSelects();
+    initUserManagement();
 
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {
@@ -69,4 +73,18 @@ $(document).ready(function() {
     setTimeout(function() {
         $('.flash-alert').fadeOut(400);
     }, 5000);
+
+    // Automatic filter application on dropdown modification & debounced search input
+    let searchFilterDebounce;
+    $(document).on('change', 'form[data-auto-submit="true"] select', function() {
+        $(this).closest('form').submit();
+    });
+
+    $(document).on('input', 'form[data-auto-submit="true"] input[type="text"], form[data-auto-submit="true"] input[name="q"], form[data-auto-submit="true"] [data-search-input] input', function() {
+        clearTimeout(searchFilterDebounce);
+        const $form = $(this).closest('form');
+        searchFilterDebounce = setTimeout(function() {
+            $form.submit();
+        }, 400);
+    });
 });

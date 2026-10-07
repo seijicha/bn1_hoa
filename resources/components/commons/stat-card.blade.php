@@ -27,7 +27,7 @@
     $valueColor = $highlight ? 'text-primary' : 'text-slate-900';
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex items-start justify-between relative overflow-hidden transition duration-150 hover:shadow-md']) }} data-stat-card>
+<div {{ $attributes->merge(['class' => 'bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex items-center justify-between relative overflow-hidden transition duration-150 hover:shadow-md']) }} data-stat-card>
     <div class="flex-1 min-w-0">
         <div class="text-sm text-slate-500 font-medium">{{ $displayTitle }}</div>
         <div class="text-2xl sm:text-3xl font-bold {{ $valueColor }} leading-tight mt-1 sm:mt-2">{{ $value }}</div>

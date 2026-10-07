@@ -53,12 +53,4 @@ class PublicPortalController extends Controller
     {
         return view('public.contact');
     }
-
-    /**
-     * Display the resident login portal page.
-     */
-    public function login(): View
-    {
-        return view('auth.login');
-    }
 }

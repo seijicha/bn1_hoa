@@ -1,0 +1,121 @@
+<?php
+
+use App\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+use function Pest\Laravel\actingAs;
+use function Pest\Laravel\assertDatabaseHas;
+use function Pest\Laravel\get;
+use function Pest\Laravel\post;
+
+describe('ResidentAuthController', function () {
+    beforeEach(function () {
+        // Create an approved resident user
+        $this->approvedResident = User::factory()->create([
+            'name' => 'Approved Resident',
+            'username' => 'approved_resident',
+            'email' => 'approved@bagongnayon1hoa.org',
+            'password' => Hash::make('ResidentSecret123!'),
+            'role' => User::ROLE_RESIDENT,
+            'is_active' => true,
+        ]);
+
+        // Create a pending/inactive resident user
+        $this->pendingResident = User::factory()->create([
+            'name' => 'Pending Resident',
+            'username' => 'pending_resident',
+            'email' => 'pending@bagongnayon1hoa.org',
+            'password' => Hash::make('ResidentSecret123!'),
+            'role' => User::ROLE_RESIDENT,
+            'is_active' => false,
+        ]);
+    });
+
+    it('renders the resident login page for guests with no initial prefilled values', function () {
+        $response = get(route('login'));
+
+        $response->assertOk()
+            ->assertViewIs('auth.login')
+            ->assertSee('Resident Sign In')
+            ->assertSee('Username or Email Address')
+            ->assertSee('Password')
+            ->assertSee('Sign In')
+            ->assertSee(route('register'))
+            ->assertDontSee('admin.login')
+            ->assertDontSee('Admin Sign In')
+            ->assertDontSee('value="admin"', false)
+            ->assertDontSee('value="Password123!"', false);
+    });
+
+    it('renders the resident registration page for guests', function () {
+        $response = get(route('register'));
+
+        $response->assertOk()
+            ->assertViewIs('auth.register')
+            ->assertSee('Resident Registration')
+            ->assertSee('Admin Approval')
+            ->assertSee('House / Unit No.')
+            ->assertSee('Street Name')
+            ->assertSee('Residency Type')
+            ->assertSee('Submit Registration')
+            ->assertDontSee('admin.login')
+            ->assertDontSee('Admin Sign In');
+    });
+
+    it('registers a new resident user as inactive pending admin approval', function () {
+        $response = post(route('register.submit'), [
+            'name' => 'Maria Santos',
+            'username' => 'mariasantos',
+            'email' => 'maria@example.com',
+            'mobile_number' => '09171234567',
+            'house_no' => '85',
+            'street_name' => 'Ilang-Ilang St.',
+            'residency_type' => 'homeowner',
+            'password' => 'SecurePass123!',
+            'password_confirmation' => 'SecurePass123!',
+        ]);
+
+        $response->assertRedirect(route('login'))
+            ->assertSessionHas('success');
+
+        assertDatabaseHas('users', [
+            'username' => 'mariasantos',
+            'email' => 'maria@example.com',
+            'house_no' => '85',
+            'street_name' => 'Ilang-Ilang St.',
+            'residency_type' => 'homeowner',
+            'role' => User::ROLE_RESIDENT,
+            'is_active' => false,
+        ]);
+    });
+
+    it('denies login to unapproved/inactive resident accounts', function () {
+        $response = post(route('login.submit'), [
+            'login' => 'pending_resident',
+            'password' => 'ResidentSecret123!',
+        ]);
+
+        $response->assertSessionHasErrors(['login']);
+        expect(Auth::check())->toBeFalse();
+    });
+
+    it('authenticates active approved resident with valid credentials', function () {
+        $response = post(route('login.submit'), [
+            'login' => 'approved_resident',
+            'password' => 'ResidentSecret123!',
+        ]);
+
+        $response->assertRedirect(route('public.landing'));
+        expect(Auth::check())->toBeTrue()
+            ->and(Auth::user()->id)->toBe($this->approvedResident->id);
+    });
+
+    it('allows resident to log out', function () {
+        $response = actingAs($this->approvedResident)->post(route('logout'));
+
+        $response->assertRedirect(route('login'))
+            ->assertSessionHas('info');
+        expect(Auth::check())->toBeFalse();
+    });
+});

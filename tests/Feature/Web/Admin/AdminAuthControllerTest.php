@@ -45,11 +45,11 @@ describe('AdminAuthController', function () {
         $response = get(route('admin.login'));
 
         $response->assertOk()
-            ->assertViewIs('auth.login')
-            ->assertSee('Unified Access Portal')
-            ->assertSee('Username or email')
+            ->assertViewIs('admin.auth.login')
+            ->assertSee('Welcome!')
+            ->assertSee('Username or Official Email')
             ->assertSee('Password')
-            ->assertSee('Remember me')
+            ->assertSee('Keep me signed in')
             ->assertSee('Sign In');
     });
 

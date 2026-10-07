@@ -41,15 +41,6 @@ class AdminSeeder extends Seeder
                 'role' => User::ROLE_GUARD,
                 'is_active' => true,
             ],
-            [
-                'name' => 'Juan Dela Cruz (Resident)',
-                'username' => 'resident',
-                'email' => 'resident@bagongnayon1hoa.org',
-                'mobile_number' => '09179876543',
-                'password' => Hash::make('Password123!'),
-                'role' => User::ROLE_RESIDENT,
-                'is_active' => true,
-            ],
         ];
 
         foreach ($users as $userData) {

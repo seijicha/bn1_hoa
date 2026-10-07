@@ -2,9 +2,8 @@
 
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Auth\ResidentAuthController;
 use App\Http\Controllers\PublicPortalController;
-use Illuminate\Support\Facades\Route;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes — Barangay Bagong Nayon 1 HOA Service Portal
@@ -16,6 +15,8 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 // Public Portal Routes (No Authentication Required)
 Route::controller(PublicPortalController::class)->group(function () {
     Route::get('/', 'landing')->name('public.landing');
@@ -26,7 +27,15 @@ Route::controller(PublicPortalController::class)->group(function () {
     Route::get('/gate-pass', 'guestGatePass')->name('public.guest-gate-pass');
     Route::get('/gate-pass/request', 'guestGatePass'); // Alias for backward compatibility
     Route::get('/contact', 'contact')->name('public.contact');
-    Route::get('/login', 'login')->name('login');
+});
+
+// Resident Authentication & Registration Routes
+Route::controller(ResidentAuthController::class)->group(function () {
+    Route::get('/login', 'showLoginForm')->name('login');
+    Route::post('/login', 'login')->name('login.submit');
+    Route::get('/register', 'showRegisterForm')->name('register');
+    Route::post('/register', 'register')->name('register.submit');
+    Route::post('/logout', 'logout')->name('logout');
 });
 
 // Admin Authentication & Console Routes (Isolated from Resident Auth)

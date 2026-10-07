@@ -93,16 +93,4 @@ describe('PublicPortalController', function () {
             ->assertSee('Who may become a member of the association?')
             ->assertSee('How much are the monthly association dues and where do I pay?');
     });
-
-    it('renders the resident login portal page with split card layout', function () {
-        $response = get(route('login'));
-
-        $response->assertOk()
-            ->assertViewIs('auth.login')
-            ->assertSee('Unified Access Portal')
-            ->assertSee('Sign In')
-            ->assertSee('Username or email')
-            ->assertSee('Remember me')
-            ->assertSee('Forgot password?');
-    });
 });

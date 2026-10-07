@@ -29,6 +29,10 @@ class UserFactory extends Factory
             'username' => fake()->unique()->userName(),
             'email' => fake()->unique()->safeEmail(),
             'mobile_number' => '09'.fake()->numerify('#########'),
+            'house_no' => fake()->buildingNumber(),
+            'street_name' => fake()->randomElement(['Sampaguita St.', 'Rosal St.', 'Ilang-Ilang St.', 'Camia St.', 'Gumamela St.', 'Santan St.', 'Jasmine St.', 'Dahlia St.']),
+            'residency_type' => 'homeowner',
+            'proof_of_residency_path' => null,
             'role' => User::ROLE_RESIDENT,
             'is_active' => true,
             'last_login_at' => null,
@@ -38,6 +42,36 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
+    }
+
+    /**
+     * Indicate that the residency type is homeowner.
+     */
+    public function homeowner(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'residency_type' => 'homeowner',
+        ]);
+    }
+
+    /**
+     * Indicate that the residency type is tenant.
+     */
+    public function tenant(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'residency_type' => 'tenant',
+        ]);
+    }
+
+    /**
+     * Indicate that the residency type is dependent.
+     */
+    public function dependent(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'residency_type' => 'dependent',
+        ]);
     }
 
     /**

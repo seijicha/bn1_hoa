@@ -20,6 +20,51 @@ $(document).ready(function() {
         }
     });
 
+    // Universal dropdown menu toggle
+    $(document).on('click', '[data-dropdown-toggle]', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        const targetSelector = $(this).attr('data-dropdown-toggle');
+        const $menu = targetSelector && $(targetSelector).length ? $(targetSelector) : $(this).siblings('[data-dropdown-menu]');
+        $('[data-dropdown-menu]').not($menu).addClass('hidden');
+        $menu.toggleClass('hidden');
+    });
+
+    $(document).on('click', function(e) {
+        if (!$(e.target).closest('[data-dropdown-menu], [data-dropdown-toggle]').length) {
+            $('[data-dropdown-menu]').addClass('hidden');
+        }
+    });
+
+    // Live Manila timezone clock ticker
+    function updateLiveClock() {
+        const $clock = $('[data-live-clock]');
+        if (!$clock.length) return;
+
+        const now = new Date();
+        const timeOptions = {
+            timeZone: 'Asia/Manila',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: true,
+        };
+        const dateOptions = {
+            timeZone: 'Asia/Manila',
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+        };
+
+        $clock.find('[data-clock-time]').text(new Intl.DateTimeFormat('en-US', timeOptions).format(now));
+        $clock.find('[data-clock-date]').text(new Intl.DateTimeFormat('en-US', dateOptions).format(now));
+    }
+
+    if ($('[data-live-clock]').length) {
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+    }
+
     // Auto-dismiss session flash alerts after 5 seconds
     setTimeout(function() {
         $('.flash-alert').fadeOut(400);

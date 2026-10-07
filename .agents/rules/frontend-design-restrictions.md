@@ -26,13 +26,17 @@
 
 - **Strict Ban on Arbitrary Pixel / Bracket Values:**
   - **DO NOT use custom pixel or arbitrary values** in utility classes.
-  - NEVER write: `h-[72px]`, `top-[72px]`, `min-h-[100px]`, `max-h-[90vh]`, `text-[0.7rem]`, `w-[350px]`, `p-[13px]`, etc.
+  - NEVER write fixed/bracket values: `h-[72px]`, `top-[72px]`, `min-h-[100px]`, `max-h-[90vh]`, `w-[350px]`, `p-[13px]`, `text-[10px]`, `text-[11px]`, `text-[13px]`, `text-[0.7rem]`, etc.
+- **Typography Scale Rules (MANDATORY):**
+  - Always use standard named font sizes: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, etc.
+  - For small labels, metadata, captions, roles, and table sub-texts, use `text-xs` or `text-sm`.
+  - Never invent or use custom bracket pixel numbers (`text-[*]`) for font sizes.
 - **Always Map to Nearest Standard Tailwind Utility Scale:**
   - `h-[72px]` → `h-16` (64px) or `h-18` (72px standard scale)
   - `top-[72px]` → `top-16` or `top-18`
   - `min-h-[100px]` → `min-h-24` (96px)
   - `max-h-[90vh]` → `max-h-screen` or `max-h-full`
-  - `text-[0.7rem]` → `text-xs`
+  - `text-[10px]` / `text-[11px]` / `text-[0.7rem]` → `text-xs`
   - `w-[350px]` → `w-80` or `w-96`
 - **Missing Standard Utilities in Base:**
   - If a standard Tailwind scale value is missing from `resources/css/base/utilities/`, add only the authentic standard Tailwind scale class (e.g., `.h-18 { height: 4.5rem; }`, `.top-18 { top: 4.5rem; }`, `.min-h-24 { min-height: 6rem; }`).
@@ -78,4 +82,17 @@
     - Form inputs, selects, textareas, search bars, filter pills, and action buttons must have uniform heights, inner paddings (`px-4 py-2.5 sm:py-3`), text sizes (`text-sm`), and focus rings (`focus:ring-2 focus:ring-primary/20 focus:border-primary`).
 - **Visual Appeal Standard:**
   - Navigating between different pages of the application must feel visually harmonious, coherent, and polished to the eye with consistent layout proportions and scale.
+
+## 6. Admin Layout, Sidebar & Dashboard Spacing Standards (MANDATORY)
+
+- **Admin Sidebar Specifications:**
+  - **Background & Border:** Must have a clean white background (`bg-white`) with a subtle right border (`border-r border-slate-200/80`).
+  - **Header Brand & Logo:** Use the official BN1 logo (`asset('logo.png')`) alongside standardized typography ("Bagong Nayon 1 Homeowners Association") with consistent font sizing.
+  - **Navigation Item Touch Target & Padding:** Sidebar links and dropdown headers must have generous vertical padding (`px-3.5 py-3` for top-level, `px-3.5 py-2.5` for sub-nav items) to ensure comfortable touch/click targets and clear vertical hierarchy.
+  - **No Visual Clutter:** Avoid unnecessary badges, nested containers, or bottom-anchored profile/logout bars inside the sidebar. Profile management and logout must reside in the topbar dropdown.
+- **Admin Dashboard Layout & Spacing:**
+  - **Fluid Page Container:** Main content areas must use fluid responsive horizontal padding (`px-4 sm:px-6 lg:px-8 py-4` or `py-6`) rather than overly restrictive max-width containers that generate excess dead space.
+  - **Card Padding & Whitespace:** Data cards and metric cards must use compact, balanced padding (`p-4` or `p-4 sm:p-5`, headers/footers `px-4 py-3`) to avoid wasted empty space.
+  - **Sticky Topbar & Sidebar:** The sidebar and topbar must remain sticky (`sticky top-0`) to keep navigation and essential action controls accessible across long dashboard pages.
+
 

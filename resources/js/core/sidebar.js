@@ -24,4 +24,16 @@ export function initSidebar() {
             $('[data-sidebar-overlay]').addClass('hidden');
         }
     });
+
+    // Collapsible Sidebar Navigation Sub-groups
+    $(document).on('click', '[data-nav-toggle-group]', function(e) {
+        e.preventDefault();
+        const $button = $(this);
+        const $submenu = $button.next('[data-nav-submenu]');
+        const $chevron = $button.find('[data-nav-chevron]');
+
+        $submenu.slideToggle(180);
+        $chevron.toggleClass('rotate-180');
+        $button.attr('aria-expanded', $submenu.is(':visible') ? 'true' : 'false');
+    });
 }

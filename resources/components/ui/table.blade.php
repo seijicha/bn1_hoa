@@ -1,26 +1,34 @@
 @props([
     'headers' => [],
-    'striped' => true,
+    'striped' => false,
     'hover' => true,
+    'bordered' => false,
 ])
 
-<div {{ $attributes->merge(['class' => 'w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm']) }} data-table-wrapper>
+<div {{ $attributes->merge(['class' => 'w-full min-w-full overflow-x-auto' . ($bordered ? ' rounded-xl border border-slate-200 bg-white shadow-xs' : '')]) }} data-table-wrapper>
     <table
-        class="w-full border-collapse text-sm text-left"
+        class="w-full min-w-full border-collapse text-sm text-left align-middle"
         data-table
         @if ($striped) data-striped="true" @endif
         @if ($hover) data-hover="true" @endif
     >
         @if (!empty($headers))
             <thead>
-                <tr>
+                <tr class="border-b border-slate-200 bg-slate-50/80">
                     @foreach ($headers as $header)
-                        <th scope="col" class="bg-slate-50 text-slate-700 font-bold px-4 py-3 border-b-2 border-slate-200 whitespace-nowrap text-xs uppercase tracking-wider">{{ $header }}</th>
+                        @php
+                            $headerText = is_array($header) ? ($header['label'] ?? '') : $header;
+                            $isAction = is_string($headerText) && in_array(strtolower(trim($headerText)), ['action', 'actions', 'status / action', 'status/action']);
+                            $alignClass = (is_array($header) && isset($header['align'])) ? "text-{$header['align']}" : ($isAction ? 'text-center' : 'text-left');
+                        @endphp
+                        <th scope="col" class="px-3.5 py-3 text-slate-700 font-bold text-xs uppercase tracking-wider {{ $alignClass }} first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5">
+                            {{ $headerText }}
+                        </th>
                     @endforeach
                 </tr>
             </thead>
         @endif
-        <tbody class="divide-y divide-slate-100">
+        <tbody class="divide-y divide-slate-100 bg-white">
             {{ $slot }}
         </tbody>
     </table>

@@ -4,6 +4,7 @@
     'hover' => false,
     'glass' => false,
     'headerAction' => null,
+    'bodyClass' => 'p-4',
 ])
 
 @php
@@ -11,14 +12,14 @@
     $glassClass = $glass ? 'bg-white/85 backdrop-blur-md border-white/30' : 'bg-white border-slate-200';
 @endphp
 
-<div {{ $attributes->merge(['class' => "border rounded-2xl shadow-sm flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
+<div {{ $attributes->merge(['class' => "border rounded-xl shadow-xs flex flex-col overflow-hidden transition duration-150 {$glassClass} {$hoverClass}"]) }} data-card>
     @if ($title || isset($header))
-        <div class="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between gap-3" data-card-header>
+        <div class="px-4 py-3 border-b border-slate-100 bg-white flex items-center justify-between gap-3 shrink-0" data-card-header>
             @if (isset($header))
                 {{ $header }}
             @else
                 <div>
-                    <h3 class="text-lg font-bold text-primary m-0">{{ $title }}</h3>
+                    <h3 class="text-sm font-bold text-slate-900 m-0">{{ $title }}</h3>
                     @if ($subtitle)
                         <div class="text-xs text-slate-500 mt-0.5">{{ $subtitle }}</div>
                     @endif
@@ -30,12 +31,12 @@
         </div>
     @endif
 
-    <div class="p-6 flex-1" data-card-body>
+    <div class="flex-1 {{ $bodyClass }}" data-card-body>
         {{ $slot }}
     </div>
 
     @if (isset($footer))
-        <div class="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-between" data-card-footer>
+        <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex items-center justify-between shrink-0" data-card-footer>
             {{ $footer }}
         </div>
     @endif

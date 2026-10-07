@@ -27,9 +27,6 @@
 
         <!-- Main Content -->
         <main>
-            <div class="w-full max-w-6xl mx-auto px-4 sm:px-6">
-                <x-commons.flash-messages />
-            </div>
             @yield('content')
         </main>
 

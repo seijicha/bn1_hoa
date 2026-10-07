@@ -19,10 +19,18 @@ class EnsureUserIsAdmin
         $user = $request->user();
 
         if (! $user) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => 'Unauthenticated.'], 401);
+            }
+
             return redirect()->guest(route('admin.login'));
         }
 
         if (! $user->isAdmin()) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => 'Forbidden. Administrative privileges required.'], 403);
+            }
+
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();
@@ -32,6 +40,10 @@ class EnsureUserIsAdmin
         }
 
         if (! $user->is_active) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json(['message' => 'Your account is deactivated.'], 403);
+            }
+
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

@@ -190,7 +190,7 @@
                             @endif
 
                             @if($user->id !== auth()->id())
-                                <form action="{{ route('admin.users.toggle-status', $user) }}" method="POST" class="inline m-0" data-status-toggle-form>
+                                <form action="{{ route('api.users.toggle-status', $user) }}" method="POST" class="inline m-0" data-status-toggle-form>
                                     @csrf
                                     @method('PATCH')
                                     <button
@@ -268,7 +268,7 @@
                                     data-user-house="{{ $user->house_no }}"
                                     data-user-street="{{ $user->street_name }}"
                                     data-user-active="{{ $user->is_active ? '1' : '0' }}"
-                                    data-update-url="{{ route('admin.users.update', $user) }}"
+                                    data-update-url="{{ route('api.users.update', $user) }}"
                                 >
                                     <span>Edit Details</span>
                                 </button>
@@ -280,7 +280,7 @@
                                         class="w-full flex items-center px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
                                         data-delete-user
                                         data-user-name="{{ $user->name }}"
-                                        data-delete-url="{{ route('admin.users.destroy', $user) }}"
+                                        data-delete-url="{{ route('api.users.destroy', $user) }}"
                                     >
                                         <span>Delete Account</span>
                                     </button>

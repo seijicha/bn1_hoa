@@ -1,23 +1,15 @@
 @if (session('success'))
-    <x-ui.alert type="success" title="Success">
-        {{ session('success') }}
-    </x-ui.alert>
+    <x-ui.toast type="success" title="Success" :message="session('success')" :duration="4500" />
 @endif
 
 @if (session('error'))
-    <x-ui.alert type="danger" title="Error">
-        {{ session('error') }}
-    </x-ui.alert>
+    <x-ui.toast type="danger" title="Error" :message="session('error')" :duration="5500" />
 @endif
 
 @if (session('warning'))
-    <x-ui.alert type="warning" title="Notice">
-        {{ session('warning') }}
-    </x-ui.alert>
+    <x-ui.toast type="warning" title="Notice" :message="session('warning')" :duration="5000" />
 @endif
 
 @if (session('info') || session('status'))
-    <x-ui.alert type="info" title="Information">
-        {{ session('info') ?? session('status') }}
-    </x-ui.alert>
+    <x-ui.toast type="info" title="Information" :message="session('info') ?? session('status')" :duration="4500" />
 @endif

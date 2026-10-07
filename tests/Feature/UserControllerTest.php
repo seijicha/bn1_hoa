@@ -99,7 +99,7 @@ describe('UserController', function () {
             'is_active' => '1',
         ];
 
-        $response = actingAs($this->admin)->post(route('admin.users.store'), $userData);
+        $response = actingAs($this->admin)->post(route('api.users.store'), $userData);
 
         $response->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('success');
@@ -113,7 +113,7 @@ describe('UserController', function () {
     });
 
     it('validates required fields, password confirmation, and phone format on user creation', function () {
-        $response = actingAs($this->admin)->post(route('admin.users.store'), [
+        $response = actingAs($this->admin)->post(route('api.users.store'), [
             'name' => '',
             'email' => 'not-an-email',
             'mobile_number' => 'invalid-phone-format',
@@ -126,18 +126,18 @@ describe('UserController', function () {
     });
 
     it('returns single user details via json or redirects to index', function () {
-        $jsonResponse = actingAs($this->admin)->getJson(route('admin.users.show', $this->resident));
+        $jsonResponse = actingAs($this->admin)->getJson(route('api.users.show', $this->resident));
         $jsonResponse->assertOk()
             ->assertJsonPath('success', true)
             ->assertJsonPath('user.name', 'Juan Dela Cruz')
             ->assertJsonPath('user.email', 'resident_test@bagongnayon1hoa.org');
 
-        $webResponse = actingAs($this->admin)->get(route('admin.users.show', $this->resident));
+        $webResponse = actingAs($this->admin)->get(route('api.users.show', $this->resident));
         $webResponse->assertRedirect(route('admin.users.index'));
     });
 
     it('allows an administrator to update user information', function () {
-        $response = actingAs($this->admin)->put(route('admin.users.update', $this->resident), [
+        $response = actingAs($this->admin)->put(route('api.users.update', $this->resident), [
             'name' => 'Juan Dela Cruz Updated',
             'username' => 'jdelacruz_mod',
             'email' => 'resident_mod@bagongnayon1hoa.org',
@@ -165,27 +165,27 @@ describe('UserController', function () {
     it('allows an administrator to toggle active status of another user', function () {
         expect($this->resident->is_active)->toBeTrue();
 
-        $response = actingAs($this->admin)->patch(route('admin.users.toggle-status', $this->resident));
+        $response = actingAs($this->admin)->patch(route('api.users.toggle-status', $this->resident));
 
         $response->assertSessionHas('success');
         expect($this->resident->fresh()->is_active)->toBeFalse();
 
         // Toggle back to active
-        $response2 = actingAs($this->admin)->patch(route('admin.users.toggle-status', $this->resident));
+        $response2 = actingAs($this->admin)->patch(route('api.users.toggle-status', $this->resident));
 
         $response2->assertSessionHas('success');
         expect($this->resident->fresh()->is_active)->toBeTrue();
     });
 
     it('prevents an administrator from deactivating their own account', function () {
-        $response = actingAs($this->admin)->patch(route('admin.users.toggle-status', $this->admin));
+        $response = actingAs($this->admin)->patch(route('api.users.toggle-status', $this->admin));
 
         $response->assertSessionHas('error');
         expect($this->admin->fresh()->is_active)->toBeTrue();
     });
 
     it('allows an administrator to reset a user password', function () {
-        $response = actingAs($this->admin)->post(route('admin.users.reset-password', $this->resident), [
+        $response = actingAs($this->admin)->post(route('api.users.reset-password', $this->resident), [
             'password' => 'NewCustomPass123!',
         ]);
 
@@ -202,7 +202,7 @@ describe('UserController', function () {
             'role' => User::ROLE_RESIDENT,
         ]);
 
-        $response = actingAs($this->admin)->delete(route('admin.users.destroy', $targetUser));
+        $response = actingAs($this->admin)->delete(route('api.users.destroy', $targetUser));
 
         $response->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('success');
@@ -213,7 +213,7 @@ describe('UserController', function () {
     });
 
     it('prevents an administrator from deleting their own account', function () {
-        $response = actingAs($this->admin)->delete(route('admin.users.destroy', $this->admin));
+        $response = actingAs($this->admin)->delete(route('api.users.destroy', $this->admin));
 
         $response->assertRedirect(route('admin.users.index'))
             ->assertSessionHas('error');

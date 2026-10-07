@@ -27,13 +27,14 @@
 
         <!-- Page Content -->
         <main class="flex-1 p-4 md:p-6 w-full max-w-full" data-portal-content>
-            <x-commons.flash-messages />
             @yield('content')
         </main>
     </div>
 
     <!-- Reusable Dynamic Toast Container -->
-    <div class="toast-container fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container></div>
+    <div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container>
+        <x-commons.flash-messages />
+    </div>
 
     @stack('scripts')
 </body>

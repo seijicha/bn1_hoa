@@ -2,11 +2,12 @@
 
 declare(strict_types=1);
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\StoreUserRequest;
-use App\Http\Requests\Admin\UpdateUserRequest;
+use App\Http\Requests\Api\User\ResetUserPasswordRequest;
+use App\Http\Requests\Api\User\StoreUserRequest;
+use App\Http\Requests\Api\User\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
@@ -151,7 +152,7 @@ class UserController extends Controller
                 'success' => true,
                 'message' => $message,
                 'user' => $user,
-            ]);
+            ], 200);
         }
 
         return redirect()->route('admin.users.index')->with('success', $message);
@@ -229,7 +230,7 @@ class UserController extends Controller
     /**
      * Reset password for the specified user.
      */
-    public function resetPassword(Request $request, User $user): RedirectResponse|JsonResponse
+    public function resetPassword(ResetUserPasswordRequest $request, User $user): RedirectResponse|JsonResponse
     {
         $temporaryPassword = $request->filled('password')
             ? (string) $request->input('password')

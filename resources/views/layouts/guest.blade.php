@@ -34,6 +34,11 @@
         <x-layout.footer />
     </div>
 
+    <!-- Reusable Dynamic Toast Container -->
+    <div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container>
+        <x-commons.flash-messages />
+    </div>
+
     @stack('scripts')
 </body>
 

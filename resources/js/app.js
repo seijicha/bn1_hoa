@@ -1,16 +1,20 @@
 import './bootstrap';
 import { AjaxHelper } from './core/ajax-helper';
+import { Toast } from './core/toast';
 import { initSidebar } from './core/sidebar';
 import { initModals } from './core/modal';
 import { initCustomSelects } from './core/custom-select';
 import { initUserManagement } from './features/users';
+import { initRoleManagement } from './features/roles';
 
 // Initialize core client-side modules on DOM ready
 $(document).ready(function() {
+    Toast.initDomToasts();
     initSidebar();
     initModals();
     initCustomSelects();
     initUserManagement();
+    initRoleManagement();
 
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {

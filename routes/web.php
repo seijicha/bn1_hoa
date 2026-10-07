@@ -1,22 +1,23 @@
 <?php
 
-use App\Http\Controllers\Admin\AdminAuthController;
-use App\Http\Controllers\Admin\AdminDashboardController;
-use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\RoleController;
+use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\ResidentAuthController;
 use App\Http\Controllers\PublicPortalController;
+use Illuminate\Support\Facades\Route;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes — Barangay Bagong Nayon 1 HOA Service Portal
 |--------------------------------------------------------------------------
 |
 | Here is where you can register web routes for your application.
-| These routes are loaded by the RouteServiceProvider and all of them
-| will be assigned to the "web" middleware group.
+| Web routes are strictly used to render and view pages. All mutation
+| and CRUD API operations are registered in routes/api.php.
 |
 */
-
-use Illuminate\Support\Facades\Route;
 
 // Public Portal Routes (No Authentication Required)
 Route::controller(PublicPortalController::class)->group(function () {
@@ -39,20 +40,26 @@ Route::controller(ResidentAuthController::class)->group(function () {
     Route::post('/logout', 'logout')->name('logout');
 });
 
-// Admin Authentication & Console Routes (Isolated from Resident Auth)
-Route::prefix('admin')->name('admin.')->group(function () {
-    Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
-    Route::post('/login', [AdminAuthController::class, 'login'])->name('login.submit');
-    Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
+// Admin Authentication Routes
+Route::controller(AdminAuthController::class)->group(function () {
+    Route::get('/admin/login', 'showLoginForm')->name('admin.login');
+    Route::post('/admin/login', 'login')->name('admin.login.submit');
+    Route::post('/admin/logout', 'logout')->name('admin.logout');
+});
 
-    // Protected Administrative Area
-    Route::middleware('admin')->group(function () {
-        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
-        Route::get('/dashboard', [AdminDashboardController::class, 'index']);
+// Protected Administrative Area (View-Only Web Pages without /admin Prefix)
+Route::middleware('admin')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin', [DashboardController::class, 'index']);
+    Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 
-        // User Management Module
-        Route::patch('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('users.toggle-status');
-        Route::post('users/{user}/reset-password', [UserController::class, 'resetPassword'])->name('users.reset-password');
-        Route::resource('users', UserController::class);
-    });
+    // User Accounts Management View Page (RBAC: administration.users)
+    Route::get('/users', [UserController::class, 'index'])
+        ->middleware('permission:administration.users')
+        ->name('admin.users.index');
+
+    // Roles & Permissions Matrix View Page (RBAC: administration.roles)
+    Route::get('/roles', [RoleController::class, 'index'])
+        ->middleware('permission:administration.roles')
+        ->name('admin.roles.index');
 });

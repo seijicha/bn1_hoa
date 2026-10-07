@@ -5,6 +5,7 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -138,5 +139,27 @@ class User extends Authenticatable
             self::ROLE_GUARD => 'Security Guard',
             default => 'Resident',
         };
+    }
+
+    /**
+     * Get the role record associated with the user's role slug.
+     *
+     * @return BelongsTo<Role, $this>
+     */
+    public function roleModel(): BelongsTo
+    {
+        return $this->belongsTo(Role::class, 'role', 'name');
+    }
+
+    /**
+     * Determine if the user has a specific permission via their assigned role.
+     */
+    public function hasPermissionTo(string $permission): bool
+    {
+        if ($this->role === self::ROLE_ADMIN) {
+            return true;
+        }
+
+        return $this->roleModel?->hasPermission($permission) ?? false;
     }
 }

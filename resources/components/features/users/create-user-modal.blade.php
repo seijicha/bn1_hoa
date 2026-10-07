@@ -3,7 +3,7 @@
 ])
 
 <x-ui.modal id="create-user-modal" title="Add New User Account" size="lg">
-    <form action="{{ route('admin.users.store') }}" method="POST" id="create-user-form" class="space-y-4">
+    <form action="{{ route('api.users.store') }}" method="POST" id="create-user-form" class="space-y-4">
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">

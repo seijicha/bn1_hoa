@@ -1,17 +1,18 @@
 <?php
 
-namespace App\Http\Requests\Admin;
+declare(strict_types=1);
+
+namespace App\Http\Requests\Auth;
 
 use App\Models\User;
 use Illuminate\Auth\Events\Lockout;
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
-class AdminLoginRequest extends FormRequest
+class ResidentLoginRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,32 +25,18 @@ class AdminLoginRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, array<int, string>>
      */
     public function rules(): array
     {
         return [
             'login' => ['required', 'string'],
             'password' => ['required', 'string'],
-            'remember' => ['nullable', 'boolean'],
         ];
     }
 
     /**
-     * Custom attribute names for validation messages.
-     *
-     * @return array<string, string>
-     */
-    public function attributes(): array
-    {
-        return [
-            'login' => 'username or email address',
-            'password' => 'password',
-        ];
-    }
-
-    /**
-     * Attempt to authenticate the administrative user credentials.
+     * Attempt to authenticate resident credentials.
      *
      * @throws ValidationException
      */
@@ -61,15 +48,9 @@ class AdminLoginRequest extends FormRequest
         $password = $this->input('password');
         $remember = $this->boolean('remember');
 
-        // Determine whether input is an email address or a username
         $fieldType = filter_var($login, FILTER_VALIDATE_EMAIL) ? 'email' : 'username';
 
-        $credentials = [
-            $fieldType => $login,
-            'password' => $password,
-        ];
-
-        if (! Auth::attempt($credentials, $remember)) {
+        if (! Auth::attempt([$fieldType => $login, 'password' => $password], $remember)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
@@ -80,8 +61,8 @@ class AdminLoginRequest extends FormRequest
         /** @var User $user */
         $user = Auth::user();
 
-        // Enforce RBAC: Only administrators and staff may log in through the Admin Portal
-        if (! $user->isAdmin()) {
+        // Check if account is active / approved by admin
+        if (! $user->is_active) {
             Auth::logout();
             $this->session()->invalidate();
             $this->session()->regenerateToken();
@@ -89,28 +70,17 @@ class AdminLoginRequest extends FormRequest
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([
-                'login' => 'Access denied. This portal is strictly for authorized HOA administrators and staff.',
+                'login' => 'Your account registration is pending HOA administrator approval. You will receive access once approved.',
             ]);
         }
 
-        // Enforce Active Status
-        if (! $user->is_active) {
-            Auth::logout();
-            $this->session()->invalidate();
-            $this->session()->regenerateToken();
+        $this->session()->regenerate();
+        RateLimiter::clear($this->throttleKey());
 
-            throw ValidationException::withMessages([
-                'login' => 'Your administrator account has been deactivated. Please contact support.',
-            ]);
-        }
-
-        // Record successful login telemetry
         $user->forceFill([
             'last_login_at' => now(),
             'last_login_ip' => $this->ip(),
         ])->save();
-
-        RateLimiter::clear($this->throttleKey());
     }
 
     /**
@@ -131,7 +101,7 @@ class AdminLoginRequest extends FormRequest
         throw ValidationException::withMessages([
             'login' => trans('auth.throttle', [
                 'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
+                'minutes' => (int) ceil($seconds / 60),
             ]),
         ]);
     }

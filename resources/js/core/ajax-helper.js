@@ -41,36 +41,8 @@ export const AjaxHelper = {
      * Display a floating toast notification dynamically
      */
     toast(message, type = 'info', duration = 4000) {
-        let $container = $('.toast-container');
-        if ($container.length === 0) {
-            $container = $('<div class="toast-container"></div>').appendTo('body');
-        }
-
-        const icons = {
-            success: '✓',
-            danger: '✕',
-            warning: '⚠',
-            info: 'ℹ'
-        };
-
-        const $toast = $(`
-            <div class="alert alert-${type} shadow-lg" role="alert">
-                <div class="alert-icon">${icons[type] || 'ℹ'}</div>
-                <div class="alert-content">${message}</div>
-                <button type="button" class="alert-close" aria-label="Close">&times;</button>
-            </div>
-        `);
-
-        $toast.find('.alert-close').on('click', function() {
-            $toast.fadeOut(200, function() { $(this).remove(); });
-        });
-
-        $container.append($toast);
-
-        if (duration > 0) {
-            setTimeout(function() {
-                $toast.fadeOut(300, function() { $(this).remove(); });
-            }, duration);
+        if (window.Toast) {
+            return window.Toast.show({ type, message, duration });
         }
     }
 };

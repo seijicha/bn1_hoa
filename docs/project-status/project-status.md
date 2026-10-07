@@ -10,12 +10,12 @@ Phase 1: Project Setup & Environment
 - [x] Set up base Blade layout with role-aware navigation shell
 
 Phase 2: Authentication & Role-Based Access Control
-- [ ] Install Laravel Breeze / session auth scaffolding (login, register, password reset)
-- [ ] Install and configure Spatie Laravel-Permission
-- [ ] Define roles: resident, admin_staff, board_member, guard, super_admin
-- [ ] Build role/permission middleware for route groups
-- [ ] Implement Policies for model-level authorization (defense in depth)
-- [ ] Build conditional dashboard rendering per role
+- [x] Session auth scaffolding (resident portal auth, dedicated executive admin auth, password reset)
+- [x] Native database RBAC architecture (`roles`, `permissions`, `permission_role` tables)
+- [x] Define system roles (`admin`, `staff`, `guard`, `resident`) and granular permissions matching 7 sidebar modules
+- [x] Build role/permission middleware for route groups (`EnsureUserHasPermission`, `EnsureUserHasRole`, `EnsureUserIsAdmin`)
+- [x] Implement Gate-level authorization with Superadmin bypass in `AppServiceProvider`
+- [x] Build dynamic role-aware and permission-aware sidebar & view rendering
 
 Phase 3: Core Data Models & Database Schema
 - [ ] Create migrations for `users`, `households`, `vehicles`, `pets`

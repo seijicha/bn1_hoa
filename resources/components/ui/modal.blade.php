@@ -12,10 +12,13 @@
     };
 @endphp
 
-<div id="{{ $id }}" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 transition duration-200" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-title" aria-hidden="true" data-modal data-modal-backdrop>
-    <div class="bg-white rounded-2xl shadow-xl w-full {{ $sizeClasses }} max-h-full flex flex-col overflow-hidden transition duration-200" role="document" data-modal-dialog>
+<div id="{{ $id }}" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 transition duration-200" tabindex="-1" role="dialog" aria-labelledby="{{ $id }}-title" aria-hidden="true" data-modal data-modal-backdrop>
+    <div class="bg-white rounded-2xl shadow-xl w-full {{ $sizeClasses }} max-h-[90vh] flex flex-col overflow-hidden transition duration-200" role="document" data-modal-dialog>
         <div class="px-6 py-4 border-b border-slate-200 bg-white flex items-center justify-between" data-modal-header>
             <h5 class="text-xl font-bold text-primary m-0" id="{{ $id }}-title" data-modal-title>{{ $title }}</h5>
+            <button type="button" class="text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-1.5 rounded-lg transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center" data-modal-close aria-label="Close modal">
+                <x-ui.icon name="x" :size="18" />
+            </button>
         </div>
         <div class="p-6 overflow-y-auto flex-1" data-modal-body>
             {{ $slot }}

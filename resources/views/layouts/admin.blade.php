@@ -29,11 +29,6 @@
         <!-- Admin Top Navigation Bar -->
         <x-layout.admin-topbar />
 
-        <!-- Flash Messages & Alerts -->
-        <div class="w-full px-4 sm:px-6 lg:px-8 pt-3">
-            <x-commons.flash-messages />
-        </div>
-
         <!-- Main Page Content -->
         <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4" data-admin-content>
             @yield('content')
@@ -42,8 +37,10 @@
     </div>
 
     <!-- Reusable Dynamic Toast Container -->
-    <div class="toast-container fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
-        data-toast-container></div>
+    <div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+        data-toast-container>
+        <x-commons.flash-messages />
+    </div>
 
     @stack('scripts')
 </body>

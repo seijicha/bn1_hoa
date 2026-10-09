@@ -7,7 +7,7 @@ The Laravel Boost guidelines are specifically curated by Laravel maintainers for
 
 ## Foundational Context
 
-This application is a Laravel application running on PHP 8.2. You are an expert with the Laravel ecosystem. Always use the APIs that match the installed major version of each package — do not assume a version.
+This application is a Laravel application running on PHP 8.5. You are an expert with the Laravel ecosystem. Always use the APIs that match the installed major version of each package — do not assume a version.
 
 Before relying on a package's API, confirm its installed version:
 - PHP packages: run `composer show --direct` to list direct dependencies with versions, or `composer show <vendor/package>` for a single package.
@@ -31,14 +31,40 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 - Stick to existing directory structure; don't create new base folders without approval.
 - Do not change the application's dependencies without approval.
-
-## Frontend Bundling
-
-- If the user doesn't see a frontend change reflected in the UI, it could mean they need to run `npm run build`, `npm run dev`, or `composer run dev`. Ask them.
+- **Architecture Documentation Sync (MANDATORY):** Every time an architectural change, schema addition, domain service, route reorganization, or pattern modification is introduced, you MUST update `docs/architecture/architecture.md` to keep documentation 100% synchronized with the codebase.
 
 ## Documentation Files
 
-- You must only create documentation files if explicitly requested by the user.
+- You must only create documentation files if explicitly requested by the user, with the exception of mandatory per-prompt session memory logs (`docs/memory/`), test execution records (`docs/test/`) defined in `.agents/rules/`, and mandatory architecture documentation updates (`docs/architecture/architecture.md`) whenever architectural changes occur.
+
+## Implementation Planning Protocol (MANDATORY FOR ALL IMPLEMENTATIONS)
+
+Whenever preparing to implement a new feature, module, or substantial code change, you MUST formulate and present a structured step-by-step implementation plan following this protocol before executing code:
+
+1. **Analyze Architecture Specifications & Project Rules:**
+   - Review `docs/architecture/architecture.md` and `.agents/rules/` for established patterns:
+     * Backend: Laravel 12 on PHP 8.5, Service Layer (`app/Services/`), `AuditLogger` telemetry.
+     * API & Routes: `routes/web.php` for view rendering, `routes/api.php` for JSON mutations.
+     * Validation: Dedicated Form Requests in `app/Http/Requests/Api/<Feature>/` (no inline controller arrays).
+     * Frontend: Next.js App Router-style Blade structure (`<x-features.*>`, `<x-commons.*>`, `<x-ui.*>`).
+     * Styling: Authentic Tailwind CSS utility classes (no custom CSS or arbitrary pixel brackets).
+     * Scripting: jQuery DOM manipulation with explicit `data-*` attributes and reactive auto-submission.
+     * Database: Origin migration editing (`migrate:fresh --seed`) and mandatory Philippine HOA seeders.
+2. **Determine Target Scope & Requirements:**
+   - Clarify the prompt's functional and technical objectives across all affected layers.
+3. **Review Related Session Memory Context:**
+   - Check `docs/memory/` for recent session summaries or active sequence logs to carry forward settled decisions.
+4. **Formulate the Structured Implementation Plan:**
+   Structure the plan into explicit, sequential steps:
+   - **Step 1: Database Migration, Model & Seeder Layer:** Origin migrations, Eloquent models, and realistic Philippine HOA seed records (`database/seeders/`).
+   - **Step 2: Business Logic, Domain Services & Audit Logging:** Dedicated service classes and `AuditLogger::log()` state diff instrumentation.
+   - **Step 3: HTTP, Routing, Validation & Controllers:** Form Requests (`app/Http/Requests/Api/<Feature>/`), Controllers (`app/Http/Controllers/Api/` or Web), and routes (`routes/api.php`, `routes/web.php`).
+   - **Step 4: Frontend Blade Components & Client Scripting:** Thin views named strictly as `resources/views/features/[feature]/index.blade.php` (or `resources/views/public/[feature]/index.blade.php`), main feature views named `[feature]-view.blade.php`, tables as `[feature]-table.blade.php`, modals as `[operation]-[feature]-modal.blade.php` in `resources/components/features/<feature>/`, and reusable primitives in `resources/components/ui/` and `resources/components/commons/`.
+   - **Step 5: Automated Testing & Code Quality (MANDATORY):** 1:1 mirrored Pest test suites (`tests/Feature/Api/`, `tests/Feature/Web/`, `tests/Unit/Services/`), 100% passing assertions, Pint formatting (`vendor/bin/pint --dirty --format agent`), and test documentation in `docs/test/`.
+   - **Step 6: Architecture & Session Memory Sync:** Update `docs/architecture/architecture.md` if architectural changes occurred, and append prompt record to `docs/memory/MM-DD-YY-SEQUENCE.md`.
+5. **Present Plan for User Approval:**
+   - Present the structured plan concisely and ask: *"Does this implementation plan look good to proceed?"*
+   - Do NOT execute source code modifications until the user confirms or provides feedback.
 
 ## Replies
 
@@ -72,8 +98,8 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Project Rules
 
-- This project contains committed, area-grouped rules in `.ai/rules` when that directory exists (settled decisions, non-obvious traps, standing constraints). Framework and package guidelines that only apply to specific paths (testing, frontend, components) also live there, under `.ai/rules/boost` — this is not just recorded decisions, it is load-bearing guidance you have not seen inline. Before you enter plan mode or create/edit any file, you MUST first: open @.ai/rules/index.md (it maps file globs to rule files), read every rule file whose globs cover the path(s) in scope, and run `grep -rin 'keyword' .ai/rules` to catch what a path match alone misses. Do not write code until you have read and are following every matching rule. If `.ai/rules` does not exist, continue without it.
-- Record a rule with `record-rule` only when the user explicitly asks for one. Instructions for the work at hand are not rules, no matter how emphatic: "remove this typo", "use X here" are work to do, not rules to record. Never record a rule on your own initiative, as a byproduct of a change, or to summarize what you just did. When the user does ask, pass a `glob` (e.g. `app/Http/Controllers/**`), a short `title`, and a few-line `note`. Use `record-rule` rather than your native memory or notes tool, because native memory is personal and session-scoped, while only `.ai/rules` is shared with the team and persists in the repo.
+- This project contains committed, area-grouped rules in `.agents/rules` when that directory exists (settled decisions, non-obvious traps, standing constraints). Before you enter plan mode or create/edit any file, you MUST first: open `.agents/rules` and read all matching rule files covering the path(s) in scope. Do not write code until you have read and are following every matching rule.
+- Record a rule with `record-rule` only when the user explicitly asks for one. Instructions for the work at hand are not rules, no matter how emphatic: "remove this typo", "use X here" are work to do, not rules to record. Never record a rule on your own initiative, as a byproduct of a change, or to summarize what you just did. When the user does ask, pass a `glob` (e.g. `app/Http/Controllers/**`), a short `title`, and a few-line `note`. Use `record-rule` rather than your native memory or notes tool, because native memory is personal and session-scoped, while only `.agents/rules` is shared with the team and persists in the repo.
 
 ## Artisan
 
@@ -163,7 +189,8 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 
 ## Database
 
-- When modifying a column, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
+- In active local development, follow `.agents/rules/database-and-seeding.md`: modify origin migration files directly and run `php artisan migrate:fresh --seed` instead of creating alter/drop migrations.
+- When modifying an existing column in an alter migration, the migration must include all of the attributes that were previously defined on the column. Otherwise, they will be dropped and lost.
 
 - Laravel 12 allows limiting eagerly loaded records natively, without external packages: `$query->latest()->limit(10);`.
 
@@ -183,7 +210,7 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 # Pest
 
 - This project uses Pest. Create tests with `php artisan make:test --pest {name}`.
-- Do not include the test suite directory in `{name}`. Use `SomeFeatureTest`, not `Feature/SomeFeatureTest`.
+- Do not include the test suite directory `Feature/` in `{name}`, but DO mirror source controller/service paths as specified in `.agents/rules/testing-and-documentation.md` (e.g. use `Api/UserControllerTest`, not `Feature/Api/UserControllerTest` or a flat `UserControllerTest`).
 - Read the `testing-best-practices` skill for guidance on coverage, naming, structure, dependency isolation, and review.
 - Do not delete tests or test files without approval. They are part of the application.
 

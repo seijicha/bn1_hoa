@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Auth\AdminLoginRequest;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ class AdminAuthController extends Controller
             return redirect()->route('admin.dashboard');
         }
 
-        return view('admin.auth.login');
+        return view('features.auth.login.index');
     }
 
     /**
@@ -36,6 +37,14 @@ class AdminAuthController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        AuditLogger::log(
+            action: 'auth.admin_login',
+            description: "Administrator '{$user->name}' ({$user->roleLabel()}) successfully logged in.",
+            module: 'Authentication',
+            auditable: $user,
+            user: $user,
+        );
+
         return redirect()->intended(route('admin.dashboard'))
             ->with('success', "Welcome back, {$user->name} ({$user->roleLabel()})!");
     }
@@ -45,6 +54,19 @@ class AdminAuthController extends Controller
      */
     public function logout(Request $request): RedirectResponse
     {
+        /** @var User|null $user */
+        $user = Auth::user();
+
+        if ($user) {
+            AuditLogger::log(
+                action: 'auth.admin_logout',
+                description: "Administrator '{$user->name}' signed out of the administrative console.",
+                module: 'Authentication',
+                auditable: $user,
+                user: $user,
+            );
+        }
+
         Auth::logout();
 
         $request->session()->invalidate();

@@ -79,14 +79,18 @@
   - **Sidebar Sub-Navigation:** Must use `<x-ui.nav-dropdown>` for collapsible navigation groups (e.g., Transactions, Operations) with active child highlighting.
   - **Topbar Actions & Profile:** Must use `<x-ui.dropdown>` for profile avatars, notifications, and floating action menus (no inline logout links or bulky bottom-sidebar profile containers).
 
-## 3. Feature Component Architecture (Next.js-Style Pattern)
+## 3. Feature Component Architecture & Naming Conventions (MANDATORY)
 
 - **Feature-Based Folder Mapping (`resources/components/features/<feature-name>/`):**
   - Features are mapped into `resources/components/features/<feature-name>/`.
   - Inside each feature folder:
-    - **Whole Page Component(s):** The full page is contained in its whole page component (e.g. `admin-dashboard.blade.php`, `staff-dashboard.blade.php`, `resident-dashboard.blade.php`, `user-management.blade.php`).
-    - **Modals:** Any dedicated dialogs/modals belonging to that feature (e.g., `payment-modal.blade.php`, `create-user-modal.blade.php`).
-  - **No Micro Code Splitting:** Do NOT split the page into endless tiny sub-snippet files (such as splitting every table row, metric block, or paragraph into individual components). Keep whole page components cohesive and readable.
+    - **Main Feature View Component:** Must ALWAYS be named `[feature]-view.blade.php` (e.g., `user-view.blade.php`, `role-view.blade.php`, `audit-view.blade.php`). Invocation: `<x-features.<feature>.<feature>-view />`.
+    - **Table Component:** When creating a dedicated table component, it must ALWAYS be named `[feature]-table.blade.php` (e.g., `user-table.blade.php`, `role-table.blade.php`, `audit-table.blade.php`). Invocation: `<x-features.<feature>.<feature>-table />`.
+    - **Modal Components:** Modals belonging to that feature must ALWAYS follow `[operation]-[feature]-modal.blade.php` (e.g., `create-user-modal.blade.php`, `edit-user-modal.blade.php`, `reset-password-user-modal.blade.php`, `create-role-modal.blade.php`). Invocation: `<x-features.<feature>.<operation>-<feature>-modal />`.
+    - **Other Subcomponents:** Subcomponents follow the same uniform convention: `[feature]-[subpart].blade.php` or `[operation]-[feature]-[subpart].blade.php`.
+  - **No Micro Code Splitting:** Do NOT over-split every tiny label or row into micro-snippets. Keep components cohesive and readable.
+- **Views Route Entrypoint Naming (`resources/views/`):**
+  - View pages must ALWAYS be named `index.blade.php` located inside their feature folder (e.g., `resources/views/features/users/index.blade.php`, `resources/views/features/roles/index.blade.php`).
 - **Proactive Common Abstraction (`resources/components/commons/`):**
   - If a generic widget/pattern is truly reused across multiple distinct features/pages, place it in `resources/components/commons/`.
 

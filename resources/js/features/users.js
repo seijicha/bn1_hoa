@@ -1,8 +1,13 @@
 /**
- * User Management Module Interactions & Modals Linker
+ * User Management Module Interactions, Modals & AJAX State Management
+ * Barangay Bagong Nayon 1 HOA Service Portal
  */
 
+import { Toast } from '../core/toast';
+
 export function initUserManagement() {
+    const $csrfToken = $('meta[name="csrf-token"]').attr('content');
+
     // Role change conditional address display in Create / Edit forms
     function toggleResidentFields(type, roleVal) {
         const $fields = $(`[data-resident-fields="${type}"]`);
@@ -30,7 +35,9 @@ export function initUserManagement() {
         toggleResidentFields('create', role);
     });
 
-    // Populate View User Modal
+    // =========================================================================
+    // 1. Populate & Open View User Modal (Client-Side State)
+    // =========================================================================
     $(document).on('click', '[data-view-user]', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -57,15 +64,12 @@ export function initUserManagement() {
         $('#view-user-street').text($btn.attr('data-user-street') || $btn.data('user-street') || 'N/A');
 
         const $statusWrapper = $('#view-user-status-wrapper');
-        const $statusDot = $('#view-user-status-dot');
         const $statusText = $('#view-user-status-text');
         if (isActive) {
             $statusWrapper.removeClass('text-slate-500').addClass('text-emerald-700');
-            $statusDot.removeClass('bg-slate-400').addClass('bg-emerald-500');
             $statusText.text('Active');
         } else {
             $statusWrapper.removeClass('text-emerald-700').addClass('text-slate-500');
-            $statusDot.removeClass('bg-emerald-500').addClass('bg-slate-400');
             $statusText.text('Suspended');
         }
 
@@ -73,19 +77,23 @@ export function initUserManagement() {
         $('body').css('overflow', 'hidden');
     });
 
-    // Populate Edit User Modal
+    // =========================================================================
+    // 2. Populate & Open Edit User Modal
+    // =========================================================================
     $(document).on('click', '[data-edit-user]', function(e) {
         e.preventDefault();
         e.stopPropagation();
 
-        // Close any open dropdowns
         $('[data-dropdown-menu]').addClass('hidden');
 
         const $btn = $(this);
+        const userId = $btn.attr('data-user-id') || $btn.data('user-id');
         const updateUrl = $btn.attr('data-update-url') || $btn.data('update-url');
         const role = $btn.attr('data-user-role') || $btn.data('user-role');
 
-        $('#edit-user-form').attr('action', updateUrl);
+        const $form = $('#edit-user-form');
+        $form.attr('action', updateUrl);
+        $form.data('user-id', userId);
         $('#edit_name').val($btn.attr('data-user-name') || $btn.data('user-name'));
         $('#edit_username').val($btn.attr('data-user-username') || $btn.data('user-username'));
         $('#edit_email').val($btn.attr('data-user-email') || $btn.data('user-email'));
@@ -104,22 +112,197 @@ export function initUserManagement() {
         $('body').css('overflow', 'hidden');
     });
 
-    // Populate Delete User Modal
+    // =========================================================================
+    // 3. AJAX Edit User Submission
+    // =========================================================================
+    $(document).on('submit', '#edit-user-form', function(e) {
+        e.preventDefault();
+        const $form = $(this);
+        const actionUrl = $form.attr('action');
+        const userId = $form.data('user-id');
+        const $submitBtn = $form.find('button[type="submit"]');
+        const originalBtnHtml = $submitBtn.html();
+
+        $submitBtn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed');
+
+        $.ajax({
+            url: actionUrl,
+            method: 'PUT',
+            data: $form.serialize(),
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': $csrfToken
+            },
+            success: function(response) {
+                Toast.success(response.message || 'User account updated successfully.', 'User Updated');
+
+                // Close modal
+                $('#edit-user-modal').addClass('hidden').removeClass('flex show');
+                $('body').css('overflow', '');
+
+                const user = response.user;
+                if (user) {
+                    const $row = $(`[data-user-row="${user.id || userId}"]`);
+                    if ($row.length) {
+                        $row.find('[data-user-row-name]').text(user.name);
+                        $row.find('[data-user-row-email]').text(user.email);
+                        $row.find('[data-user-row-role]').text(user.role);
+
+                        // Update buttons dataset
+                        const $viewBtn = $row.find('[data-view-user]');
+                        const $editBtn = $row.find('[data-edit-user]');
+
+                        [$viewBtn, $editBtn].forEach($btn => {
+                            $btn.attr('data-user-name', user.name);
+                            $btn.attr('data-user-username', user.username || '');
+                            $btn.attr('data-user-email', user.email);
+                            $btn.attr('data-user-phone', user.mobile_number || '');
+                            $btn.attr('data-user-role', user.role);
+                            $btn.attr('data-user-residency', user.residency_type || 'Homeowner');
+                            $btn.attr('data-user-house', user.house_no || '');
+                            $btn.attr('data-user-street', user.street_name || '');
+                            $btn.attr('data-user-active', user.is_active ? '1' : '0');
+                        });
+                    }
+                }
+            },
+            error: function(xhr) {
+                let errorMsg = 'Failed to update user account.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                Toast.error(errorMsg, 'Error');
+            },
+            complete: function() {
+                $submitBtn.prop('disabled', false).removeClass('opacity-75 cursor-not-allowed').html(originalBtnHtml);
+            }
+        });
+    });
+
+    // =========================================================================
+    // 4. AJAX Delete User
+    // =========================================================================
     $(document).on('click', '[data-delete-user]', function(e) {
         e.preventDefault();
         e.stopPropagation();
 
-        // Close any open dropdowns
         $('[data-dropdown-menu]').addClass('hidden');
 
         const $btn = $(this);
         const deleteUrl = $btn.attr('data-delete-url') || $btn.data('delete-url');
         const userName = $btn.attr('data-user-name') || $btn.data('user-name');
+        const userId = $btn.attr('data-user-id') || $btn.data('user-id');
 
-        $('#delete-user-form').attr('action', deleteUrl);
+        const $form = $('#delete-user-form');
+        $form.attr('action', deleteUrl);
+        $form.data('user-id', userId);
         $('#delete-target-user-name').text(userName);
 
         $('#delete-user-modal').removeClass('hidden').addClass('flex show');
         $('body').css('overflow', 'hidden');
+    });
+
+    $(document).on('submit', '#delete-user-form', function(e) {
+        e.preventDefault();
+        const $form = $(this);
+        const actionUrl = $form.attr('action');
+        const userId = $form.data('user-id');
+        const $submitBtn = $form.find('button[type="submit"]');
+        const originalBtnHtml = $submitBtn.html();
+
+        $submitBtn.prop('disabled', true).addClass('opacity-75 cursor-not-allowed');
+
+        $.ajax({
+            url: actionUrl,
+            method: 'DELETE',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': $csrfToken
+            },
+            success: function(response) {
+                Toast.success(response.message || 'User account deleted successfully.', 'User Deleted');
+
+                $('#delete-user-modal').addClass('hidden').removeClass('flex show');
+                $('body').css('overflow', '');
+
+                // Remove table row with fade animation
+                if (userId) {
+                    $(`[data-user-row="${userId}"]`).fadeOut(200, function() {
+                        $(this).remove();
+                    });
+                }
+            },
+            error: function(xhr) {
+                let errorMsg = 'Failed to delete user account.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                Toast.error(errorMsg, 'Error');
+            },
+            complete: function() {
+                $submitBtn.prop('disabled', false).removeClass('opacity-75 cursor-not-allowed').html(originalBtnHtml);
+            }
+        });
+    });
+
+    // =========================================================================
+    // 5. AJAX Status Toggle (Active / Suspended)
+    // =========================================================================
+    $(document).on('submit', '[data-status-toggle-form]', function(e) {
+        e.preventDefault();
+        const $form = $(this);
+        const actionUrl = $form.attr('action');
+        const $button = $form.find('button[type="submit"], [data-status-toggle-btn]');
+
+        $button.prop('disabled', true).addClass('opacity-50');
+
+        $.ajax({
+            url: actionUrl,
+            method: 'PATCH',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': $csrfToken
+            },
+            success: function(response) {
+                const isActive = Boolean(response.is_active);
+                const statusText = isActive ? 'Active' : 'Suspended';
+                Toast.success(response.message || `Account is now ${statusText}.`, 'Status Updated');
+
+                const $row = $form.closest('tr');
+                const $wrapper = $row.find('[data-user-status-wrapper]');
+                const $dot = $row.find('[data-user-status-dot]');
+                const $text = $row.find('[data-user-status-text]');
+
+                if (isActive) {
+                    $wrapper.removeClass('text-slate-500').addClass('text-emerald-700');
+                    $dot.removeClass('bg-slate-400').addClass('bg-emerald-500');
+                    $text.text('Active');
+                    $button.find('svg, i').removeClass('text-slate-400').addClass('text-emerald-600');
+                    $button.attr('title', 'Click to deactivate account');
+                } else {
+                    $wrapper.removeClass('text-emerald-700').addClass('text-slate-500');
+                    $dot.removeClass('bg-emerald-500').addClass('bg-slate-400');
+                    $text.text('Suspended');
+                    $button.find('svg, i').removeClass('text-emerald-600').addClass('text-slate-400');
+                    $button.attr('title', 'Click to activate account');
+                }
+
+                // Keep view and edit modals in sync
+                $row.find('[data-view-user], [data-edit-user]').attr('data-user-active', isActive ? '1' : '0');
+            },
+            error: function(xhr) {
+                let errorMsg = 'Failed to toggle account status.';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg = xhr.responseJSON.message;
+                }
+                Toast.error(errorMsg, 'Error');
+            },
+            complete: function() {
+                $button.prop('disabled', false).removeClass('opacity-50');
+            }
+        });
     });
 }

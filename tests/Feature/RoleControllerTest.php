@@ -66,7 +66,7 @@ describe('RoleController', function () {
         $response = actingAs($this->admin)->get(route('admin.roles.index'));
 
         $response->assertOk()
-            ->assertViewIs('admin.roles.index')
+            ->assertViewIs('features.roles.index')
             ->assertViewHasAll(['roles', 'activeRole', 'permissions', 'allPermissions', 'metrics'])
             ->assertSeeText('Roles Directory')
             ->assertSeeText('Permissions Matrix');

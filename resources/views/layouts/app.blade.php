@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
     <!-- Styles & Scripts -->
+    @notifyCss
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
@@ -31,11 +32,10 @@
         </main>
     </div>
 
-    <!-- Reusable Dynamic Toast Container -->
-    <div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container>
-        <x-commons.flash-messages />
-    </div>
+    <!-- Laravel Notify Toast UI Component -->
+    <x-notify::notify />
 
+    @notifyJs
     @stack('scripts')
 </body>
 </html>

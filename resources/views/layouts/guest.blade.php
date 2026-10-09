@@ -16,6 +16,7 @@
         rel="stylesheet">
 
     <!-- Styles & Scripts -->
+    @notifyCss
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
@@ -34,11 +35,10 @@
         <x-layout.footer />
     </div>
 
-    <!-- Reusable Dynamic Toast Container -->
-    <div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container>
-        <x-commons.flash-messages />
-    </div>
+    <!-- Laravel Notify Toast UI Component -->
+    <x-notify::notify />
 
+    @notifyJs
     @stack('scripts')
 </body>
 

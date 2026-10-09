@@ -14,6 +14,13 @@
             'count' => $r->permissions_count ?? $r->permissions()->count(),
             'href' => route('admin.roles.index', ['active_role' => $r->name]) . '#permissions-matrix',
             'active' => $activeRole && $activeRole->id === $r->id,
+            'attributes' => [
+                'data-role-tab' => $r->name,
+                'data-role-id' => $r->id,
+                'data-role-display-name' => $r->display_name,
+                'data-sync-url' => route('api.roles.permissions.sync', $r),
+                'data-show-url' => route('api.roles.show', $r),
+            ],
         ];
     }
 
@@ -56,7 +63,7 @@
         'Name',
         'Description',
         'Actions',
-    ]" :hover="true">
+    ]" :hover="true" id="roles-directory-table">
                 @forelse($roles as $role)
                     @php
                         $assignedUsers = $role->users_count ?? $role->users()->count();
@@ -65,7 +72,7 @@
                         data-role-row="{{ $role->id }}">
                         <!-- Display Name -->
                         <td class="px-4 py-3.5">
-                            <span class="font-semibold text-slate-900 text-sm">
+                            <span class="font-semibold text-slate-900 text-sm" data-role-row-display-name>
                                 {{ $role->display_name }}
                             </span>
                         </td>
@@ -73,14 +80,15 @@
                         <!-- Name / Slug -->
                         <td class="px-3.5 py-3.5">
                             <code
-                                class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">
-                                        {{ $role->name }}
-                                    </code>
+                                class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200"
+                                data-role-row-name>
+                                {{ $role->name }}
+                            </code>
                         </td>
 
                         <!-- Description -->
                         <td class="px-3.5 py-3.5 text-xs text-slate-600">
-                            <span>{{ $role->description ?: 'No description provided.' }}</span>
+                            <span data-role-row-description>{{ $role->description ?: 'No description provided.' }}</span>
                         </td>
 
                         <!-- Actions (Icon Only) -->
@@ -98,16 +106,15 @@
 
                                 <!-- Delete Role (if unassigned) -->
                                 @if($assignedUsers === 0)
-                                    <form action="{{ route('api.roles.destroy', $role) }}" method="POST" class="inline m-0"
-                                        onsubmit="return confirm('Are you sure you want to permanently delete the role \'{{ $role->display_name }}\'?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit"
-                                            class="p-1.5 rounded-md text-slate-500 hover:text-red-600 hover:bg-red-50 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
-                                            title="Delete Role">
-                                            <x-ui.icon name="trash-2" :size="15" />
-                                        </button>
-                                    </form>
+                                    <button type="button"
+                                        class="p-1.5 rounded-md text-slate-500 hover:text-red-600 hover:bg-red-50 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
+                                        title="Delete Role"
+                                        data-delete-role
+                                        data-role-id="{{ $role->id }}"
+                                        data-role-name="{{ $role->display_name }}"
+                                        data-delete-url="{{ route('api.roles.destroy', $role) }}">
+                                        <x-ui.icon name="trash-2" :size="15" />
+                                    </button>
                                 @endif
                             </div>
                         </td>

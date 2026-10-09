@@ -175,19 +175,12 @@
                     </td>
 
                     <!-- Account Status & Inline Toggle (Text & Dot without Badges) -->
-                    <td class="px-3.5 py-3.5">
+                    <td class="px-3.5 py-3.5" data-user-status-cell>
                         <div class="flex items-center gap-2">
-                            @if($user->is_active)
-                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-                                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                    <span>Active</span>
-                                </span>
-                            @else
-                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                                    <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-                                    <span>Suspended</span>
-                                </span>
-                            @endif
+                            <span class="inline-flex items-center gap-1.5 text-xs font-semibold {{ $user->is_active ? 'text-emerald-700' : 'text-slate-500' }}" data-user-status-wrapper>
+                                <span class="w-2 h-2 rounded-full {{ $user->is_active ? 'bg-emerald-500' : 'bg-slate-400' }}" data-user-status-dot></span>
+                                <span data-user-status-text>{{ $user->is_active ? 'Active' : 'Suspended' }}</span>
+                            </span>
 
                             @if($user->id !== auth()->id())
                                 <form action="{{ route('api.users.toggle-status', $user) }}" method="POST" class="inline m-0" data-status-toggle-form>
@@ -197,6 +190,7 @@
                                         type="submit"
                                         class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition duration-150 cursor-pointer border-0 bg-transparent"
                                         title="{{ $user->is_active ? 'Click to deactivate account' : 'Click to activate account' }}"
+                                        data-status-toggle-btn
                                     >
                                         <x-ui.icon name="power" :size="13" class="{{ $user->is_active ? 'text-emerald-600' : 'text-slate-400' }}" />
                                     </button>
@@ -300,11 +294,6 @@
                             <p class="text-xs text-slate-500 m-0 max-w-sm">
                                 No user accounts match your search or filter parameters. Try clearing the filter options.
                             </p>
-                            @if(request()->hasAny(['q', 'role', 'status']))
-                                <a href="{{ route('admin.users.index') }}" class="mt-2 text-xs font-semibold text-primary hover:underline">
-                                    Clear Search & Filters
-                                </a>
-                            @endif
                         </div>
                     </td>
                 </tr>

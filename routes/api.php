@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -40,5 +41,11 @@ Route::middleware(['web', 'admin'])->group(function () {
             'update' => 'api.roles.update',
             'destroy' => 'api.roles.destroy',
         ]);
+    });
+
+    // System Audit Trail (RBAC: administration.audit)
+    Route::middleware('permission:administration.audit')->group(function () {
+        Route::get('audit-logs', [AuditLogController::class, 'index'])->name('api.audit-logs.index');
+        Route::get('audit-logs/{auditLog}', [AuditLogController::class, 'show'])->name('api.audit-logs.show');
     });
 });

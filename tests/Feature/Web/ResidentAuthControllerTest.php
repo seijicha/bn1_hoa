@@ -36,7 +36,7 @@ describe('ResidentAuthController', function () {
         $response = get(route('login'));
 
         $response->assertOk()
-            ->assertViewIs('auth.login')
+            ->assertViewIs('public.auth.login.index')
             ->assertSee('Resident Sign In')
             ->assertSee('Username or Email Address')
             ->assertSee('Password')
@@ -52,7 +52,7 @@ describe('ResidentAuthController', function () {
         $response = get(route('register'));
 
         $response->assertOk()
-            ->assertViewIs('auth.register')
+            ->assertViewIs('public.auth.register.index')
             ->assertSee('Resident Registration')
             ->assertSee('Admin Approval')
             ->assertSee('House / Unit No.')

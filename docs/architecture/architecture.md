@@ -1,414 +1,193 @@
 # Barangay Bagong Nayon 1 HOA Service Portal
-## Software Architecture
-
-*WBDV212 – Web Development 2 | Group 8 | Front-end and Back-end Integration*
+## System Architecture & Technical Specifications
 
 ---
 
-## Overview
+## 1. Executive Overview & Design Philosophy
 
-A full-stack web portal built on Laravel 12 (Blade, Custom CSS, and jQuery) and MySQL that gives the residents, homeowners, visiting public, and HOA Board of Barangay Bagong Nayon 1 a single, centralized system for community services — replacing scattered Viber group chats, paper forms, and walk-in-only processing with structured online workflows, automated SMS notifications, and role-based dashboards.
+The **Barangay Bagong Nayon 1 Homeowners Association (BN1 HOA) Service Portal** is an integrated full-stack web application built on **Laravel 12 (PHP 8.5)**, **Blade Components**, and **jQuery**. It serves as the primary digital operations platform for community administration, resident services, security gate management, facility reservations, financial audits, and governance workflows.
 
-The platform enables:
-
-- Public visitors to view community advisories, browse amenity rental guidelines, and request visitor gate passes
-- Residents to book facilities, request clearances and vehicle stickers, report incidents/violations, and manage their household profile, vehicles, and pets
-- HOA Admin Staff to process applications, verify payments, manage the document repository, and track incidents to resolution
-- HOA Board Members to review vendor contracts, financial audits, and community-wide reports
-- Security Guards to verify gate passes and pre-approved visitor/delivery lists at the guardhouse via QR code or PIN
-- Automated SMS notifications (via Semaphore) for approvals, reminders, and status updates — no resident is left refreshing the portal to know what happened to their request
-
-**Target Users:** Residents & Homeowners, Visiting Public, HOA Admin Staff, HOA Board Members, Security/Guardhouse Personnel.
-
-This document goes beyond the MVP scope in the project proposal — it lays out the fully realized system the portal is architected to grow into, with a dedicated Future Expansion section for what comes after v1.
+### Architectural Tenets
+1. **Flexible, Modular Evolution:** Built around domain services, atomic UI primitives, and clear layer boundaries that facilitate rapid, agile feature iteration without rigid phase dependencies.
+2. **Server-Rendered Component Architecture:** Adopts a Next.js App Router-style component organization inside Laravel Blade, separating thin route entrypoints from cohesive feature components and reusable UI primitives.
+3. **Decoupled API & View Routes:** Complete separation of route concerns—`routes/web.php` handles authenticated Blade page rendering, while `routes/api.php` manages JSON mutations, state toggles, and data APIs.
+4. **Native, Extensible RBAC:** Granular database-backed Role-Based Access Control (`roles`, `permissions`, `permission_role`) with Gate-level Superadmin bypass and runtime middleware enforcement.
+5. **Tamper-Evident Auditability:** Built-in immutable audit logging (`AuditLogger` service) capturing state diffs, actors, client IPs, and device user-agents across all sensitive platform mutations.
+6. **Utility-First Design System:** 100% styled via authentic Tailwind CSS utilities and brand design tokens with strict avoidance of ad-hoc or custom stylesheets.
 
 ---
 
-## Tech Stack Summary
+## 2. Technology Stack & Topology
 
-| Field | Type | Description |
+| Layer / Concern | Technology | Architectural Role |
 |---|---|---|
-| Backend Framework | Laravel 12 (PHP 8.2+) | MVC framework, routing, database queues, task scheduler, Eloquent ORM |
-| Frontend | Blade + Custom CSS + JavaScript (jQuery) | Server-rendered Blade views styled with custom CSS and interactive client-side behavior / AJAX via jQuery |
-| Database | MySQL 8 (SQLite supported in local dev) | Relational data store for all portal records |
-| Client Interactivity & AJAX | jQuery 3.x | Asynchronous requests (AJAX), DOM manipulation, dynamic forms, modal dialogs, and real-time UI updates |
-| SMS Gateway | Semaphore (semaphore.co) | Automated transactional SMS — approvals, reminders, alerts |
-| File Storage | Laravel local/public disk | Uploaded photos, receipts, and documents stored on the app server with signed temporary URLs |
-| Auth & RBAC | Laravel Session Auth + Spatie Laravel-Permission | Session authentication with role/permission-based access control across all routes |
-| Queue Driver | Database queue + Worker / Supervisor | Background processing for SMS, PDFs, and report exports |
-| PDF Generation | barryvdh/laravel-dompdf | Clearance certificates, receipts, and board reports |
+| **Runtime & Framework** | PHP 8.5 / Laravel 12 | Core MVC framework, dependency injection, Eloquent ORM, queued jobs |
+| **Database** | MySQL 8.x *(SQLite for local dev)* | Relational database with composite indexing and foreign key constraints |
+| **Frontend Templating** | Laravel Blade | Server-side templating organized into Next.js-style feature modules |
+| **CSS & Design System** | Tailwind CSS Utility Architecture | Modular utilities (`resources/css/base/utilities.css`) and brand tokens (`variables.css`) |
+| **Client Interactivity** | jQuery (`^4.0.0`) & Ajax | Unobtrusive DOM manipulation, dynamic modals, instant reactive filtering, AJAX mutations |
+| **Icons** | Blade Lucide (`mallardduck/blade-lucide-icons`) | Standardized SVG iconography via `<x-ui.icon>` |
+| **Authentication & RBAC** | Native Laravel Session Auth + Dynamic RBAC | Multi-guard session authentication, dynamic permissions matrix, and role middleware |
+| **Audit & Logging** | Dedicated `AuditLogger` Service | Centralized telemetry, security event logging, and mutation diff capture |
+| **SMS Gateway** | Semaphore API *(Queued)* | Asynchronous transactional SMS notifications for approvals and alerts |
+| **Code Style & QA** | Laravel Pint & Pest | Automated code formatting and 1:1 mirrored feature/unit test suites |
 
 ---
 
-## Architecture Diagram
+## 3. Application Architecture & Layer Boundaries
 
-![Architecture Diagram](./assets/architecture-diagram.png)
+```
+[ Browser / Client ]
+       │
+       ├── (GET Views) ─────────► routes/web.php  ──► Blade Layouts & Feature Components
+       │                                                    │
+       └── (AJAX / JSON) ──────► routes/api.php  ──► API Controllers (app/Http/Controllers/Api/)
+                                                            │
+                                                     Form Requests (Validation)
+                                                            │
+                                                     Domain Services (Business Logic)
+                                                            │
+                                                     AuditLogger (Immutable Telemetry)
+                                                            │
+                                                     Eloquent Models ──► MySQL / SQLite
+```
 
----
+### 3.1 Routing & Controller Segregation
+- **Web Routes (`routes/web.php`):** Exclusively dedicated to `GET` view rendering (`/dashboard`, `/users`, `/roles`, `/audit`). Protected by session authentication (`auth`) and view-level authorization (`permission:module.action`).
+- **API Routes (`routes/api.php`):** Centralized under the `/api` prefix without redundant `/admin` segments. Dedicated to mutations (POST, PUT, PATCH, DELETE) and JSON datasets, protected by `EnsureUserHasPermission` middleware.
+- **Form Request Isolation:** Form Requests reside in feature subfolders under `app/Http/Requests/Api/<Feature>/` (e.g., `User/StoreUserRequest.php`, `Role/SyncRolePermissionsRequest.php`). Controllers never write inline validation arrays.
 
-## Components
+### 3.2 Service Layer & Audit Logger
+- **Domain Services (`app/Services/`):** Business logic and multi-model transactions reside in dedicated service classes rather than bloated controllers.
+- **Audit Logger (`app/Services/AuditLogger.php`):** Centralized helper providing `AuditLogger::log()` and `AuditLogger::auth()`. Automatically sanitizes sensitive keys (passwords, tokens), resolves active user IDs, and extracts client IP/user-agent metadata into `audit_logs`.
 
-### Frontend
-
-- **Templating:** Laravel Blade for all server-rendered views, structured into reusable layouts, components, and partials organized by role (public, resident, admin, board, guard)
-- **Interactivity & AJAX:** JavaScript (jQuery) for client-side interactivity, dynamic dropdowns, modal windows, tabbed interfaces, client-side validation, and AJAX requests (for booking slot lookups, live search, and asynchronous status updates without full-page reloads)
-- **Styling:** Custom Vanilla CSS with a modular structure (CSS variables, reset, utility classes, and component stylesheets) providing a responsive, mobile-first design system across all role-based dashboards
-- **Charts & Data Visualizations:** Chart.js (or lightweight Canvas/SVG JS charting) initialized and manipulated via jQuery for Board community reports (dues collection trends, facility utilization, incident categories)
-- **File Uploads:** Standard multipart form submissions and jQuery AJAX file uploads with client-side validation (mime types, file size limits) before processing on the server
-
-### User Interfaces
-
-- Public Landing & Advisory Pages (no login required)
-- Resident Portal (dashboard, bookings, gate passes, vehicles, pets, incidents, documents, profile)
-- Admin/Staff Console (application processing, booking management, document repository, incident case tracking, vendor management)
-- Board Member Dashboard (reports, financial audit access, contract approvals)
-- Guard Kiosk View (lightweight, shared-device UI for gate pass and visitor list verification)
-- Super Admin Console (user & role management, module/system configuration)
-
-### Backend
-
-- **Framework:** Laravel 12 — Controllers, Form Requests (validation), Policies (authorization), Jobs (background work), Events/Listeners
-- **ORM:** Eloquent (MySQL / SQLite)
-- **Authentication & RBAC:** Laravel session auth with Spatie Laravel-Permission for role/permission middleware enforced on every route group server-side
-- **Storage:** Laravel local/public disk — private disk for sensitive uploads (ID documents, violation photos) served through signed, temporary URLs rather than direct public paths
-- **Background Jobs:** Laravel Queue (database driver) run via background workers / Supervisor — handles SMS dispatch, PDF generation, report exports, and reminder scheduling (Laravel Scheduler / cron)
-- **Asynchronous Updates:** Lightweight jQuery AJAX polling and JSON endpoints for dynamic booking availability, gate pass status, and incident updates
-- **SMS Integration:** Semaphore REST API called from a queued Notification Job (never inline in the request cycle) with delivery status logged for auditing
-
-### Database
-
-Technology: MySQL 8 (with SQLite supported for local dev), hosted alongside the application (single VPS) for v1; can be split to a managed MySQL instance later without code changes since access is entirely through Eloquent.
+### 3.3 Dynamic RBAC Architecture
+- **Roles & Permissions:** Granular capabilities align with the 7 core navigation modules:
+  `Finance`, `Residents`, `Facilities`, `Security`, `Maintenance`, `Governance`, `Administration`.
+- **Authorization Engine:**
+  - `Gate::before` registered in `AppServiceProvider` allows the Superadmin (`admin`) to bypass permission checks.
+  - Staff and custom roles are evaluated via `$user->hasPermissionTo($ability)`.
+  - Routes enforce capabilities using `permission:module.action` middleware.
 
 ---
 
-## Data Models
+## 4. Frontend Component & Design System Architecture
 
-Beyond the MVP scope, the schema is designed so every module (bookings, gate passes, documents, incidents, directory, vendors) is a first-class, independently extensible set of tables rather than a single catch-all "requests" table — this is what lets the portal grow into the Future Expansion items without a schema rewrite.
+The frontend follows a **Next.js App Router-style component model**:
 
-### users
+```
+resources/
+├── views/                          # Thin route wrappers (@extends, @section('title'))
+│   ├── features/                   # Authenticated feature view folders
+│   │   ├── users/
+│   │   │   └── index.blade.php     # Route views MUST ALWAYS be named index.blade.php
+│   │   ├── roles/
+│   │   │   └── index.blade.php
+│   │   ├── audit/
+│   │   │   └── index.blade.php
+│   │   └── dashboard/
+│   │       └── index.blade.php
+│   ├── public/                     # Public portal & auth view folders
+│   │   ├── home/
+│   │   │   └── index.blade.php
+│   │   ├── about/
+│   │   │   └── index.blade.php
+│   │   ├── auth/
+│   │   │   ├── login/
+│   │   │   │   └── index.blade.php
+│   │   │   └── register/
+│   │   │       └── index.blade.php
+│   │   └── gate-pass/
+│   │       └── index.blade.php
+│   └── layouts/                    # Master layout shells (admin, app, guest)
+└── components/                     # Blade component registry (Blade::anonymousComponentPath)
+    ├── ui/                         # Primitive atomic elements (<x-ui.*>)
+    │   ├── button.blade.php        # Standardized button variants
+    │   ├── input.blade.php         # Form inputs with focus rings
+    │   ├── date.blade.php          # Consolidated date & date-range input
+    │   ├── modal.blade.php         # Accessible dialog overlay
+    │   ├── dropdown.blade.php      # Floating menu & nav accordion
+    │   └── toast.blade.php         # Top-right notification toasts
+    ├── commons/                    # Composite shared components (<x-commons.*>)
+    │   ├── search-filter.blade.php # Reactive filter toolbar with debounced search
+    │   ├── stat-card.blade.php     # Standardized KPI metric widget
+    │   └── page-hero.blade.php     # Page headers and breadcrumbs
+    ├── features/                   # Feature modules (<x-features.<feature>.*>)
+    │   ├── auth/
+    │   │   └── auth-view.blade.php         # Admin authentication view component
+    │   ├── users/                  
+    │   │   ├── user-view.blade.php         # Main view: ALWAYS named [feature]-view.blade.php
+    │   │   ├── user-table.blade.php        # Table: ALWAYS named [feature]-table.blade.php
+    │   │   ├── create-user-modal.blade.php # Modals: ALWAYS [operation]-[feature]-modal.blade.php
+    │   │   └── edit-user-modal.blade.php
+    │   ├── roles/                  
+    │   │   ├── role-view.blade.php
+    │   │   ├── create-role-modal.blade.php
+    │   │   └── edit-role-modal.blade.php
+    │   └── audit/                  
+    │       ├── audit-view.blade.php
+    │       └── audit-table.blade.php
+    └── layout/                     # Shared layout elements (sidebar, topbar, footer)
+```
 
-Base account for every person who can log in.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| name | string | Full name |
-| email | string | Unique |
-| mobile_number | string | Used for Semaphore SMS delivery |
-| password | string | Hashed |
-| household_id | bigint (nullable) | FK → households, null for public/staff accounts |
-| status | enum | active, suspended, pending_verification |
-| email_verified_at | timestamp | |
-| created_at / updated_at | timestamp | |
-
-Roles & permissions (resident, admin_staff, board_member, guard, super_admin) are managed via the Spatie Laravel-Permission pivot tables (roles, permissions, model_has_roles) rather than a single role column — this allows a user to hold more than one role (e.g. a Board Member who is also a resident).
-
-### households
-
-A residential unit (lot/block/address) — the tenant boundary for resident-side data.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| block_lot_no | string | Official address identifier |
-| ownership_type | enum | owner, tenant |
-| move_in_date | date | |
-| status | enum | active, inactive |
-
-### vehicles
-
-Registered vehicles per household, tied to RFID/decal issuance.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| household_id | bigint | FK → households |
-| plate_number | string | |
-| make_model | string | |
-| rfid_tag_no | string (nullable) | Issued after approval |
-| decal_no | string (nullable) | Issued after approval |
-| status | enum | pending, approved, rejected, expired |
-| approved_at | timestamp | |
-
-### pets
-
-Household pet registry with vaccination compliance.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| household_id | bigint | FK → households |
-| name | string | |
-| species_breed | string | |
-| photo_path | string | Local storage path |
-| vaccination_record_path | string | Local storage path (PDF/image) |
-| vaccination_expiry | date | Used for renewal reminders |
-
-### facilities
-
-Bookable amenities (clubhouse, courts, halls).
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| name | string | |
-| description | text | |
-| capacity | integer | |
-| hourly_rate | decimal | |
-| security_deposit | decimal | |
-| usage_rules | text | Displayed at booking time |
-| is_active | boolean | |
-
-### facility_reservations
-
-Bookings against a facility, with double-booking prevention enforced at the DB and application layer.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| facility_id | bigint | FK → facilities |
-| household_id | bigint | FK → households |
-| date | date | |
-| start_time / end_time | time | Composite-indexed with facility_id + date; unique constraint window prevents overlap |
-| status | enum | pending, approved, rejected, cancelled, completed |
-| fee_amount / deposit_amount | decimal | |
-| payment_reference | string (nullable) | Manual transaction reference for v1 |
-| receipt_upload_path | string (nullable) | Uploaded proof of payment |
-| created_at / updated_at | timestamp | |
-
-### gate_passes
-
-Visitor and delivery pre-registration for guardhouse verification.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| household_id | bigint | FK → households (requestor) |
-| type | enum | visitor, delivery |
-| visitor_name | string | |
-| vehicle_plate | string (nullable) | |
-| valid_date | date | |
-| access_code | string | QR payload / 6-digit PIN, unique per pass |
-| status | enum | pending, approved, used, expired, revoked |
-| verified_by | bigint (nullable) | FK → users (guard who scanned it) |
-| verified_at | timestamp | |
-
-### documents
-
-Centralized repository for bylaws, master deeds, meeting minutes, and audits.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| title | string | |
-| category | string | bylaws, minutes, financial_audit, advisory, other |
-| file_path | string | Local storage path |
-| visibility | enum | public, private |
-| version | integer | Incremented on re-upload |
-| uploaded_by | bigint | FK → users |
-| created_at | timestamp | |
-
-### incident_reports
-
-Rule-infraction and violation reports with an admin case-tracking workflow.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| reporter_id | bigint | FK → users |
-| category | string | parking, noise, property, other |
-| description | text | |
-| location | string | Free-text or lot/block reference |
-| photo_paths | json | Array of local storage paths |
-| status | enum | submitted, under_review, resolved, dismissed |
-| assigned_to | bigint (nullable) | FK → users (admin staff) |
-| resolution_notes | text (nullable) | |
-
-### vendors
-
-Directory of approved community service providers.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| name | string | |
-| service_type | string | landscaping, plumbing, security, etc. |
-| contact_info | string | |
-| status | enum | pending, approved, blacklisted |
-| performance_rating | decimal (nullable) | Rolling average from logged reviews |
-
-### vendor_contracts
-
-RFP/bidding and contract lifecycle tracking.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| vendor_id | bigint | FK → vendors |
-| project_name | string | |
-| contract_value | decimal | |
-| start_date / end_date | date | |
-| renewal_reminder_date | date | |
-| status | enum | draft, active, renewal_due, renewed, terminated |
-| approved_by | bigint (nullable) | FK → users (Board Member) |
-
-### notifications_log
-
-Immutable record of every outbound SMS/email/in-app alert, keyed for idempotency.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| user_id | bigint | FK → users |
-| channel | enum | sms, email, in_app |
-| related_type / related_id | string / bigint | Polymorphic link to the triggering record (reservation, gate pass, incident, etc.) |
-| message | text | |
-| semaphore_message_id | string (nullable) | Returned by Semaphore for delivery tracking |
-| status | enum | queued, sent, failed |
-| sent_at | timestamp | |
-
-### audit_logs
-
-Immutable trail of every approval, rejection, and status change across modules.
-
-| Field | Type | Description |
-|---|---|---|
-| id | bigint | Primary key |
-| user_id | bigint | FK → users (actor) |
-| action | string | e.g. reservation.approved, gate_pass.revoked |
-| subject_type / subject_id | string / bigint | Polymorphic link to the affected record |
-| before_state / after_state | json | Snapshot for accountability |
-| ip_address | string | |
-| created_at | timestamp | |
+### Component & View Naming Guidelines (MANDATORY)
+1. **Route View Pages (`resources/views/`):** When creating a view page, it MUST ALWAYS be named `index.blade.php` inside its feature directory (e.g. `resources/views/features/users/index.blade.php`, `resources/views/public/about/index.blade.php`).
+2. **Main Feature View (`resources/components/features/<feature>/`):** The primary view component MUST ALWAYS be named `[feature]-view.blade.php` (e.g. `user-view.blade.php`, `role-view.blade.php`, `audit-view.blade.php`). Invocation: `<x-features.<feature>.<feature>-view />`.
+3. **Feature Tables:** Dedicated table components MUST ALWAYS be named `[feature]-table.blade.php` (e.g. `user-table.blade.php`, `role-table.blade.php`, `audit-table.blade.php`). Invocation: `<x-features.<feature>.<feature>-table />`.
+4. **Feature Modals:** Modals belonging to a feature MUST ALWAYS follow `[operation]-[feature]-modal.blade.php` (e.g. `create-user-modal.blade.php`, `edit-user-modal.blade.php`, `reset-password-user-modal.blade.php`). Invocation: `<x-features.<feature>.<operation>-<feature>-modal />`.
+5. **Other Sub-elements:** Subcomponents follow the same uniform convention: `[feature]-[part].blade.php` or `[operation]-[feature]-[part].blade.php`.
+6. **Atomic UI Reuse:** All buttons, inputs, selects, and dialogs must utilize `<x-ui.*>` primitives to guarantee visual consistency.
+7. **Data-Attribute Scripting:** Client scripts bind exclusively via `data-*` attributes (`data-modal-target`, `data-action`, `data-accordion-trigger`). Never use CSS utility classes for DOM selectors.
+8. **Reactive Auto-Submitting:** Filter and search inputs automatically trigger instant asynchronous submissions without manual "Apply" or "Filter" buttons.
 
 ---
 
-## Route Design (Web & AJAX)
+## 5. Core Data Models & Database Architecture
 
-The application is built exclusively as a server-rendered web platform with Blade templates, custom CSS, and jQuery. All endpoints are defined in `routes/web.php`, protected by standard Laravel session authentication and CSRF validation, and segmented by role-based middleware.
+Every domain entity is backed by an Eloquent model, strict foreign keys, and dedicated database seeders in `database/seeders/`.
 
-### Web & AJAX Routes (Session Auth & CSRF Protected)
+### 5.1 Identity, Access & Telemetry
 
-| Method | Route | Purpose |
-|---|---|---|
-| GET | `/`, `/advisories`, `/amenities/guidelines` | Public landing, advisories, rental guidelines |
-| GET/POST | `/gate-pass/request` | Public visitor gate pass request form |
-| GET/POST | `/register`, `/login`, `/logout` | Resident/staff authentication & session lifecycle |
-| GET | `/dashboard` | Role-aware dashboard (resident/admin/board/guard) |
-| GET/POST | `/bookings`, `/bookings/{facility}` | Booking calendar view & AJAX reservation submission |
-| GET | `/bookings/check-availability` | AJAX endpoint returning unavailable slots for a date |
-| GET/POST | `/gate-passes` | Resident gate pass management & pass generation |
-| GET/POST | `/vehicles`, `/pets` | Household vehicle & pet registration |
-| GET/POST | `/incidents` | Incident/violation reporting & photo uploads |
-| GET | `/documents`, `/documents/{id}/download`| Document repository (signed temporary download URLs) |
-| GET/PATCH | `/admin/applications/{id}` | Staff review & approval workflow |
-| GET/PATCH | `/admin/incidents/{id}` | Staff case tracking & resolution notes |
-| GET | `/board/reports`, `/board/contracts` | Board reporting views (Chart.js) & contract approvals |
-| POST | `/guard/verify` | Guard kiosk QR/PIN lookup and check-in |
+```
+[ users ] ──1:N── [ audit_logs ]
+    │
+    └──N:M── [ permission_role ] ──N:M── [ permissions ]
+    │
+    └──1:N── [ roles ]
+```
 
----
+* **`users`**: Base credentials, names, mobile numbers, roles, and status (`active`, `suspended`, `pending_verification`).
+* **`roles`**: System role definitions (`admin`, `staff`, `resident`, `guard`, or custom).
+* **`permissions`**: Granular system capabilities scoped by module (`users.create`, `roles.view`, `finance.manage`).
+* **`audit_logs`**: Immutable audit records storing `user_id`, `module`, `action`, `description`, `old_values` (JSON), `new_values` (JSON), `ip_address`, and `user_agent`.
 
-## Business Logic & Security
+### 5.2 Community & Household Domains
+* **`households`**: Residential lot/block units representing the tenant boundary.
+* **`vehicles`**: Household vehicle registry, plate numbers, and RFID/decal tracking.
+* **`pets`**: Pet registry with vaccination tracking and renewal reminders.
 
-### Role-Based Access Control
-
-- Every route group protected by Spatie role/permission middleware; authorization double-checked in Policies at the model level (defense in depth)
-- A single login system serves all roles — the dashboard and navigation render conditionally based on the user's role(s)
-- Guard kiosk sessions use a restricted "kiosk" permission set: verification and check-in only, no access to resident PII beyond what's needed to confirm a pass
-
-### Household / Data Isolation
-
-- Resident-side queries are always scoped to the authenticated user's `household_id` via a global Eloquent scope
-- Private documents and violation evidence are served through temporary signed URLs, never a public, guessable path
-
-### Workflow State Machines
-
-- **Facility Reservation:** pending → approved / rejected → completed / cancelled
-- **Gate Pass:** pending → approved → used / expired / revoked
-- **Vehicle / Sticker Application:** pending → approved / rejected → expired (renewal reminder before expiry)
-- **Incident Report:** submitted → under_review → resolved / dismissed
-- **Vendor Contract:** draft → active → renewal_due → renewed / terminated
-
-All transitions are validated server-side inside dedicated Service classes (e.g. `BookingService`, `GatePassService`) — never mutated directly from a controller — so business rules stay in one place per module.
-
-### Double-Booking Prevention
-
-- A composite DB index on `(facility_id, date, start_time, end_time)` plus a row-level lock during the reservation transaction prevents two residents from booking overlapping slots, even under concurrent requests
-- The client-side booking calendar uses jQuery AJAX to dynamically fetch and display reserved slots upon date selection, giving immediate feedback and disabling conflicting time slots before submission
-
-### Automated SMS Notifications (Semaphore)
-
-SMS is a first-class channel in this architecture, not a limitation — the Notification Service dispatches a queued job to the Semaphore API for every key event:
-
-- Facility reservation approved / rejected, with date & time reminder 24 hours before
-- Gate pass approved and ready to present at the guardhouse
-- Vehicle sticker / clearance application approved and ready for pickup
-- Incident report status change (received, under review, resolved)
-- Vaccination or vehicle sticker renewal reminders
-
-Each dispatch is queued (never sent inline during the request) and logged to `notifications_log` with the Semaphore message ID, so delivery status can be reconciled and duplicate sends avoided (idempotency check against the log before dispatch).
-
-### Financial Safety (v1, manual-verification model)
-
-- Reservation fees and deposits are recorded with a `payment_reference` and an uploaded receipt; a reservation cannot move to `approved` without both fields present
-- Only `admin_staff` or `board_member` roles can mark a payment as verified; every verification is written to `audit_logs`
-
-### Audit Trail
-
-Every approval, rejection, and status change across all modules writes an immutable record to `audit_logs`, capturing the actor, the before/after state, and a timestamp — this is what makes board-level financial and operational reports trustworthy.
+### 5.3 Amenity & Operations Domains
+* **`facilities`**: Amenity listings (clubhouse, basketball court, pavilion) with hourly rates and rules.
+* **`facility_reservations`**: Amenity bookings with composite indexes `(facility_id, date, start_time, end_time)` and row-level locking to prevent double-booking.
+* **`gate_passes`**: Visitor pre-authorizations with 6-digit access PINs and QR codes verified at guard kiosks.
+* **`documents`**: Document repository for bylaws, financial audits, and permits with signed URL downloads.
+* **`incident_reports`**: Community violations and incident cases with photo attachments and admin resolution notes.
+* **`vendors` & `vendor_contracts`**: Approved vendor directory and maintenance contract lifecycles.
+* **`notifications_log`**: Outbound SMS/email notification audit log for idempotency and delivery tracking.
 
 ---
 
-## Client-Side Interactivity & Asynchronous Layer
+## 6. Development Conventions & Quality Standards
 
-Client-side dynamic behaviors and asynchronous updates are managed using modular jQuery scripts and AJAX endpoints:
-
-- **Dynamic Availability Lookups:** Asynchronous AJAX requests fetch real-time facility reservation availability as users select dates, updating slot selectors instantly.
-- **Asynchronous Form Submissions & Modals:** Application dialogs, quick status toggles, and multi-step forms submit via jQuery AJAX with inline validation and flash feedback, avoiding disruptive full-page reloads.
-- **Console Polling & Refresh:** Staff and guard console views feature lightweight jQuery periodic polling (or manual refresh triggers) against JSON status endpoints to display new incoming passes and reports.
-- *(Optional / Future Expansion: WebSocket broadcasting via Laravel Echo and Pusher/Soketi can be enabled if real-time push subscriptions are required at scale).*
-
----
-
-## Performance Considerations
-
-- Eager-loading (Eloquent `with()`) on all list views to avoid N+1 queries across household/reservation/document relations
-- Composite indexes on high-traffic lookup columns: `facility_reservations(facility_id, date)`, `gate_passes(access_code)`, `incident_reports(status)`
-- Query result caching (Laravel Cache, file/database driver for v1) for public advisories and the document listing, invalidated on write
-- All admin/board listing views paginated server-side
-- Uploaded images resized/optimized on ingestion (Intervention Image) before being written to disk
-- Heavy operations — PDF generation, SMS batches, report exports — always run as queued jobs, never inline in a request
-
----
-
-## Deployment Strategy — Recommendation
-
-Because this architecture utilizes background queue workers and scheduled tasks, a VPS or cloud hosting environment is recommended to ensure persistent daemon processes.
-
-**Recommended:** A single low-cost VPS (e.g. DigitalOcean or Vultr, ~1–2 vCPU / 2GB RAM droplet, or a Hostinger VPS plan if a PH-billed provider is preferred) running Ubuntu 22.04.
-
-- Web/App: Nginx / Apache + PHP-FPM (PHP 8.2+) serving Laravel 12
-- Database: MySQL 8 on the same VPS for v1 (can move to a managed MySQL instance later with zero code changes)
-- Process management: Supervisor keeps the queue worker (`php artisan queue:work`) running and auto-restarting
-- Scheduled tasks: Laravel Scheduler wired to a single system cron entry (`* * * * * php artisan schedule:run`) for renewal and booking reminders
-- SSL: Let's Encrypt (Certbot), auto-renewing
-- Backups: Nightly `mysqldump` + storage folder archive, pushed off-site (e.g. to a low-cost object storage bucket) on a cron schedule
-- Environments: separate `.env` configs for local, staging, and production; migrations run via `php artisan migrate --force` on deploy
-
-If budget or ops experience is a constraint, a managed platform like Cloudways or Laravel Forge on top of the same VPS removes most of the manual server setup while keeping the same architecture.
-
----
-
-## Future Expansion
-
-Once the fully-developed web portal is live, the architecture is intentionally built with clean service-layer separation and polymorphic notifications so the following can be added smoothly:
-
-- **Online Payment Gateway:** GCash / Maya / PayMongo integration to automate reservation fees and monthly HOA dues collection, replacing the manual receipt-upload flow
-- **Automated Dues Billing:** Recurring monthly invoicing per household with SMS payment reminders and overdue escalation
-- **Gate Hardware Integration:** RFID reader / automated barrier integration at the guardhouse, and optional license-plate recognition (LPR) for vehicle logging
-- **Visitor Self-Check-In Kiosk:** A dedicated tablet/kiosk UI with a QR scanner for walk-up visitor verification
-- **AI-Assisted Analytics:** Incident auto-categorization and a Board-facing analytics suite — dues collection trends, facility utilization, incident hotspots
-- **E-Signature Integration:** Digital signing for vendor contracts and resident applications (e.g. DocuSign-style flow)
-- **Web Push Notifications:** Browser-based Web Push as an additional notification channel alongside SMS and email
-- **Government e-Services Integration:** Cross-verification with barangay clearance / local government records
-- **Multi-HOA / Multi-Tenant SaaS:** Generalizing the architecture (multi-property tenant isolation) to offer the same portal as a subscription product to other homeowners' associations
+1. **Database Schema Maintenance:**
+   - In active development, origin migrations are modified directly. Alter migrations (`add_column_*`) are prohibited.
+   - Run `php artisan migrate:fresh --seed` to rebuild and reseed schema modifications.
+   - Every entity must provide a seeder in `database/seeders/` populated with realistic Philippine HOA data.
+2. **Automated Testing Protocols:**
+   - Tested via **Pest** with 1:1 namespace mirroring:
+     - `tests/Feature/Api/<ControllerName>Test.php`
+     - `tests/Feature/Web/<ControllerName>Test.php`
+     - `tests/Unit/Services/<ServiceName>Test.php`
+   - All feature and API mutations require passing tests before concluding tasks.
+3. **Code Style Formatting:**
+   - All PHP code must adhere to project standards verified via `vendor/bin/pint --dirty --format agent`.

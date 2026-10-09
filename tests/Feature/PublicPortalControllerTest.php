@@ -7,7 +7,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.landing'));
 
         $response->assertOk()
-            ->assertViewIs('public.landing')
+            ->assertViewIs('public.home.index')
             ->assertSee('Bagong Nayon 1')
             ->assertSee('Homeowners Association')
             ->assertSee('Mabuhay, kapitbahay!')
@@ -20,7 +20,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.about'));
 
         $response->assertOk()
-            ->assertViewIs('public.about')
+            ->assertViewIs('public.about.index')
             ->assertSee('Four decades of building a community in Bagong Nayon 1')
             ->assertSee('How our community began')
             ->assertSee('Our Mission')
@@ -32,7 +32,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.advisories'));
 
         $response->assertOk()
-            ->assertViewIs('public.advisories')
+            ->assertViewIs('public.advisories.index')
             ->assertSee('Official community', false)
             ->assertSee('announcements and notices', false)
             ->assertSee('Search advisories by keyword')
@@ -46,7 +46,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.amenities'));
 
         $response->assertOk()
-            ->assertViewIs('public.amenities')
+            ->assertViewIs('public.amenities.index')
             ->assertSee('Community facilities open to', false)
             ->assertSee('residents and their guests', false)
             ->assertSee('Our facilities', false)
@@ -63,7 +63,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.guest-gate-pass'));
 
         $response->assertOk()
-            ->assertViewIs('public.guest-gate-pass')
+            ->assertViewIs('public.gate-pass.index')
             ->assertSee('A digital pass for every visitor', false)
             ->assertSee('Purpose of the gate pass system', false)
             ->assertSee('SAMPLE DIGITAL PASS', false)
@@ -78,7 +78,7 @@ describe('PublicPortalController', function () {
         $response = get(route('public.contact'));
 
         $response->assertOk()
-            ->assertViewIs('public.contact')
+            ->assertViewIs('public.contact.index')
             ->assertSee('CONTACT US')
             ->assertSee('Reach the HOA office, the', false)
             ->assertSee('Office address')

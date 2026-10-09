@@ -14,6 +14,6 @@ class DashboardController extends Controller
      */
     public function index(): View
     {
-        return view('dashboard.index');
+        return view('features.dashboard.index');
     }
 }

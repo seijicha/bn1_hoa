@@ -45,7 +45,7 @@ describe('AdminAuthController', function () {
         $response = get(route('admin.login'));
 
         $response->assertOk()
-            ->assertViewIs('admin.auth.login')
+            ->assertViewIs('features.auth.login.index')
             ->assertSee('Welcome!')
             ->assertSee('Username or Official Email')
             ->assertSee('Password')
@@ -146,7 +146,7 @@ describe('AdminAuthController', function () {
         $response = actingAs($this->admin)->get(route('admin.dashboard'));
 
         $response->assertOk()
-            ->assertViewIs('dashboard.index');
+            ->assertViewIs('features.dashboard.index');
     });
 
     it('logs out the admin user and redirects to admin login', function () {

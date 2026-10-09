@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
@@ -62,4 +63,12 @@ Route::middleware('admin')->group(function () {
     Route::get('/roles', [RoleController::class, 'index'])
         ->middleware('permission:administration.roles')
         ->name('admin.roles.index');
+
+    // System Audit Trail View Page (RBAC: administration.audit)
+    Route::get('/audit', [AuditLogController::class, 'index'])
+        ->middleware('permission:administration.audit')
+        ->name('admin.audit.index');
+    Route::get('/audit/{auditLog}', [AuditLogController::class, 'show'])
+        ->middleware('permission:administration.audit')
+        ->name('admin.audit.show');
 });

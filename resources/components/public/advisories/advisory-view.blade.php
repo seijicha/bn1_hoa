@@ -161,6 +161,6 @@
         </div>
 
         <!-- Full Announcement Modal Component -->
-        <x-public.advisories.advisory-modal />
+        <x-public.advisories.view-advisory-modal />
     </div>
 </div>

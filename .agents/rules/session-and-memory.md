@@ -2,7 +2,7 @@
 
 ## Start of Session / First Turn
 
-- **Read Architecture & Project Status First:** If you are new to the session or workspace, you MUST read `docs/architecture/architecture.md` and `docs/project-status/project-status.md` before performing tasks.
+- **Read Architecture First:** If you are new to the session or workspace, you MUST read `docs/architecture/architecture.md` before performing tasks.
 - **Review Related Memory:** Per prompt, check `docs/memory/` for recent session summaries or relevant active logs (`MM-DD-YY-SEQUENCE.md`) to maintain continuous context.
 
 ## Per-Prompt Memory Logging (MANDATORY)

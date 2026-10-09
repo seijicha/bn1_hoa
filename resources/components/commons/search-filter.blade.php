@@ -11,20 +11,22 @@
     'countId' => null,
     'filterGroupId' => null,
     'categories' => [],
+    'formId' => null,
 ])
 
 @php
     $resolvedAction = $action ?? url()->current();
-    $cleanResetUrl = $resetUrl ?? (request()->has('per_page') ? request()->fullUrlWithQuery([$searchName => null, 'role' => null, 'status' => null, 'type' => null, 'category' => null, 'page' => 1]) : $resolvedAction);
+    $cleanResetUrl = $resetUrl ?? (request()->has('per_page') ? request()->fullUrlWithQuery([$searchName => null, 'role' => null, 'status' => null, 'type' => null, 'category' => null, 'module' => null, 'action' => null, 'date_from' => null, 'date_to' => null, 'page' => 1]) : $resolvedAction);
     $resolvedSearchValue = $searchValue ?? request($searchName);
     $hasCategories = !empty($categories);
 @endphp
 
-<x-ui.card {{ $attributes->merge(['class' => ($hasCategories ? 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 mb-10 sm:mb-12 shadow-sm' : 'p-4 sm:p-5 shadow-xs overflow-visible')]) }} data-search-filter-card>
+<x-ui.card {{ $attributes->merge(['class' => ($hasCategories ? 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 mb-10 sm:mb-12 shadow-sm' : 'p-2 sm:p-2.5 shadow-xs overflow-visible')]) }} data-search-filter-card>
     <form
+        @if($formId) id="{{ $formId }}" @endif
         method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
         action="{{ $resolvedAction }}"
-        class="{{ $hasCategories ? 'space-y-5 m-0' : 'flex flex-col md:flex-row items-center gap-3 m-0' }}"
+        class="{{ $hasCategories ? 'space-y-5 m-0' : 'flex flex-col md:flex-row items-center gap-2.5 sm:gap-3 m-0' }}"
         data-search-filter-form
         @if($autoSubmit) data-auto-submit="true" @endif
     >

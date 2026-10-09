@@ -19,12 +19,16 @@ $(document).ready(function() {
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {
         e.stopPropagation();
-        $('[data-nav-links], #publicNavLinks').toggleClass('hidden flex');
+        const $drawer = $('[data-nav-links], #publicNavLinks');
+        const isHidden = $drawer.hasClass('hidden');
+        $drawer.toggleClass('hidden');
+        $(this).attr('aria-expanded', isHidden ? 'true' : 'false');
     });
 
     $(document).on('click', function(e) {
         if (!$(e.target).closest('[data-nav-links], #publicNavLinks, [data-nav-toggle], #publicNavToggle').length) {
-            $('[data-nav-links], #publicNavLinks').addClass('hidden').removeClass('flex');
+            $('[data-nav-links], #publicNavLinks').addClass('hidden');
+            $('[data-nav-toggle], #publicNavToggle').attr('aria-expanded', 'false');
         }
     });
 
@@ -78,17 +82,26 @@ $(document).ready(function() {
         $('.flash-alert').fadeOut(400);
     }, 5000);
 
-    // Automatic filter application on dropdown modification & debounced search input
+    // Automatic filter application on dropdown & date modification & debounced search input
     let searchFilterDebounce;
-    $(document).on('change', 'form[data-auto-submit="true"] select', function() {
-        $(this).closest('form').submit();
+
+    function submitFilterForm(el) {
+        const formId = $(el).attr('form');
+        const $form = formId ? $('#' + formId) : $(el).closest('form');
+        if ($form.length) {
+            $form.submit();
+        }
+    }
+
+    $(document).on('change', 'form[data-auto-submit="true"] select, form[data-auto-submit="true"] input[type="date"], select[form], input[type="date"][form], [data-date-input]', function() {
+        submitFilterForm(this);
     });
 
-    $(document).on('input', 'form[data-auto-submit="true"] input[type="text"], form[data-auto-submit="true"] input[name="q"], form[data-auto-submit="true"] [data-search-input] input', function() {
+    $(document).on('input', 'form[data-auto-submit="true"] input[type="text"], form[data-auto-submit="true"] input[name="q"], form[data-auto-submit="true"] [data-search-input] input, input[form][data-search-input]', function() {
         clearTimeout(searchFilterDebounce);
-        const $form = $(this).closest('form');
+        const el = this;
         searchFilterDebounce = setTimeout(function() {
-            $form.submit();
+            submitFilterForm(el);
         }, 400);
     });
 });

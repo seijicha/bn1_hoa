@@ -55,13 +55,13 @@ describe('AdminDashboardController', function () {
         $response = actingAs($this->admin)->get(route('admin.dashboard'));
 
         $response->assertOk()
-            ->assertViewIs('dashboard.index');
+            ->assertViewIs('features.dashboard.index');
     });
 
     it('allows staff members to access the dashboard', function () {
         $response = actingAs($this->staff)->get(route('admin.dashboard'));
 
         $response->assertOk()
-            ->assertViewIs('dashboard.index');
+            ->assertViewIs('features.dashboard.index');
     });
 });

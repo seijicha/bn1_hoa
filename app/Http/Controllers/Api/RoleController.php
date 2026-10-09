@@ -12,6 +12,7 @@ use App\Http\Requests\Api\Role\UpdateRoleRequest;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class RoleController extends Controller
             ]);
         }
 
-        return view('admin.roles.index', [
+        return view('features.roles.index', [
             'roles' => $roles,
             'activeRole' => $activeRole,
             'permissions' => $groupedPermissions,
@@ -70,6 +71,19 @@ class RoleController extends Controller
         if ($request->filled('permissions')) {
             $role->permissions()->sync($request->validated('permissions'));
         }
+
+        AuditLogger::log(
+            action: 'role.create',
+            description: "Created new security role '{$role->display_name}'.",
+            module: 'Administration',
+            auditable: $role,
+            newValues: [
+                'name' => $role->name,
+                'display_name' => $role->display_name,
+                'description' => $role->description,
+                'permissions_count' => count($request->validated('permissions', [])),
+            ],
+        );
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -106,11 +120,24 @@ class RoleController extends Controller
      */
     public function update(UpdateRoleRequest $request, Role $role): RedirectResponse|JsonResponse
     {
+        $oldValues = $role->only(['name', 'display_name', 'description']);
+
         $role->update([
             'name' => $request->validated('name'),
             'display_name' => $request->validated('display_name'),
             'description' => $request->validated('description'),
         ]);
+
+        $newValues = $role->only(['name', 'display_name', 'description']);
+
+        AuditLogger::log(
+            action: 'role.update',
+            description: "Updated security role '{$role->display_name}'.",
+            module: 'Administration',
+            auditable: $role,
+            oldValues: $oldValues,
+            newValues: $newValues,
+        );
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -145,8 +172,18 @@ class RoleController extends Controller
         }
 
         $roleName = $role->display_name;
+        $oldValues = $role->only(['id', 'name', 'display_name', 'description']);
+
         $role->permissions()->detach();
         $role->delete();
+
+        AuditLogger::log(
+            action: 'role.delete',
+            description: "Permanently removed security role '{$roleName}'.",
+            module: 'Administration',
+            auditable: null,
+            oldValues: $oldValues,
+        );
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -165,8 +202,19 @@ class RoleController extends Controller
      */
     public function syncPermissions(SyncRolePermissionsRequest $request, Role $role): RedirectResponse|JsonResponse
     {
+        $previousPermissions = $role->permissions()->pluck('name')->all();
         $permissionIds = $request->validated('permissions', []);
         $role->permissions()->sync($permissionIds);
+        $updatedPermissions = $role->permissions()->pluck('name')->all();
+
+        AuditLogger::log(
+            action: 'role.permissions_sync',
+            description: "Synchronized permissions for role '{$role->display_name}' (".count($updatedPermissions).' permissions assigned).',
+            module: 'Administration',
+            auditable: $role,
+            oldValues: ['permissions' => $previousPermissions],
+            newValues: ['permissions' => $updatedPermissions],
+        );
 
         if ($request->wantsJson()) {
             return response()->json([
@@ -192,6 +240,19 @@ class RoleController extends Controller
             'module' => $request->validated('module'),
             'description' => $request->validated('description'),
         ]);
+
+        AuditLogger::log(
+            action: 'permission.create',
+            description: "Created new system permission '{$permission->display_name}' ({$permission->name}) in '{$permission->module}' module.",
+            module: 'Administration',
+            auditable: $permission,
+            newValues: [
+                'name' => $permission->name,
+                'display_name' => $permission->display_name,
+                'module' => $permission->module,
+                'description' => $permission->description,
+            ],
+        );
 
         if ($request->wantsJson()) {
             return response()->json([

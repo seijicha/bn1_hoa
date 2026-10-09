@@ -42,27 +42,24 @@ The application follows a **Next.js App Router-style component architecture**:
 
 3. **Feature Page Components & Modals (`resources/components/features/<feature-name>/`):**
    - Each feature encapsulates:
-     - **Whole Page Component(s):** The full view/experience for that feature or role (e.g., `admin-dashboard.blade.php`, `staff-dashboard.blade.php`, `resident-dashboard.blade.php`, `user-management.blade.php`).
-     - **Modals:** Any dedicated dialogs/modals belonging to that feature (e.g. `payment-modal.blade.php`, `create-user-modal.blade.php`).
-   - Invocation syntax: `<x-features.dashboard.admin-dashboard />`, `<x-features.dashboard.payment-modal />`.
+     - **Main View Component:** Must ALWAYS be named `[feature]-view.blade.php` (e.g., `user-view.blade.php`, `role-view.blade.php`, `audit-view.blade.php`). Invocation syntax: `<x-features.<feature>.<feature>-view />`.
+     - **Table Component:** When creating a dedicated table component, it must ALWAYS be named `[feature]-table.blade.php` (e.g., `user-table.blade.php`, `role-table.blade.php`, `audit-table.blade.php`). Invocation syntax: `<x-features.<feature>.<feature>-table />`.
+     - **Modals:** Any dedicated dialogs/modals belonging to that feature must ALWAYS follow the naming pattern `[operation]-[feature]-modal.blade.php` (e.g., `create-user-modal.blade.php`, `edit-user-modal.blade.php`, `reset-password-user-modal.blade.php`, `create-role-modal.blade.php`). Invocation syntax: `<x-features.<feature>.<operation>-<feature>-modal />`.
+     - **Other Subcomponents:** Follow the same consistent pattern: `[feature]-[part].blade.php` or `[operation]-[feature]-[part].blade.php`.
 
-4. **Views / Route Entrypoints (`resources/views/<feature-name>/`):**
+4. **Views / Route Entrypoints (`resources/views/features/<feature>/index.blade.php` or `resources/views/public/<feature>/index.blade.php`):**
+   - When creating a view page, it MUST ALWAYS be named `index.blade.php` inside its dedicated feature folder (e.g., `resources/views/features/users/index.blade.php`, `resources/views/features/roles/index.blade.php`, `resources/views/features/audit/index.blade.php`, `resources/views/public/about/index.blade.php`).
    - Thin route wrappers (equivalent to Next.js `page.tsx`).
-   - Responsible only for layout extension (`@extends`), page title/meta (`@section('title')`), and invoking the corresponding whole page feature component (with role conditionals where applicable).
-   - Example (`resources/views/dashboard/index.blade.php`):
+   - Responsible only for layout extension (`@extends`), page title/meta (`@section('title')`, `@section('page_title')`), and invoking the corresponding whole page feature view component `<x-features.<feature>.<feature>-view />` (with role conditionals where applicable).
+   - Example (`resources/views/features/users/index.blade.php`):
      ```blade
-     @extends(auth()->user()?->role === \App\Models\User::ROLE_RESIDENT ? 'layouts.app' : 'layouts.admin')
+     @extends('layouts.admin')
 
-     @section('title', 'Dashboard — Bagong Nayon 1 HOA')
+     @section('title', 'User Management — Admin Console')
+     @section('page_title', 'User Management')
 
      @section('content')
-         @if(auth()->user()?->role === \App\Models\User::ROLE_ADMIN)
-             <x-features.dashboard.admin-dashboard />
-         @elseif(auth()->user()?->role === \App\Models\User::ROLE_STAFF)
-             <x-features.dashboard.staff-dashboard />
-         @else
-             <x-features.dashboard.resident-dashboard />
-         @endif
+         <x-features.users.user-view :users="$users" :metrics="$metrics" :roles="$roles ?? null" />
      @endsection
      ```
 

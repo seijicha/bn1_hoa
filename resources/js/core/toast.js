@@ -1,22 +1,27 @@
 /**
- * Modern Dynamic Toast Notification System
+ * Dynamic Toast Notification System — Laravel Notify UI Compatible
  * Barangay Bagong Nayon 1 HOA Service Portal
  */
 
 export const Toast = {
     /**
-     * Get or create toast container in the DOM
+     * Get or create toast container in the DOM matching Laravel Notify's layout
      */
     getContainer() {
-        let $container = $('[data-toast-container]');
+        let $container = $('[data-notify-container]');
         if (!$container.length) {
-            $container = $('<div class="toast-container fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" data-toast-container></div>').appendTo('body');
+            const $wrapper = $(`
+                <div class="fixed inset-0 flex items-end px-4 py-6 pointer-events-none sm:p-6 sm:items-start z-50" aria-live="assertive">
+                    <div class="w-full flex flex-col items-center space-y-4 sm:items-end" data-notify-container></div>
+                </div>
+            `).appendTo('body');
+            $container = $wrapper.find('[data-notify-container]');
         }
         return $container;
     },
 
     /**
-     * Display a toast notification
+     * Display a Laravel Notify styled toast notification
      *
      * @param {Object} options - { type, title, message, duration }
      */
@@ -30,66 +35,52 @@ export const Toast = {
         const $container = this.getContainer();
 
         const $toast = $(`
-            <div class="pointer-events-auto w-full max-w-sm overflow-hidden rounded-xl border bg-white shadow-lg transition-all duration-300 transform -translate-y-2 opacity-0 ${config.border}" role="alert" data-toast data-toast-type="${type}">
-                <div class="p-3.5 flex items-start gap-3">
-                    <div class="shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${config.iconBg}">
-                        ${config.svg}
+            <div class="max-w-sm w-full bg-white shadow-lg rounded-lg pointer-events-auto border-l-4 ${config.border} overflow-hidden transform transition-all duration-300 -translate-y-2 opacity-0" role="alert" data-notify-toast>
+                <div class="p-4">
+                    <div class="flex items-start">
+                        <div class="shrink-0 ${config.iconColor}">
+                            ${config.svg}
+                        </div>
+                        <div class="ms-3 w-0 flex-1">
+                            <p class="text-sm font-medium text-gray-900 m-0">${title}</p>
+                            ${message ? `<p class="mt-1 text-sm text-gray-500 m-0 leading-snug">${message}</p>` : ''}
+                        </div>
+                        <div class="ms-4 flex shrink-0">
+                            <button type="button" class="bg-white rounded-md inline-flex text-gray-400 hover:text-gray-500 focus:outline-none cursor-pointer border-0 p-0" data-notify-close aria-label="Close notification">
+                                <svg class="size-4" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
-                    <div class="flex-1 min-w-0 pt-0.5">
-                        <p class="text-xs font-bold text-slate-900 tracking-tight leading-tight m-0">${title}</p>
-                        <p class="text-xs text-slate-600 leading-relaxed mt-0.5 mb-0">${message}</p>
-                    </div>
-                    <button type="button" class="shrink-0 text-slate-400 hover:text-slate-600 p-1 rounded-md transition duration-150 border-0 bg-transparent cursor-pointer" data-toast-close aria-label="Close">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-                    </button>
                 </div>
-                ${duration > 0 ? `
-                    <div class="h-0.5 w-full bg-slate-100 overflow-hidden">
-                        <div class="h-full ${config.progress} transition-all" data-toast-progress style="width: 100%;"></div>
-                    </div>
-                ` : ''}
             </div>
         `);
 
         $container.append($toast);
 
-        // Entrance animation
+        // Animate entrance
         requestAnimationFrame(() => {
             $toast.removeClass('-translate-y-2 opacity-0').addClass('translate-y-0 opacity-100');
         });
 
-        // Close button click
-        $toast.find('[data-toast-close]').on('click', () => {
+        // Close button
+        $toast.find('[data-notify-close]').on('click', () => {
             this.dismiss($toast);
         });
 
-        // Progress countdown and auto-dismiss
+        // Auto dismiss
         if (duration > 0) {
-            const $progress = $toast.find('[data-toast-progress]');
-            $progress.css({
-                transition: `width ${duration}ms linear`,
-                width: '0%'
-            });
-
             const timer = setTimeout(() => {
                 this.dismiss($toast);
             }, duration);
 
             $toast.data('toast-timer', timer);
 
-            // Pause on hover
             $toast.on('mouseenter', () => {
                 clearTimeout($toast.data('toast-timer'));
-                const currentWidth = $progress.width();
-                $progress.stop().css('width', currentWidth + 'px');
             }).on('mouseleave', () => {
-                const remainingRatio = $progress.width() / $toast.width();
-                const remainingTime = Math.max(duration * remainingRatio, 1000);
-                $progress.css({
-                    transition: `width ${remainingTime}ms linear`,
-                    width: '0%'
-                });
-                $toast.data('toast-timer', setTimeout(() => this.dismiss($toast), remainingTime));
+                $toast.data('toast-timer', setTimeout(() => this.dismiss($toast), 1500));
             });
         }
 
@@ -110,14 +101,14 @@ export const Toast = {
     },
 
     error(message, title = 'Error', duration = 5000) {
-        return this.show({ type: 'danger', title, message, duration });
+        return this.show({ type: 'error', title, message, duration });
     },
 
     warning(message, title = 'Warning', duration = 4500) {
         return this.show({ type: 'warning', title, message, duration });
     },
 
-    info(message, title = 'Notice', duration = 4000) {
+    info(message, title = 'Notification', duration = 4000) {
         return this.show({ type: 'info', title, message, duration });
     },
 
@@ -126,7 +117,7 @@ export const Toast = {
             case 'danger':
             case 'error': return 'Error';
             case 'warning': return 'Warning';
-            case 'info': return 'Information';
+            case 'info': return 'Notification';
             default: return 'Success';
         }
     },
@@ -136,63 +127,33 @@ export const Toast = {
             case 'danger':
             case 'error':
                 return {
-                    border: 'border-red-200',
-                    iconBg: 'bg-red-100 text-red-600',
-                    progress: 'bg-red-500',
-                    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>'
+                    border: 'border-red-500',
+                    iconColor: 'text-red-500',
+                    svg: '<svg class="size-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>'
                 };
             case 'warning':
                 return {
-                    border: 'border-amber-200',
-                    iconBg: 'bg-amber-100 text-amber-600',
-                    progress: 'bg-amber-500',
-                    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" x2="12" y1="9" y2="13"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>'
+                    border: 'border-yellow-500',
+                    iconColor: 'text-yellow-500',
+                    svg: '<svg class="size-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>'
                 };
             case 'info':
                 return {
-                    border: 'border-sky-200',
-                    iconBg: 'bg-sky-100 text-sky-600',
-                    progress: 'bg-sky-500',
-                    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>'
+                    border: 'border-blue-500',
+                    iconColor: 'text-blue-500',
+                    svg: '<svg class="size-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>'
                 };
             default:
                 return {
-                    border: 'border-emerald-200',
-                    iconBg: 'bg-emerald-100 text-emerald-600',
-                    progress: 'bg-emerald-500',
-                    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>'
+                    border: 'border-green-500',
+                    iconColor: 'text-green-400',
+                    svg: '<svg class="size-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>'
                 };
         }
     },
 
-    /**
-     * Initialize any static toasts present in DOM
-     */
     initDomToasts() {
-        $('[data-toast]').each((_, el) => {
-            const $toast = $(el);
-            const duration = parseInt($toast.data('duration'), 10) || 4000;
-
-            $toast.find('[data-toast-close]').on('click', () => {
-                this.dismiss($toast);
-            });
-
-            if (duration > 0) {
-                const $progress = $toast.find('[data-toast-progress]');
-                if ($progress.length) {
-                    $progress.css({
-                        transition: `width ${duration}ms linear`,
-                        width: '0%'
-                    });
-                }
-
-                const timer = setTimeout(() => {
-                    this.dismiss($toast);
-                }, duration);
-
-                $toast.data('toast-timer', timer);
-            }
-        });
+        // Handled by Laravel Notify
     }
 };
 

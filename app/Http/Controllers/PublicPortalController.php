@@ -11,7 +11,7 @@ class PublicPortalController extends Controller
      */
     public function landing(): View
     {
-        return view('public.landing');
+        return view('public.home.index');
     }
 
     /**
@@ -19,7 +19,7 @@ class PublicPortalController extends Controller
      */
     public function about(): View
     {
-        return view('public.about');
+        return view('public.about.index');
     }
 
     /**
@@ -27,7 +27,7 @@ class PublicPortalController extends Controller
      */
     public function advisories(): View
     {
-        return view('public.advisories');
+        return view('public.advisories.index');
     }
 
     /**
@@ -35,7 +35,7 @@ class PublicPortalController extends Controller
      */
     public function amenities(): View
     {
-        return view('public.amenities');
+        return view('public.amenities.index');
     }
 
     /**
@@ -43,7 +43,7 @@ class PublicPortalController extends Controller
      */
     public function guestGatePass(): View
     {
-        return view('public.guest-gate-pass');
+        return view('public.gate-pass.index');
     }
 
     /**
@@ -51,6 +51,6 @@ class PublicPortalController extends Controller
      */
     public function contact(): View
     {
-        return view('public.contact');
+        return view('public.contact.index');
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\ResidentLoginRequest;
 use App\Http\Requests\Auth\ResidentRegisterRequest;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -31,7 +32,7 @@ class ResidentAuthController extends Controller
             return redirect()->route('public.landing');
         }
 
-        return view('auth.login');
+        return view('public.auth.login.index');
     }
 
     /**
@@ -43,7 +44,7 @@ class ResidentAuthController extends Controller
             return redirect()->route('public.landing');
         }
 
-        return view('auth.register');
+        return view('public.auth.register.index');
     }
 
     /**
@@ -59,7 +60,7 @@ class ResidentAuthController extends Controller
             $proofPath = $request->file('proof_of_residency')->store('proofs_of_residency', 'local');
         }
 
-        User::create([
+        $user = User::create([
             'name' => $validated['name'],
             'username' => $validated['username'],
             'email' => $validated['email'],
@@ -72,6 +73,15 @@ class ResidentAuthController extends Controller
             'role' => User::ROLE_RESIDENT,
             'is_active' => false, // Requires admin approval before activation
         ]);
+
+        AuditLogger::log(
+            action: 'resident.registered',
+            description: "New resident '{$user->name}' submitted account registration (pending verification).",
+            module: 'Authentication',
+            auditable: $user,
+            newValues: $user->only(['name', 'username', 'email', 'mobile_number', 'house_no', 'street_name', 'residency_type']),
+            user: $user,
+        );
 
         return redirect()->route('login')->with(
             'success',
@@ -89,6 +99,14 @@ class ResidentAuthController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
+        AuditLogger::log(
+            action: 'auth.resident_login',
+            description: "Resident '{$user->name}' logged in to resident portal.",
+            module: 'Authentication',
+            auditable: $user,
+            user: $user,
+        );
+
         if ($user->isAdmin()) {
             return redirect()->intended(route('admin.dashboard'))
                 ->with('success', "Welcome back, {$user->name}!");
@@ -103,6 +121,19 @@ class ResidentAuthController extends Controller
      */
     public function logout(Request $request): RedirectResponse
     {
+        /** @var User|null $user */
+        $user = Auth::user();
+
+        if ($user) {
+            AuditLogger::log(
+                action: 'auth.resident_logout',
+                description: "Resident '{$user->name}' signed out.",
+                module: 'Authentication',
+                auditable: $user,
+                user: $user,
+            );
+        }
+
         Auth::logout();
 
         $request->session()->invalidate();

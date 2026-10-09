@@ -28,6 +28,9 @@
                         href="{{ $itemHref }}"
                         class="group inline-flex items-center gap-2 py-3 px-1 border-b-2 text-sm transition duration-150 no-underline whitespace-nowrap cursor-pointer select-none {{ $activeClasses }}"
                         @if($isActive) aria-current="page" @endif
+                        @foreach($item['attributes'] ?? [] as $attrKey => $attrVal)
+                            {{ $attrKey }}="{{ $attrVal }}"
+                        @endforeach
                     >
                         @if($itemIcon)
                             <x-ui.icon :name="$itemIcon" :size="16" class="{{ $isActive ? 'text-primary' : 'text-slate-400 group-hover:text-slate-600' }}" />
@@ -45,6 +48,9 @@
                         class="group inline-flex items-center gap-2 py-3 px-1 border-b-2 text-sm transition duration-150 bg-transparent border-0 border-b-2 whitespace-nowrap cursor-pointer select-none {{ $activeClasses }}"
                         @if($isActive) aria-selected="true" @endif
                         @if(!empty($item['target'])) data-tab-target="{{ $item['target'] }}" @endif
+                        @foreach($item['attributes'] ?? [] as $attrKey => $attrVal)
+                            {{ $attrKey }}="{{ $attrVal }}"
+                        @endforeach
                     >
                         @if($itemIcon)
                             <x-ui.icon :name="$itemIcon" :size="16" class="{{ $isActive ? 'text-primary' : 'text-slate-400 group-hover:text-slate-600' }}" />

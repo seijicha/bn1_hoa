@@ -10,6 +10,7 @@ use App\Http\Requests\Api\User\StoreUserRequest;
 use App\Http\Requests\Api\User\UpdateUserRequest;
 use App\Models\Role;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -77,7 +78,7 @@ class UserController extends Controller
             ]);
         }
 
-        return view('admin.users.index', compact('users', 'metrics', 'roles'));
+        return view('features.users.index', compact('users', 'metrics', 'roles'));
     }
 
     /**
@@ -95,6 +96,14 @@ class UserController extends Controller
         }
 
         $user = User::create($validated);
+
+        AuditLogger::log(
+            action: 'user.create',
+            description: "Created new user account '{$user->name}' with role '{$user->roleLabel()}'.",
+            module: 'Administration',
+            auditable: $user,
+            newValues: $user->only(['name', 'username', 'email', 'mobile_number', 'role', 'is_active', 'house_no', 'street_name', 'residency_type']),
+        );
 
         $message = "User '{$user->name}' created successfully.";
 
@@ -143,7 +152,20 @@ class UserController extends Controller
             $validated['residency_type'] = null;
         }
 
+        $oldValues = $user->only(['name', 'username', 'email', 'mobile_number', 'role', 'is_active', 'house_no', 'street_name', 'residency_type']);
+
         $user->update($validated);
+
+        $newValues = $user->only(['name', 'username', 'email', 'mobile_number', 'role', 'is_active', 'house_no', 'street_name', 'residency_type']);
+
+        AuditLogger::log(
+            action: 'user.update',
+            description: "Updated user account details for '{$user->name}'.",
+            module: 'Administration',
+            auditable: $user,
+            oldValues: $oldValues,
+            newValues: $newValues,
+        );
 
         $message = "User '{$user->name}' updated successfully.";
 
@@ -177,7 +199,17 @@ class UserController extends Controller
         }
 
         $userName = $user->name;
+        $oldValues = $user->only(['id', 'name', 'username', 'email', 'role', 'is_active']);
+
         $user->delete();
+
+        AuditLogger::log(
+            action: 'user.delete',
+            description: "Permanently deleted user account '{$userName}'.",
+            module: 'Administration',
+            auditable: null,
+            oldValues: $oldValues,
+        );
 
         $message = "User account '{$userName}' was permanently removed.";
 
@@ -209,8 +241,18 @@ class UserController extends Controller
             return redirect()->route('admin.users.index')->with('error', $errorMessage);
         }
 
+        $oldStatus = $user->is_active;
         $user->is_active = ! $user->is_active;
         $user->save();
+
+        AuditLogger::log(
+            action: 'user.status_toggle',
+            description: "Changed status of user '{$user->name}' from ".($oldStatus ? 'Active' : 'Suspended').' to '.($user->is_active ? 'Active' : 'Suspended').'.',
+            module: 'Administration',
+            auditable: $user,
+            oldValues: ['is_active' => $oldStatus],
+            newValues: ['is_active' => $user->is_active],
+        );
 
         $message = $user->is_active
             ? "User '{$user->name}' has been activated."
@@ -238,6 +280,13 @@ class UserController extends Controller
 
         $user->password = Hash::make($temporaryPassword);
         $user->save();
+
+        AuditLogger::log(
+            action: 'user.password_reset',
+            description: "Reset security password for user '{$user->name}'.",
+            module: 'Administration',
+            auditable: $user,
+        );
 
         $message = "Password for '{$user->name}' has been reset to: {$temporaryPassword}";
 

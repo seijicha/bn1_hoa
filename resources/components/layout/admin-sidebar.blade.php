@@ -38,7 +38,7 @@
     $adminItems = array_values(array_filter([
         $user?->hasPermissionTo('administration.users') ? ['label' => 'User Management', 'href' => route('admin.users.index'), 'active' => request()->routeIs('admin.users.*')] : null,
         $user?->hasPermissionTo('administration.roles') ? ['label' => 'Roles & Permissions Matrix', 'href' => route('admin.roles.index'), 'active' => request()->routeIs('admin.roles.*')] : null,
-        $user?->hasPermissionTo('administration.audit') ? ['label' => 'System Audit Trail', 'href' => '#'] : null,
+        $user?->hasPermissionTo('administration.audit') ? ['label' => 'System Audit Trail', 'href' => route('admin.audit.index'), 'active' => request()->routeIs('admin.audit.*')] : null,
     ]));
 @endphp
 

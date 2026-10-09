@@ -6,8 +6,8 @@
             <video class="w-full h-full object-cover absolute inset-0 pointer-events-none" autoplay muted loop playsinline>
                 <source src="{{ asset('hero.mp4') }}" type="video/mp4">
             </video>
-            <!-- Semi-transparent deep green overlay to ensure maximum text readability over repeating video -->
-            <div class="absolute inset-0 w-full h-full bg-slate-950/75 z-10"></div>
+            <!-- Semi-transparent deep overlay to ensure maximum text readability over repeating video -->
+            <div class="absolute inset-0 w-full h-full bg-slate-950 opacity-75 z-10"></div>
         </div>
 
         <!-- Centered Content on top of video -->
@@ -48,6 +48,8 @@
         <!-- Right Full-Height Image Layer -->
         <div class="relative lg:absolute lg:inset-y-0 lg:right-0 w-full lg:w-7/12 h-72 sm:h-96 lg:h-full z-0 overflow-hidden">
             <img src="{{ asset('overview.jpg') }}" alt="Bagong Nayon 1 Community" class="w-full h-full object-cover object-center" loading="lazy">
+            <!-- Semi-transparent deep overlay to add visible depth, contrast and cohesion -->
+            <div class="absolute inset-0 w-full h-full bg-slate-950 opacity-65 z-10 pointer-events-none" aria-hidden="true"></div>
         </div>
 
         <!-- Content Container with Overlapping Left Column -->

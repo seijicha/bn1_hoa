@@ -57,7 +57,7 @@ describe('UserController', function () {
         $response = actingAs($this->admin)->get(route('admin.users.index'));
 
         $response->assertOk()
-            ->assertViewIs('admin.users.index')
+            ->assertViewIs('features.users.index')
             ->assertViewHas('users')
             ->assertViewHas('metrics')
             ->assertSee('System Administrator')

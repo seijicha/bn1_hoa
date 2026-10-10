@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AdminAuthController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\ResidentAuthController;
@@ -53,6 +54,11 @@ Route::middleware('admin')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/admin', [DashboardController::class, 'index']);
     Route::get('/admin/dashboard', [DashboardController::class, 'index']);
+
+    // Homeowners & Tenants Directory View Page (RBAC: residents.directory)
+    Route::get('/residents', [ResidentController::class, 'index'])
+        ->middleware('permission:residents.directory')
+        ->name('admin.residents.index');
 
     // User Accounts Management View Page (RBAC: administration.users)
     Route::get('/users', [UserController::class, 'index'])

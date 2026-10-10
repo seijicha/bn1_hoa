@@ -26,6 +26,9 @@ return new class extends Migration
             $table->timestamp('last_login_at')->nullable();
             $table->string('last_login_ip', 45)->nullable();
             $table->unsignedBigInteger('household_id')->nullable();
+            $table->string('emergency_contact_name', 150)->nullable();
+            $table->string('emergency_contact_phone', 25)->nullable();
+            $table->date('move_in_date')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->rememberToken();

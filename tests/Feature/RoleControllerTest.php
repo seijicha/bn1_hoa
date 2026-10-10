@@ -183,6 +183,27 @@ describe('RoleController', function () {
     });
 
     it('prevents deleting a role with assigned users', function () {
+        $staffRole = Role::where('name', 'staff')->firstOrFail();
+
+        $response = actingAs($this->admin)->delete(route('api.roles.destroy', $staffRole));
+
+        $response->assertRedirect(route('admin.roles.index'))
+            ->assertSessionHas('error');
+
+        assertDatabaseHas('roles', [
+            'id' => $staffRole->id,
+            'name' => 'staff',
+        ]);
+
+        // Verify JSON response
+        $jsonResponse = actingAs($this->admin)->deleteJson(route('api.roles.destroy', $staffRole));
+        $jsonResponse->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+            ]);
+    });
+
+    it('prevents deleting the system-protected administrator role', function () {
         $adminRole = Role::where('name', 'admin')->firstOrFail();
 
         $response = actingAs($this->admin)->delete(route('api.roles.destroy', $adminRole));
@@ -194,5 +215,28 @@ describe('RoleController', function () {
             'id' => $adminRole->id,
             'name' => 'admin',
         ]);
+
+        // Verify JSON response
+        $jsonResponse = actingAs($this->admin)->deleteJson(route('api.roles.destroy', $adminRole));
+        $jsonResponse->assertStatus(422)
+            ->assertJson([
+                'success' => false,
+            ]);
+    });
+
+    it('ensures administrator role always retains all system permissions when synced', function () {
+        $adminRole = Role::where('name', 'admin')->firstOrFail();
+        $allPermissionIds = Permission::pluck('id')->all();
+
+        // Attempt to sync empty permissions for admin
+        $response = actingAs($this->admin)->post(route('api.roles.permissions.sync', $adminRole), [
+            'permissions' => [],
+        ]);
+
+        $response->assertRedirect(route('admin.roles.index', ['active_role' => $adminRole->name]))
+            ->assertSessionHas('success');
+
+        $adminRole->refresh();
+        expect($adminRole->permissions->pluck('id')->all())->toEqualCanonicalizing($allPermissionIds);
     });
 });

@@ -55,4 +55,12 @@ class Role extends Model
 
         return $this->permissions()->where('name', $permissionName)->exists();
     }
+
+    /**
+     * Check if the role is a protected system default role.
+     */
+    public function isSystem(): bool
+    {
+        return in_array($this->name, ['admin', 'staff', 'guard', 'resident'], true);
+    }
 }

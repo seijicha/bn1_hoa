@@ -55,9 +55,9 @@ describe('ResidentAuthController', function () {
             ->assertViewIs('public.auth.register.index')
             ->assertSee('Resident Registration')
             ->assertSee('Admin Approval')
-            ->assertSee('House / Unit No.')
-            ->assertSee('Street Name')
-            ->assertSee('Residency Type')
+            ->assertSee('House No. / Block &amp; Lot', false)
+            ->assertSee('Street Name in BN1')
+            ->assertSee('Residency Classification')
             ->assertSee('Submit Registration')
             ->assertDontSee('admin.login')
             ->assertDontSee('Admin Sign In');
@@ -72,6 +72,9 @@ describe('ResidentAuthController', function () {
             'house_no' => '85',
             'street_name' => 'Ilang-Ilang St.',
             'residency_type' => 'homeowner',
+            'emergency_contact_name' => 'Pedro Santos',
+            'emergency_contact_phone' => '09171112233',
+            'move_in_date' => '2023-01-15',
             'password' => 'SecurePass123!',
             'password_confirmation' => 'SecurePass123!',
         ]);

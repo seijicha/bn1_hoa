@@ -89,14 +89,14 @@
 
                         <div>
                             <label for="reg_mobile" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                Mobile Number
+                                Mobile Number (PH)
                             </label>
                             <input
                                 type="tel"
                                 id="reg_mobile"
                                 name="mobile_number"
                                 class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
-                                placeholder="0917 123 4567"
+                                placeholder="09171234567"
                                 value="{{ old('mobile_number') }}"
                             >
                         </div>
@@ -130,14 +130,14 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
                             <label for="reg_house_no" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                House / Unit No. <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
+                                House No. / Block &amp; Lot <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                             </label>
                             <input
                                 type="text"
                                 id="reg_house_no"
                                 name="house_no"
                                 class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
-                                placeholder="e.g. 124 or Unit 4B"
+                                placeholder="e.g. Blk 12 Lot 4 or House #124"
                                 value="{{ old('house_no') }}"
                                 required
                             >
@@ -145,7 +145,7 @@
 
                         <div>
                             <label for="reg_residency_type" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                                Residency Type <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
+                                Residency Classification <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                             </label>
                             <select
                                 id="reg_residency_type"
@@ -154,7 +154,7 @@
                                 required
                             >
                                 <option value="homeowner" {{ old('residency_type', 'homeowner') === 'homeowner' ? 'selected' : '' }}>Homeowner / Property Owner</option>
-                                <option value="tenant" {{ old('residency_type') === 'tenant' ? 'selected' : '' }}>Tenant / Renter</option>
+                                <option value="tenant" {{ old('residency_type') === 'tenant' ? 'selected' : '' }}>Tenant / Lessee</option>
                                 <option value="dependent" {{ old('residency_type') === 'dependent' ? 'selected' : '' }}>Household Member / Dependent</option>
                             </select>
                         </div>
@@ -163,16 +163,61 @@
                     <!-- Street Name -->
                     <div>
                         <label for="reg_street_name" class="block text-xs font-semibold text-slate-700 mb-1.5">
-                            Street Name <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
+                            Street Name in BN1 <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
                         </label>
                         <input
                             type="text"
                             id="reg_street_name"
                             name="street_name"
                             class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
-                            placeholder="e.g. Sampaguita St. / Rosal St."
+                            placeholder="e.g. Narra Street"
                             value="{{ old('street_name') }}"
                             required
+                        >
+                    </div>
+
+                    <!-- Emergency Contact Person & Emergency Contact Phone (2 columns) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div>
+                            <label for="reg_emergency_contact_name" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Emergency Contact Person <span class="text-slate-400 font-normal ml-1">(Optional)</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="reg_emergency_contact_name"
+                                name="emergency_contact_name"
+                                class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                                placeholder="e.g. Luzviminda Dela Cruz"
+                                value="{{ old('emergency_contact_name') }}"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="reg_emergency_contact_phone" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                                Emergency Contact Phone <span class="text-slate-400 font-normal ml-1">(Optional)</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="reg_emergency_contact_phone"
+                                name="emergency_contact_phone"
+                                class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                                placeholder="09171112233"
+                                value="{{ old('emergency_contact_phone') }}"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Move-In / Occupancy Date -->
+                    <div>
+                        <label for="reg_move_in_date" class="block text-xs font-semibold text-slate-700 mb-1.5">
+                            Move-In / Occupancy Date <span class="text-slate-400 font-normal ml-1">(Optional)</span>
+                        </label>
+                        <input
+                            type="date"
+                            id="reg_move_in_date"
+                            name="move_in_date"
+                            class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                            value="{{ old('move_in_date') }}"
                         >
                     </div>
 

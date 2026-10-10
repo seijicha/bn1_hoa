@@ -1,9 +1,9 @@
-<x-ui.modal id="view-user-modal" title="User Account Profile" size="lg">
+<x-ui.modal id="view-user-modal" title="User Profile & Dossier" size="lg">
     <div class="space-y-5">
         <!-- User Profile Header Section -->
         <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
             <div id="view-user-avatar"
-                class="w-14 h-14 rounded-2xl bg-primary/10 text-primary font-extrabold text-xl flex items-center justify-center border border-primary/20 shrink-0">
+                class="w-14 h-14 rounded-2xl bg-primary/10 text-primary font-extrabold text-xl flex items-center justify-center border border-primary/20 shrink-0 font-display">
                 U
             </div>
             <div class="flex-1 min-w-0">
@@ -51,19 +51,31 @@
 
             <!-- Residence & Location Details -->
             <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
-                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider m-0">Residence Details</h4>
+                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider m-0">Residence & Household Details</h4>
                 <dl class="space-y-2 text-xs m-0">
                     <div class="flex items-center justify-between py-1 border-b border-slate-100">
                         <dt class="text-slate-500 font-medium">Residency Type</dt>
                         <dd id="view-user-residency" class="text-slate-800 font-semibold m-0 capitalize">Homeowner</dd>
                     </div>
                     <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">House / Lot No.</dt>
+                        <dt class="text-slate-500 font-medium">House / Block & Lot</dt>
                         <dd id="view-user-house" class="text-slate-800 font-medium m-0">N/A</dd>
                     </div>
                     <div class="flex items-center justify-between py-1 border-b border-slate-100">
                         <dt class="text-slate-500 font-medium">Street Name</dt>
                         <dd id="view-user-street" class="text-slate-800 font-medium m-0">N/A</dd>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                        <dt class="text-slate-500 font-medium">Emergency Contact</dt>
+                        <dd id="view-user-emergency-name" class="text-slate-800 font-medium m-0">N/A</dd>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                        <dt class="text-slate-500 font-medium">Emergency Phone</dt>
+                        <dd id="view-user-emergency-phone" class="text-slate-800 font-mono font-medium m-0">N/A</dd>
+                    </div>
+                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
+                        <dt class="text-slate-500 font-medium">Move-In Date</dt>
+                        <dd id="view-user-move-in-date" class="text-slate-800 font-medium m-0">N/A</dd>
                     </div>
                     <div class="flex items-center justify-between py-1">
                         <dt class="text-slate-500 font-medium">Subdivision</dt>

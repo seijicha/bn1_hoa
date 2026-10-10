@@ -9,7 +9,7 @@
     ]));
 
     $residentItems = array_values(array_filter([
-        $user?->hasPermissionTo('residents.directory') ? ['label' => 'Homeowners & Tenants', 'href' => '#'] : null,
+        $user?->hasPermissionTo('residents.directory') ? ['label' => 'Homeowners & Tenants', 'href' => route('admin.residents.index'), 'active' => request()->routeIs('admin.residents.*')] : null,
         $user?->hasPermissionTo('residents.verifications') ? ['label' => 'Account Verifications', 'href' => '#'] : null,
         $user?->hasPermissionTo('residents.households') ? ['label' => 'Households & Blocks', 'href' => '#'] : null,
     ]));
@@ -40,11 +40,31 @@
         $user?->hasPermissionTo('administration.roles') ? ['label' => 'Roles & Permissions Matrix', 'href' => route('admin.roles.index'), 'active' => request()->routeIs('admin.roles.*')] : null,
         $user?->hasPermissionTo('administration.audit') ? ['label' => 'System Audit Trail', 'href' => route('admin.audit.index'), 'active' => request()->routeIs('admin.audit.*')] : null,
     ]));
+    $isFinanceActive = collect($financeItems)->contains(fn($item) => !empty($item['active']));
+    $isResidentActive = collect($residentItems)->contains(fn($item) => !empty($item['active']));
+    $isFacilityActive = collect($facilityItems)->contains(fn($item) => !empty($item['active']));
+    $isSecurityActive = collect($securityItems)->contains(fn($item) => !empty($item['active']));
+    $isMaintenanceActive = collect($maintenanceItems)->contains(fn($item) => !empty($item['active']));
+    $isGovernanceActive = collect($governanceItems)->contains(fn($item) => !empty($item['active']));
+    $isAdminActive = request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*') || request()->routeIs('admin.audit.*') || collect($adminItems)->contains(fn($item) => !empty($item['active']));
+
+    $sidebarCookieRaw = request()->cookie('bn1_hoa_sidebar_state');
+    $sidebarCookie = $sidebarCookieRaw ? (json_decode($sidebarCookieRaw, true) ?: []) : [];
+
+    $isNavOpen = function(string $key, bool $isActive, bool $default = false) use ($sidebarCookie): bool {
+        if ($isActive) {
+            return true;
+        }
+        if (array_key_exists($key, $sidebarCookie)) {
+            return (bool) $sidebarCookie[$key];
+        }
+        return $default;
+    };
 @endphp
 
-<div class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden" data-sidebar-overlay></div>
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden lg:hidden" data-sidebar-overlay></div>
 
-<aside class="w-64 bg-white text-slate-800 flex flex-col shrink-0 h-screen sticky top-0 left-0 z-50 transition-transform duration-200 fixed lg:sticky -translate-x-full lg:translate-x-0 border-r border-slate-200 shadow-sm" data-sidebar>
+<aside class="fixed inset-y-0 left-0 z-50 flex flex-col w-64 h-screen bg-white text-slate-800 border-r border-slate-200 shadow-sm transition-transform duration-200 -translate-x-full lg:translate-x-0 lg:sticky lg:top-0 lg:z-30 shrink-0" data-sidebar>
     <!-- Brand Header -->
     <div class="h-16 flex items-center px-4 border-b border-slate-100 bg-slate-50/50 gap-3 shrink-0">
         <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-2.5 no-underline group min-w-0" title="Barangay Bagong Nayon 1 Homeowners Association">
@@ -76,7 +96,8 @@
                 variant="nav"
                 title="Finance"
                 icon="banknote"
-                :defaultOpen="true"
+                :active="$isFinanceActive"
+                :defaultOpen="$isNavOpen('finance', $isFinanceActive, true)"
                 :items="$financeItems"
             />
         @endif
@@ -87,7 +108,8 @@
                 variant="nav"
                 title="Residents"
                 icon="users"
-                :defaultOpen="true"
+                :active="$isResidentActive"
+                :defaultOpen="$isNavOpen('residents', $isResidentActive, true)"
                 :items="$residentItems"
             />
         @endif
@@ -98,7 +120,8 @@
                 variant="nav"
                 title="Facilities"
                 icon="building-2"
-                :defaultOpen="false"
+                :active="$isFacilityActive"
+                :defaultOpen="$isNavOpen('facilities', $isFacilityActive, false)"
                 :items="$facilityItems"
             />
         @endif
@@ -109,7 +132,8 @@
                 variant="nav"
                 title="Security"
                 icon="shield"
-                :defaultOpen="false"
+                :active="$isSecurityActive"
+                :defaultOpen="$isNavOpen('security', $isSecurityActive, false)"
                 :items="$securityItems"
             />
         @endif
@@ -120,7 +144,8 @@
                 variant="nav"
                 title="Maintenance"
                 icon="wrench"
-                :defaultOpen="false"
+                :active="$isMaintenanceActive"
+                :defaultOpen="$isNavOpen('maintenance', $isMaintenanceActive, false)"
                 :items="$maintenanceItems"
             />
         @endif
@@ -131,7 +156,8 @@
                 variant="nav"
                 title="Governance"
                 icon="megaphone"
-                :defaultOpen="false"
+                :active="$isGovernanceActive"
+                :defaultOpen="$isNavOpen('governance', $isGovernanceActive, false)"
                 :items="$governanceItems"
             />
         @endif
@@ -142,8 +168,8 @@
                 variant="nav"
                 title="Administration"
                 icon="settings"
-                :active="request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*')"
-                :defaultOpen="request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*')"
+                :active="$isAdminActive"
+                :defaultOpen="$isNavOpen('administration', $isAdminActive, true)"
                 :items="$adminItems"
             />
         @endif

@@ -80,15 +80,30 @@
                             Forgot password?
                         </button>
                     </div>
-                    <input
-                        type="password"
-                        id="login_password"
-                        name="password"
-                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
-                        placeholder="Enter your password"
-                        required
-                        autocomplete="current-password"
-                    >
+                    <div class="relative flex items-center">
+                        <input
+                            type="password"
+                            id="login_password"
+                            name="password"
+                            class="w-full pl-3.5 pr-10 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button
+                            type="button"
+                            class="absolute right-2.5 p-1 text-slate-400 hover:text-slate-600 focus:outline-none bg-transparent border-0 cursor-pointer inline-flex items-center justify-center transition duration-150"
+                            id="toggleResidentPasswordBtn"
+                            aria-label="Toggle password visibility"
+                        >
+                            <span id="residentEyeShow" class="inline-flex items-center">
+                                <x-ui.icon name="eye" :size="16" />
+                            </span>
+                            <span id="residentEyeHide" class="hidden inline-flex items-center">
+                                <x-ui.icon name="eye-off" :size="16" />
+                            </span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Remember Me -->
@@ -176,6 +191,14 @@
                 $('body').removeClass('overflow-hidden');
             }
         }
+
+        $('#toggleResidentPasswordBtn').on('click', function () {
+            const $pwd = $('#login_password');
+            const isPassword = $pwd.attr('type') === 'password';
+            $pwd.attr('type', isPassword ? 'text' : 'password');
+            $('#residentEyeShow').toggleClass('hidden', isPassword);
+            $('#residentEyeHide').toggleClass('hidden', !isPassword);
+        });
 
         $('#forgotPasswordBtn').on('click', function () {
             openModal($forgotModal);

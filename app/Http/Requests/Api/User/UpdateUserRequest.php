@@ -37,6 +37,9 @@ class UpdateUserRequest extends FormRequest
             'residency_type' => ['nullable', 'string', Rule::in(['homeowner', 'tenant', 'dependent'])],
             'house_no' => ['nullable', 'string', 'max:50'],
             'street_name' => ['nullable', 'string', 'max:150'],
+            'emergency_contact_name' => ['nullable', 'string', 'max:150'],
+            'emergency_contact_phone' => ['nullable', 'string', 'max:25'],
+            'move_in_date' => ['nullable', 'date'],
             'password' => ['nullable', 'string', 'min:8', 'confirmed'],
             'is_active' => ['nullable', 'boolean'],
         ];

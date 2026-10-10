@@ -38,23 +38,21 @@
             </div>
         </div>
 
-        <x-slot:footer>
-            <div class="flex items-center justify-end gap-3 w-full">
-                <x-ui.button
-                    type="button"
-                    variant="outline"
-                    data-modal-close
-                >
-                    Cancel
-                </x-ui.button>
-                <x-ui.button
-                    type="submit"
-                    variant="primary"
-                    icon="check"
-                >
-                    Update Role
-                </x-ui.button>
-            </div>
-        </x-slot:footer>
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200">
+            <x-ui.button
+                type="button"
+                variant="subtle"
+                data-modal-close
+            >
+                Cancel
+            </x-ui.button>
+            <x-ui.button
+                type="submit"
+                variant="primary"
+                icon="save"
+            >
+                Save Changes
+            </x-ui.button>
+        </div>
     </form>
 </x-ui.modal>

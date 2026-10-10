@@ -3,6 +3,13 @@
  */
 
 export function initModals() {
+    // Relocate all modal elements directly to body to escape nested stacking contexts
+    $('[data-modal]').each(function() {
+        if (!$(this).parent().is('body')) {
+            $(this).appendTo('body');
+        }
+    });
+
     // Open modal via trigger button
     $(document).on('click', '[data-modal-target]', function(e) {
         e.preventDefault();
@@ -10,6 +17,9 @@ export function initModals() {
         const $target = $(targetSelector);
 
         if ($target.length) {
+            if (!$target.parent().is('body')) {
+                $target.appendTo('body');
+            }
             $target.removeClass('hidden').addClass('flex show');
             $('body').css('overflow', 'hidden');
         }

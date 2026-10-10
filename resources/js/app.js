@@ -6,6 +6,8 @@ import { initModals } from './core/modal';
 import { initCustomSelects } from './core/custom-select';
 import { initUserManagement } from './features/users';
 import { initRoleManagement } from './features/roles';
+import { initResidentManagement } from './features/residents';
+import { initAuditManagement } from './features/audit';
 
 // Initialize core client-side modules on DOM ready
 $(document).ready(function() {
@@ -15,6 +17,8 @@ $(document).ready(function() {
     initCustomSelects();
     initUserManagement();
     initRoleManagement();
+    initResidentManagement();
+    initAuditManagement();
 
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {
@@ -32,21 +36,49 @@ $(document).ready(function() {
         }
     });
 
-    // Universal dropdown menu toggle
-    $(document).on('click', '[data-dropdown-toggle]', function(e) {
+    // Universal dropdown menu toggle with smart boundary detection
+    $(document).on('click', '[data-dropdown-toggle], [data-dropdown-trigger]', function(e) {
         e.preventDefault();
         e.stopPropagation();
-        const targetSelector = $(this).attr('data-dropdown-toggle');
-        const $menu = targetSelector && $(targetSelector).length ? $(targetSelector) : $(this).siblings('[data-dropdown-menu]');
+        const targetSelector = $(this).attr('data-dropdown-toggle') || $(this).attr('data-dropdown-trigger');
+        const $menu = targetSelector && $(targetSelector).length
+            ? $(targetSelector)
+            : $(this).siblings('[data-dropdown-menu]').add($(this).closest('[data-dropdown]').find('[data-dropdown-menu]')).first();
+
         $('[data-dropdown-menu]').not($menu).addClass('hidden');
+
+        const isHidden = $menu.hasClass('hidden');
         $menu.toggleClass('hidden');
+
+        if (isHidden) {
+            // Intelligent positioning: if close to bottom of table or window, open upwards
+            const menuHeight = $menu.outerHeight() || 135;
+            const toggleRect = this.getBoundingClientRect();
+            const spaceBelow = window.innerHeight - toggleRect.bottom;
+
+            const $tr = $(this).closest('tr');
+            const $table = $(this).closest('table, [data-table], [data-table-wrapper]');
+            let isNearTableBottom = false;
+            if ($tr.length && $table.length) {
+                const tableRect = $table[0].getBoundingClientRect();
+                isNearTableBottom = (tableRect.bottom - toggleRect.bottom) < (menuHeight + 15);
+            }
+
+            if (isNearTableBottom || spaceBelow < menuHeight + 30) {
+                $menu.removeClass('mt-1.5 mt-2 top-full origin-top-right').addClass('mb-1.5 bottom-full origin-bottom-right');
+            } else {
+                $menu.removeClass('mb-1.5 bottom-full origin-bottom-right').addClass('mt-1.5 top-full origin-top-right');
+            }
+        }
     });
 
+
     $(document).on('click', function(e) {
-        if (!$(e.target).closest('[data-dropdown-menu], [data-dropdown-toggle]').length) {
+        if (!$(e.target).closest('[data-dropdown-menu], [data-dropdown-toggle], [data-dropdown-trigger]').length) {
             $('[data-dropdown-menu]').addClass('hidden');
         }
     });
+
 
     // Live Manila timezone clock ticker
     function updateLiveClock() {

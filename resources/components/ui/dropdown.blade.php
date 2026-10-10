@@ -37,7 +37,7 @@
     {{-- ========================================================= --}}
     {{-- 1. SIDEBAR COLLAPSIBLE NAVIGATION DROPDOWN ACCORDION --}}
     {{-- ========================================================= --}}
-    <div class="w-full {{ $class }}" data-nav-group>
+    <div class="w-full {{ $class }}" data-nav-group data-nav-id="{{ Str::slug($title) }}">
         <!-- Group Toggle Header Button -->
         <button type="button"
             class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition duration-150 cursor-pointer border-0 bg-transparent text-left group {{ $active ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}"

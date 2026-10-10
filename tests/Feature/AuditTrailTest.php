@@ -6,6 +6,7 @@ use App\Models\AuditLog;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 
 use function Pest\Laravel\actingAs;
@@ -227,5 +228,25 @@ describe('AuditTrail', function () {
             'module' => 'Authentication',
             'user_id' => $this->admin->id,
         ]);
+    });
+
+    it('filters audit logs accurately across local calendar date ranges', function () {
+        // Create an audit log simulating Manila daytime (stored in UTC as previous day or current day)
+        $log = AuditLog::factory()->create([
+            'action' => 'auth.admin_login',
+            'module' => 'Authentication',
+            'created_at' => Carbon::parse('2026-10-10 07:50:00', 'Asia/Manila')->setTimezone('UTC'),
+        ]);
+
+        $response = actingAs($this->admin)->getJson(route('api.audit-logs.index', [
+            'date_from' => '2026-10-10',
+            'date_to' => '2026-10-10',
+        ]));
+
+        $response->assertOk()
+            ->assertJsonPath('success', true);
+
+        $logIds = collect($response->json('logs.data'))->pluck('id')->all();
+        expect($logIds)->toContain($log->id);
     });
 });

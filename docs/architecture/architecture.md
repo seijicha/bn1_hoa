@@ -39,29 +39,48 @@ The **Barangay Bagong Nayon 1 Homeowners Association (BN1 HOA) Service Portal** 
 ```
 [ Browser / Client ]
        │
-       ├── (GET Views) ─────────► routes/web.php  ──► Blade Layouts & Feature Components
+       ├── (GET Views) ─────────► routes/web.php  ──► Thin Web Controllers ──► Blade Layouts & Views
        │                                                    │
-       └── (AJAX / JSON) ──────► routes/api.php  ──► API Controllers (app/Http/Controllers/Api/)
+       └── (AJAX / JSON) ──────► routes/api.php  ──► Thin API Controllers (Traffic Directors)
                                                             │
-                                                     Form Requests (Validation)
+                                                     Form Requests (Validation & Authorization)
                                                             │
-                                                     Domain Services (Business Logic)
+                                                     Domain Services (Business Logic & Transactions)
                                                             │
-                                                     AuditLogger (Immutable Telemetry)
+                                                     AuditLogger (Immutable State Telemetry)
                                                             │
-                                                     Eloquent Models ──► MySQL / SQLite
+                                                     Eloquent Models (Schema & Scopes)
+                                                            │
+                                                     Eloquent API Resources (JSON Contracts)
 ```
 
-### 3.1 Routing & Controller Segregation
-- **Web Routes (`routes/web.php`):** Exclusively dedicated to `GET` view rendering (`/dashboard`, `/users`, `/roles`, `/audit`). Protected by session authentication (`auth`) and view-level authorization (`permission:module.action`).
+### 3.1 Strict Backend Code Splitting & Layer Responsibilities
+Controllers must **NEVER** serve as catch-all dump files for multi-layer backend logic. Every concern is isolated:
+1. **Thin Controllers (`app/Http/Controllers/`):** Pure HTTP orchestrators. They receive HTTP requests, inject Form Requests, invoke Domain Services, and return Blade views or API Resources. Controllers never contain inline validation arrays, raw business calculations, multi-model transactions (`DB::transaction`), or manual JSON transformations.
+2. **Form Requests (`app/Http/Requests/`):** Dedicated classes for input validation rules, custom error messages, and authorization checks (`authorize()`). Organized in feature folders (`app/Http/Requests/Api/<Feature>/` and `app/Http/Requests/<Feature>/`).
+3. **Domain Services (`app/Services/`):** Encapsulate all business rules, calculations, multi-model database transactions, and audit telemetry (`AuditLogger::log()`). Grouped in `app/Services/` or `app/Services/<Feature>/`.
+4. **Eloquent API Resources (`app/Http/Resources/`):** Standardize JSON API response payloads, ensuring uniform attributes and hiding sensitive model fields.
+5. **Eloquent Models (`app/Models/`):** Represent relational tables, foreign key relationships, casts, and query scopes. Business workflows must not be embedded in models.
+
+### 3.2 Routing & Controller Segregation
+- **Web Routes (`routes/web.php`):** Exclusively dedicated to `GET` view rendering (`/dashboard`, `/residents`, `/users`, `/roles`, `/audit`). Protected by session authentication (`auth`) and view-level authorization (`permission:module.action`).
 - **API Routes (`routes/api.php`):** Centralized under the `/api` prefix without redundant `/admin` segments. Dedicated to mutations (POST, PUT, PATCH, DELETE) and JSON datasets, protected by `EnsureUserHasPermission` middleware.
-- **Form Request Isolation:** Form Requests reside in feature subfolders under `app/Http/Requests/Api/<Feature>/` (e.g., `User/StoreUserRequest.php`, `Role/SyncRolePermissionsRequest.php`). Controllers never write inline validation arrays.
 
-### 3.2 Service Layer & Audit Logger
-- **Domain Services (`app/Services/`):** Business logic and multi-model transactions reside in dedicated service classes rather than bloated controllers.
-- **Audit Logger (`app/Services/AuditLogger.php`):** Centralized helper providing `AuditLogger::log()` and `AuditLogger::auth()`. Automatically sanitizes sensitive keys (passwords, tokens), resolves active user IDs, and extracts client IP/user-agent metadata into `audit_logs`.
+### 3.3 Domain Service Layer & Eloquent API Resources
+- **Domain Services (`app/Services/`):** Business logic, metrics aggregation, state transitions, and database transactions reside in dedicated service classes:
+  - `ResidentService`: Homeowner and tenant directory pagination, multi-facet filtering (residency type, street, status, verification), metrics aggregation, resident registrations, updates, active state toggles, deletions, and audit telemetry.
+  - `UserService`: User pagination, search/role/status filters, metric calculations, password hashing, residency logic, creation, updates, self-action guards, and audit telemetry.
+  - `RoleService`: Role management data, module-grouped permissions, system role guards, permission synchronization, role mutations, and audit telemetry.
+  - `AuditLogService`: Audit trail filtering (search, module, action, date ranges), summary metrics calculation, and filter dropdown options.
+  - `AuthenticationService`: Admin and resident authentication, session management, file uploads for resident registration proofs, and login/logout audit logging.
+  - `AuditLogger`: Centralized helper providing `AuditLogger::log()` and `AuditLogger::auth()`. Automatically sanitizes sensitive keys (passwords, tokens), resolves active user IDs, and extracts client IP/user-agent metadata into `audit_logs`.
+- **Eloquent API Resources (`app/Http/Resources/Api/`):**
+  - `ResidentResource`: Standardizes resident API payloads (`id`, `name`, `username`, `email`, `mobile_number`, `house_no`, `street_name`, `full_address`, `residency_type`, `residency_type_label`, `is_active`, `is_verified`, `emergency_contact_name`, `emergency_contact_phone`, `move_in_date`, ISO timestamps).
+  - `UserResource`: Standardizes user API payloads (`id`, `name`, `username`, `email`, `role`, `role_label`, `is_active`, `residency_type`, ISO timestamps).
+  - `RoleResource`: Standardizes role payloads (`id`, `name`, `display_name`, `is_system`, loaded permissions and counts).
+  - `AuditLogResource`: Standardizes immutable audit trail entries (`action`, `module`, `description`, `old_values`, `new_values`, `ip_address`, `formatted_created_at`).
 
-### 3.3 Dynamic RBAC Architecture
+### 3.4 Dynamic RBAC Architecture
 - **Roles & Permissions:** Granular capabilities align with the 7 core navigation modules:
   `Finance`, `Residents`, `Facilities`, `Security`, `Maintenance`, `Governance`, `Administration`.
 - **Authorization Engine:**
@@ -79,8 +98,10 @@ The frontend follows a **Next.js App Router-style component model**:
 resources/
 ├── views/                          # Thin route wrappers (@extends, @section('title'))
 │   ├── features/                   # Authenticated feature view folders
-│   │   ├── users/
+│   │   ├── residents/
 │   │   │   └── index.blade.php     # Route views MUST ALWAYS be named index.blade.php
+│   │   ├── users/
+│   │   │   └── index.blade.php
 │   │   ├── roles/
 │   │   │   └── index.blade.php
 │   │   ├── audit/
@@ -115,6 +136,13 @@ resources/
     ├── features/                   # Feature modules (<x-features.<feature>.*>)
     │   ├── auth/
     │   │   └── auth-view.blade.php         # Admin authentication view component
+    │   ├── residents/
+    │   │   ├── resident-view.blade.php     # Main view: ALWAYS named [feature]-view.blade.php
+    │   │   ├── resident-table.blade.php    # Table: ALWAYS named [feature]-table.blade.php
+    │   │   ├── create-resident-modal.blade.php # Modals: ALWAYS [operation]-[feature]-modal.blade.php
+    │   │   ├── view-resident-modal.blade.php
+    │   │   ├── edit-resident-modal.blade.php
+    │   │   └── delete-resident-modal.blade.php
     │   ├── users/                  
     │   │   ├── user-view.blade.php         # Main view: ALWAYS named [feature]-view.blade.php
     │   │   ├── user-table.blade.php        # Table: ALWAYS named [feature]-table.blade.php
@@ -139,6 +167,35 @@ resources/
 6. **Atomic UI Reuse:** All buttons, inputs, selects, and dialogs must utilize `<x-ui.*>` primitives to guarantee visual consistency.
 7. **Data-Attribute Scripting:** Client scripts bind exclusively via `data-*` attributes (`data-modal-target`, `data-action`, `data-accordion-trigger`). Never use CSS utility classes for DOM selectors.
 8. **Reactive Auto-Submitting:** Filter and search inputs automatically trigger instant asynchronous submissions without manual "Apply" or "Filter" buttons.
+
+### 4.3 Client-Side JavaScript Architecture & State Management (`resources/js/`)
+
+All interactive browser behavior is organized into a modular, Vite-compiled architecture strictly within `resources/js/`:
+
+```
+resources/js/
+├── app.js                   # Root entrypoint: initializes core services & features on DOM ready
+├── bootstrap.js             # Global jQuery (window.$), Axios, and CSRF token bootstrap
+├── core/                    # Application-wide UI utilities & lifecycle managers
+│   ├── ajax-helper.js       # Standardized AJAX wrapper with error handling
+│   ├── custom-select.js     # Custom select dropdown UI synchronizer
+│   ├── modal.js             # Universal modal open/dismiss, backdrop & scroll locking
+│   ├── sidebar.js           # Admin sidebar accordion and responsiveness
+│   └── toast.js             # Toast notification engine (success, error, warning)
+└── features/                # Domain-specific client logic, state management & modal hydration
+    ├── residents.js         # Homeowners & tenants modal population, dossier hydration, AJAX CRUD
+    ├── roles.js             # Dynamic role & permission matrix state transitions
+    └── users.js             # User account modal population, password resets, status toggles
+```
+
+#### Core JavaScript Tenets (MANDATORY):
+1. **Strict Prohibition of Inline Scripts:** Inline `<script>` tags and `@push('scripts')` blocks are prohibited in Blade views. Because Vite loads bundles as deferred ES modules (`type="module"`), inline scripts evaluate prematurely before jQuery is bound, causing fatal `$ is not defined` errors. All interactive code must be compiled via Vite (`npm run build`).
+2. **Modular Export Contract:** Each feature script under `resources/js/features/<feature>.js` exports an explicit initializer function (`export function init<Feature>Management()`), invoked centrally within `$(document).ready()` in `resources/js/app.js`.
+3. **Pure `data-*` DOM Querying:** DOM manipulation and event delegation rely strictly on `data-*` attributes (`data-action`, `data-modal-target`, `data-resident-*`). Never query or toggle elements using custom CSS classes.
+4. **Universal Document Event Delegation:** Event listeners must bind to `$(document).on(...)` to ensure resilience across dynamic DOM replacement, pagination, and AJAX updates.
+5. **Modal Hydration & Form Synchronization:** Table action buttons pass state via `data-*` attributes. Modals read these attributes on click, hydrate form fields (`.val()`), trigger change events on custom selects (`.trigger('change')`), and manage scroll locking (`overflow: hidden`).
+6. **AJAX Error Handling & Toast Feedback:** Mutations pass `X-CSRF-TOKEN` headers, toggle button loading states with disabled opacity, display feedback via `Toast.success()` / `Toast.error()`, and parse validation errors directly from `xhr.responseJSON.errors`.
+
 
 ---
 

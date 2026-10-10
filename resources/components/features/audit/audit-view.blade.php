@@ -113,8 +113,9 @@
     </x-commons.search-filter>
 
     <!-- Audit Logs Table -->
-    <x-ui.card class="overflow-hidden p-0 shadow-xs">
+    <x-ui.card class="p-0 shadow-xs">
         <x-ui.table
+
             :headers="[
                 'Timestamp',
                 'Actor',
@@ -210,16 +211,9 @@
         </x-ui.table>
 
         <!-- Pagination Footer -->
-        @if($logs->hasPages())
-            <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/50 flex items-center justify-between">
-                <div class="text-xs text-slate-500">
-                    Showing <span class="font-medium text-slate-700">{{ $logs->firstItem() }}</span> to <span class="font-medium text-slate-700">{{ $logs->lastItem() }}</span> of <span class="font-medium text-slate-700">{{ $logs->total() }}</span> audit events
-                </div>
-                <div>
-                    {{ $logs->links() }}
-                </div>
-            </div>
-        @endif
+        <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
+            {{ $logs->links() }}
+        </div>
     </x-ui.card>
 </div>
 

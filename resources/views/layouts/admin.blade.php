@@ -21,17 +21,17 @@
     @stack('styles')
 </head>
 
-<body class="min-h-screen flex bg-slate-50 text-slate-800 antialiased font-sans" data-layout="admin">
+<body class="min-h-screen flex bg-slate-50 text-slate-800 antialiased font-sans overflow-x-hidden" data-layout="admin">
     <!-- Admin Sidebar Navigation -->
     <x-layout.admin-sidebar />
 
     <!-- Main Content Wrapper -->
-    <div class="flex-1 flex flex-col min-w-0 transition-all duration-200" data-admin-main>
+    <div class="flex-1 flex flex-col min-w-0 max-w-full overflow-x-hidden" data-admin-main>
         <!-- Admin Top Navigation Bar -->
         <x-layout.admin-topbar />
 
         <!-- Main Page Content -->
-        <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4" data-admin-content>
+        <main class="flex-1 w-full max-w-full px-4 sm:px-6 lg:px-8 py-4 min-w-0" data-admin-content>
             @yield('content')
         </main>
 

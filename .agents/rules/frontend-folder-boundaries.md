@@ -10,15 +10,18 @@
   - All styling must originate exclusively from `resources/css/base/utilities.css` and its modular definitions under `resources/css/base/utilities/` (e.g., `layout.css`, `typography.css`, `colors.css`, `borders.css`, `effects.css`).
   - Brand theme tokens and design variables are defined exclusively in `resources/css/base/variables.css`.
 
-## 2. JavaScript Boundaries & Script Placement (`resources/js/` vs Blade)
+## 2. JavaScript Boundaries & Modular Architecture (`resources/js/`)
 
-- **Dedicated Global JS Directory (`resources/js/`):**
-  - Keep `resources/js/` reserved strictly for:
-    - Global application bootstrap (`resources/js/bootstrap.js`, `resources/js/app.js`).
-    - Core reusable shared utilities (`resources/js/core/`).
-  - **DO NOT** create page-specific, section-specific, or role-based script folders in `resources/js/`.
-- **Blade Self-Contained Script Placement:**
-  - When a feature needs interactive JavaScript, place scripts directly inside the feature component or modal via `@push('scripts')` or component `<script>` tags.
+- **Structured JS Architecture (`resources/js/`):**
+  - All JavaScript must reside in `resources/js/` and be bundled through Vite:
+    - `resources/js/bootstrap.js`: Global libraries (`window.$ = window.jQuery = $`) and automatic CSRF setup.
+    - `resources/js/app.js`: Main entrypoint; initializes core modules and feature handlers on DOM ready.
+    - `resources/js/core/`: Reusable shared client utilities (`toast.js`, `modal.js`, `sidebar.js`, `custom-select.js`, `ajax-helper.js`).
+    - `resources/js/features/`: Feature-scoped interactive modules (`residents.js`, `roles.js`, `users.js`). Each feature exports an `init<Feature>Management()` function.
+- **Strict Prohibition of Inline `<script>` and `@push('scripts')` (MANDATORY):**
+  - **NEVER** place JavaScript logic inside Blade templates or `@push('scripts')`.
+  - Vite bundles scripts via deferred ES modules (`type="module"`), causing inline scripts to execute before jQuery is bound and breaking module scoping.
+  - All interactive code must be authored in `resources/js/` and compiled with `npm run build`.
 
 ## 3. Blade Component & View Architecture (`resources/views/` & `resources/components/` Next.js-Style Pattern)
 

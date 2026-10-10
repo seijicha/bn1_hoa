@@ -43,9 +43,9 @@ Whenever preparing to implement a new feature, module, or substantial code chang
 
 1. **Analyze Architecture Specifications & Project Rules:**
    - Review `docs/architecture/architecture.md` and `.agents/rules/` for established patterns:
-     * Backend: Laravel 12 on PHP 8.5, Service Layer (`app/Services/`), `AuditLogger` telemetry.
+     * Backend: Laravel 12 on PHP 8.5, Clean Architecture with strict code splitting: Thin Controllers (`app/Http/Controllers/`), Form Requests (`app/Http/Requests/Api/<Feature>/`), Domain Services (`app/Services/`), Eloquent API Resources (`app/Http/Resources/`), and `AuditLogger` telemetry. Never dump multi-layer logic into a single controller.
      * API & Routes: `routes/web.php` for view rendering, `routes/api.php` for JSON mutations.
-     * Validation: Dedicated Form Requests in `app/Http/Requests/Api/<Feature>/` (no inline controller arrays).
+     * Validation & Transformation: Dedicated Form Requests in `app/Http/Requests/Api/<Feature>/` (no inline controller arrays) and Eloquent API Resources for standardized JSON formatting.
      * Frontend: Next.js App Router-style Blade structure (`<x-features.*>`, `<x-commons.*>`, `<x-ui.*>`).
      * Styling: Authentic Tailwind CSS utility classes (no custom CSS or arbitrary pixel brackets).
      * Scripting: jQuery DOM manipulation with explicit `data-*` attributes and reactive auto-submission.
@@ -57,8 +57,8 @@ Whenever preparing to implement a new feature, module, or substantial code chang
 4. **Formulate the Structured Implementation Plan:**
    Structure the plan into explicit, sequential steps:
    - **Step 1: Database Migration, Model & Seeder Layer:** Origin migrations, Eloquent models, and realistic Philippine HOA seed records (`database/seeders/`).
-   - **Step 2: Business Logic, Domain Services & Audit Logging:** Dedicated service classes and `AuditLogger::log()` state diff instrumentation.
-   - **Step 3: HTTP, Routing, Validation & Controllers:** Form Requests (`app/Http/Requests/Api/<Feature>/`), Controllers (`app/Http/Controllers/Api/` or Web), and routes (`routes/api.php`, `routes/web.php`).
+   - **Step 2: Business Logic, Domain Services & Audit Logging:** Dedicated service classes in `app/Services/` encapsulating multi-model operations, transactions, and `AuditLogger::log()` state diff instrumentation.
+   - **Step 3: HTTP, Routing, Validation, Resources & Thin Controllers:** Form Requests (`app/Http/Requests/Api/<Feature>/`), Eloquent API Resources (`app/Http/Resources/Api/<Feature>/`), Thin Controllers (`app/Http/Controllers/Api/` or Web) delegating business operations to Domain Services, and routes (`routes/api.php`, `routes/web.php`).
    - **Step 4: Frontend Blade Components & Client Scripting:** Thin views named strictly as `resources/views/features/[feature]/index.blade.php` (or `resources/views/public/[feature]/index.blade.php`), main feature views named `[feature]-view.blade.php`, tables as `[feature]-table.blade.php`, modals as `[operation]-[feature]-modal.blade.php` in `resources/components/features/<feature>/`, and reusable primitives in `resources/components/ui/` and `resources/components/commons/`.
    - **Step 5: Automated Testing & Code Quality (MANDATORY):** 1:1 mirrored Pest test suites (`tests/Feature/Api/`, `tests/Feature/Web/`, `tests/Unit/Services/`), 100% passing assertions, Pint formatting (`vendor/bin/pint --dirty --format agent`), and test documentation in `docs/test/`.
    - **Step 6: Architecture & Session Memory Sync:** Update `docs/architecture/architecture.md` if architectural changes occurred, and append prompt record to `docs/memory/MM-DD-YY-SEQUENCE.md`.

@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -38,9 +39,13 @@ class User extends Authenticatable
         'proof_of_residency_path',
         'role',
         'is_active',
+        'email_verified_at',
         'last_login_at',
         'last_login_ip',
         'household_id',
+        'emergency_contact_name',
+        'emergency_contact_phone',
+        'move_in_date',
         'password',
     ];
 
@@ -65,6 +70,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'last_login_at' => 'datetime',
             'is_active' => 'boolean',
+            'move_in_date' => 'date',
             'password' => 'hashed',
         ];
     }
@@ -161,5 +167,68 @@ class User extends Authenticatable
         }
 
         return $this->roleModel?->hasPermission($permission) ?? false;
+    }
+
+    /**
+     * Scope query to residents only.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeResidents($query)
+    {
+        return $query->where('role', self::ROLE_RESIDENT);
+    }
+
+    /**
+     * Scope query to homeowners.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeHomeowners($query)
+    {
+        return $query->where('role', self::ROLE_RESIDENT)->where('residency_type', 'homeowner');
+    }
+
+    /**
+     * Scope query to tenants.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeTenants($query)
+    {
+        return $query->where('role', self::ROLE_RESIDENT)->where('residency_type', 'tenant');
+    }
+
+    /**
+     * Scope query to dependents.
+     *
+     * @param  Builder<User>  $query
+     */
+    public function scopeDependents($query)
+    {
+        return $query->where('role', self::ROLE_RESIDENT)->where('residency_type', 'dependent');
+    }
+
+    /**
+     * Get a formatted human-readable residency type label.
+     */
+    public function residencyTypeLabel(): string
+    {
+        return match ($this->residency_type) {
+            'homeowner' => 'Homeowner',
+            'tenant' => 'Tenant',
+            'dependent' => 'Dependent',
+            default => 'Resident',
+        };
+    }
+
+    /**
+     * Get full street address in Bagong Nayon 1.
+     */
+    public function formattedAddress(): string
+    {
+        $parts = array_filter([$this->house_no, $this->street_name, 'Bagong Nayon 1, Antipolo City']);
+
+        return implode(', ', $parts);
     }
 }

@@ -3,7 +3,7 @@
 ])
 
 <x-ui.modal id="create-permission-modal" title="Add New Permission" size="lg">
-    <form action="{{ route('admin.permissions.store') }}" method="POST" id="create-permission-form" class="space-y-4">
+    <form action="{{ route('api.permissions.store') }}" method="POST" id="create-permission-form" class="space-y-4">
         @csrf
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -56,23 +56,21 @@
             </div>
         </div>
 
-        <x-slot:footer>
-            <div class="flex items-center justify-end gap-3 w-full">
-                <x-ui.button
-                    type="button"
-                    variant="outline"
-                    data-modal-close
-                >
-                    Cancel
-                </x-ui.button>
-                <x-ui.button
-                    type="submit"
-                    variant="primary"
-                    icon="plus"
-                >
-                    Create Permission
-                </x-ui.button>
-            </div>
-        </x-slot:footer>
+        <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200">
+            <x-ui.button
+                type="button"
+                variant="subtle"
+                data-modal-close
+            >
+                Cancel
+            </x-ui.button>
+            <x-ui.button
+                type="submit"
+                variant="primary"
+                icon="plus"
+            >
+                Create Permission
+            </x-ui.button>
+        </div>
     </form>
 </x-ui.modal>

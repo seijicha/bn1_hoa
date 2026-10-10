@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
+use Illuminate\Support\Carbon;
 
 class AuditLog extends Model
 {
@@ -118,18 +119,20 @@ class AuditLog extends Model
     }
 
     /**
-     * Scope query to filter by date range.
+     * Scope query to filter by date range based on Asia/Manila calendar days.
      *
      * @param  Builder<$this>  $query
      */
     public function scopeDateRange(Builder $query, ?string $startDate, ?string $endDate): Builder
     {
         if (! blank($startDate)) {
-            $query->whereDate('created_at', '>=', $startDate);
+            $from = Carbon::parse($startDate, 'Asia/Manila')->startOfDay()->setTimezone('UTC');
+            $query->where('created_at', '>=', $from);
         }
 
         if (! blank($endDate)) {
-            $query->whereDate('created_at', '<=', $endDate);
+            $to = Carbon::parse($endDate, 'Asia/Manila')->endOfDay()->setTimezone('UTC');
+            $query->where('created_at', '<=', $to);
         }
 
         return $query;

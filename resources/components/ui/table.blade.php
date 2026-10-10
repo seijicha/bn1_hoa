@@ -5,7 +5,7 @@
     'bordered' => false,
 ])
 
-<div {{ $attributes->merge(['class' => 'w-full min-w-full overflow-x-auto' . ($bordered ? ' rounded-xl border border-slate-200 bg-white shadow-xs' : '')]) }} data-table-wrapper>
+<div {{ $attributes->merge(['class' => 'w-full overflow-x-auto' . ($bordered ? ' rounded-xl border border-slate-200 bg-white shadow-xs' : '')]) }} data-table-wrapper>
     <table
         class="w-full min-w-full border-collapse text-sm text-left align-middle"
         data-table
@@ -19,9 +19,9 @@
                         @php
                             $headerText = is_array($header) ? ($header['label'] ?? '') : $header;
                             $isAction = is_string($headerText) && in_array(strtolower(trim($headerText)), ['action', 'actions', 'status / action', 'status/action']);
-                            $alignClass = (is_array($header) && isset($header['align'])) ? "text-{$header['align']}" : ($isAction ? 'text-center' : 'text-left');
+                            $alignClass = (is_array($header) && isset($header['align'])) ? "text-{$header['align']}" : ($isAction ? 'text-right' : 'text-left');
                         @endphp
-                        <th scope="col" class="px-3.5 py-3 text-slate-700 font-bold text-xs uppercase tracking-wider {{ $alignClass }} first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5">
+                        <th scope="col" class="px-3.5 py-3 text-slate-700 font-bold text-xs uppercase tracking-wider {{ $alignClass }} first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5 first:rounded-tl-xl last:rounded-tr-xl">
                             {{ $headerText }}
                         </th>
                     @endforeach

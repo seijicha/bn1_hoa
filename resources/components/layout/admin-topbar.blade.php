@@ -1,5 +1,5 @@
 <header
-    class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-40 shadow-xs"
+    class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 sm:px-6 sticky top-0 z-20 shadow-xs"
     data-admin-topbar>
     <!-- Left: Hamburger & Context / Breadcrumb -->
     <div class="flex items-center gap-3">

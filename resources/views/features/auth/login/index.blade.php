@@ -45,30 +45,22 @@
                 </p>
             </div>
 
-            <!-- Flash Error / Status Alerts -->
+            <!-- Error / Danger Alert -->
             @if (session('error'))
                 <x-ui.alert type="danger" :dismissible="true" class="mb-4">
                     {{ session('error') }}
                 </x-ui.alert>
-            @endif
-
-            @if (session('success'))
-                <x-ui.alert type="success" :dismissible="true" class="mb-4">
-                    {{ session('success') }}
-                </x-ui.alert>
-            @endif
-
-            @if (session('info'))
-                <x-ui.alert type="info" :dismissible="true" class="mb-4">
-                    {{ session('info') }}
-                </x-ui.alert>
-            @endif
-
-            @if ($errors->any())
+            @elseif ($errors->any())
                 <x-ui.alert type="danger" :dismissible="true" class="mb-4">
-                    @foreach ($errors->all() as $error)
-                        <p class="m-0 text-xs">{{ $error }}</p>
-                    @endforeach
+                    @if ($errors->count() === 1)
+                        {{ $errors->first() }}
+                    @else
+                        <div class="space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <p class="m-0 text-xs">{{ $error }}</p>
+                            @endforeach
+                        </div>
+                    @endif
                 </x-ui.alert>
             @endif
 
@@ -99,9 +91,21 @@
                             Forgot password?
                         </button>
                     </div>
-                    <input type="password" id="admin_login_password" name="password"
-                        class="w-full px-3.5 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
-                        placeholder="Enter your security password" required autocomplete="current-password">
+                    <div class="relative flex items-center">
+                        <input type="password" id="admin_login_password" name="password"
+                            class="w-full pl-3.5 pr-10 py-2.5 text-sm bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition"
+                            placeholder="Enter your security password" required autocomplete="current-password">
+                        <button type="button"
+                            class="absolute right-2.5 p-1 text-slate-400 hover:text-slate-600 focus:outline-none bg-transparent border-0 cursor-pointer inline-flex items-center justify-center transition duration-150"
+                            id="toggleAdminPasswordBtn" aria-label="Toggle password visibility">
+                            <span id="eyeIconShow" class="inline-flex items-center">
+                                <x-ui.icon name="eye" :size="16" />
+                            </span>
+                            <span id="eyeIconHide" class="hidden inline-flex items-center">
+                                <x-ui.icon name="eye-off" :size="16" />
+                            </span>
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Remember Me -->
@@ -109,7 +113,7 @@
                     <label class="inline-flex items-center gap-2 cursor-pointer select-none text-xs text-slate-600">
                         <input type="checkbox" name="remember"
                             class="w-4 h-4 rounded border-slate-300 accent-primary cursor-pointer">
-                        <span>Keep me signed in</span>
+                        <span>Remember me</span>
                     </label>
                 </div>
 
@@ -172,6 +176,14 @@
                         $('body').removeClass('overflow-hidden');
                     }
                 }
+
+                $('#toggleAdminPasswordBtn').on('click', function () {
+                    const $pwd = $('#admin_login_password');
+                    const isPassword = $pwd.attr('type') === 'password';
+                    $pwd.attr('type', isPassword ? 'text' : 'password');
+                    $('#eyeIconShow').toggleClass('hidden', isPassword);
+                    $('#eyeIconHide').toggleClass('hidden', !isPassword);
+                });
 
                 $('#adminForgotPasswordBtn, #adminContactHelpBtn').on('click', function () {
                     openAdminModal($adminForgotModal);

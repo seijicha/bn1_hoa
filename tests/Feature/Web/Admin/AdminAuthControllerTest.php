@@ -49,7 +49,7 @@ describe('AdminAuthController', function () {
             ->assertSee('Welcome!')
             ->assertSee('Username or Official Email')
             ->assertSee('Password')
-            ->assertSee('Keep me signed in')
+            ->assertSee('Remember me')
             ->assertSee('Sign In');
     });
 

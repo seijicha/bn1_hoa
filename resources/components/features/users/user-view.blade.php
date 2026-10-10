@@ -86,8 +86,9 @@
     </x-commons.search-filter>
 
     <!-- Users Table Card -->
-    <x-ui.card class="overflow-hidden p-0 shadow-xs">
+    <x-ui.card class="p-0 shadow-xs">
         <x-ui.table
+
             :headers="[
                 'User Account',
                 'Role',
@@ -117,15 +118,22 @@
                                     type="button"
                                     class="font-semibold text-slate-900 text-sm hover:text-primary text-left border-0 bg-transparent p-0 cursor-pointer truncate"
                                     data-view-user
+                                    data-user-name-display
                                     data-user-id="{{ $user->id }}"
                                     data-user-name="{{ $user->name }}"
                                     data-user-username="{{ $user->username }}"
                                     data-user-email="{{ $user->email }}"
                                     data-user-phone="{{ $user->mobile_number }}"
-                                    data-user-role="{{ $displayName }}"
-                                    data-user-residency="{{ $user->residency_type ?? 'Homeowner' }}"
+                                    data-user-role="{{ $user->role }}"
+                                    data-user-role-label="{{ $displayName }}"
+                                    data-user-residency="{{ $user->residency_type ?: 'homeowner' }}"
+                                    data-user-residency-label="{{ $user->residencyTypeLabel() }}"
                                     data-user-house="{{ $user->house_no }}"
                                     data-user-street="{{ $user->street_name }}"
+                                    data-user-emergency-name="{{ $user->emergency_contact_name }}"
+                                    data-user-emergency-phone="{{ $user->emergency_contact_phone }}"
+                                    data-user-move-in-date="{{ $user->move_in_date ? $user->move_in_date->format('Y-m-d') : '' }}"
+                                    data-user-move-in-display="{{ $user->move_in_date ? $user->move_in_date->format('M j, Y') : 'N/A' }}"
                                     data-user-active="{{ $user->is_active ? '1' : '0' }}"
                                     data-user-last-login="{{ $lastLoginStr }}"
                                     data-user-avatar="{{ $userInitial }}"
@@ -183,14 +191,14 @@
                             </span>
 
                             @if($user->id !== auth()->id())
-                                <form action="{{ route('api.users.toggle-status', $user) }}" method="POST" class="inline m-0" data-status-toggle-form>
+                                <form action="{{ route('api.users.toggle-status', $user) }}" method="POST" class="inline m-0" data-user-status-toggle-form>
                                     @csrf
                                     @method('PATCH')
                                     <button
                                         type="submit"
                                         class="p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition duration-150 cursor-pointer border-0 bg-transparent"
                                         title="{{ $user->is_active ? 'Click to deactivate account' : 'Click to activate account' }}"
-                                        data-status-toggle-btn
+                                        data-user-status-toggle-btn
                                     >
                                         <x-ui.icon name="power" :size="13" class="{{ $user->is_active ? 'text-emerald-600' : 'text-slate-400' }}" />
                                     </button>
@@ -215,19 +223,21 @@
                     </td>
 
                     <!-- Actions Dropdown / Menu -->
-                    <td class="px-4 py-3.5 text-center">
-                        <x-ui.dropdown align="right" width="w-44">
-                            <x-slot:trigger>
-                                <button
-                                    type="button"
-                                    class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
-                                    aria-label="User actions"
-                                >
-                                    <x-ui.icon name="more-horizontal" :size="16" />
-                                </button>
-                            </x-slot:trigger>
+                    <td class="px-4 py-3.5 text-right">
+                        <div class="flex items-center justify-end">
+                            <x-ui.dropdown align="right" width="w-44">
+                                <x-slot:trigger>
+                                    <button
+                                        type="button"
+                                        class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
+                                        aria-label="User actions"
+                                    >
+                                        <x-ui.icon name="more-horizontal" :size="16" />
+                                    </button>
+                                </x-slot:trigger>
 
-                            <div class="p-1 space-y-0.5">
+                                <div class="p-1 space-y-0.5">
+
                                 <button
                                     type="button"
                                     class="w-full flex items-center px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
@@ -237,10 +247,16 @@
                                     data-user-username="{{ $user->username }}"
                                     data-user-email="{{ $user->email }}"
                                     data-user-phone="{{ $user->mobile_number }}"
-                                    data-user-role="{{ $displayName }}"
-                                    data-user-residency="{{ $user->residency_type ?? 'Homeowner' }}"
+                                    data-user-role="{{ $user->role }}"
+                                    data-user-role-label="{{ $displayName }}"
+                                    data-user-residency="{{ $user->residency_type ?: 'homeowner' }}"
+                                    data-user-residency-label="{{ $user->residencyTypeLabel() }}"
                                     data-user-house="{{ $user->house_no }}"
                                     data-user-street="{{ $user->street_name }}"
+                                    data-user-emergency-name="{{ $user->emergency_contact_name }}"
+                                    data-user-emergency-phone="{{ $user->emergency_contact_phone }}"
+                                    data-user-move-in-date="{{ $user->move_in_date ? $user->move_in_date->format('Y-m-d') : '' }}"
+                                    data-user-move-in-display="{{ $user->move_in_date ? $user->move_in_date->format('M j, Y') : 'N/A' }}"
                                     data-user-active="{{ $user->is_active ? '1' : '0' }}"
                                     data-user-last-login="{{ $lastLoginStr }}"
                                     data-user-avatar="{{ $userInitial }}"
@@ -258,10 +274,17 @@
                                     data-user-email="{{ $user->email }}"
                                     data-user-phone="{{ $user->mobile_number }}"
                                     data-user-role="{{ $user->role }}"
-                                    data-user-residency="{{ $user->residency_type }}"
+                                    data-user-role-label="{{ $displayName }}"
+                                    data-user-residency="{{ $user->residency_type ?: 'homeowner' }}"
+                                    data-user-residency-label="{{ $user->residencyTypeLabel() }}"
                                     data-user-house="{{ $user->house_no }}"
                                     data-user-street="{{ $user->street_name }}"
+                                    data-user-emergency-name="{{ $user->emergency_contact_name }}"
+                                    data-user-emergency-phone="{{ $user->emergency_contact_phone }}"
+                                    data-user-move-in-date="{{ $user->move_in_date ? $user->move_in_date->format('Y-m-d') : '' }}"
+                                    data-user-move-in-display="{{ $user->move_in_date ? $user->move_in_date->format('M j, Y') : 'N/A' }}"
                                     data-user-active="{{ $user->is_active ? '1' : '0' }}"
+                                    data-user-avatar="{{ $userInitial }}"
                                     data-update-url="{{ route('api.users.update', $user) }}"
                                 >
                                     <span>Edit Details</span>
@@ -281,7 +304,9 @@
                                 @endif
                             </div>
                         </x-ui.dropdown>
-                    </td>
+                    </div>
+                </td>
+
                 </tr>
             @empty
                 <tr>
@@ -301,11 +326,9 @@
         </x-ui.table>
 
         <!-- Pagination Section -->
-        @if($users->hasPages() || $users->total() > 0)
-            <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
-                {{ $users->links() }}
-            </div>
-        @endif
+        <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
+            {{ $users->links() }}
+        </div>
     </x-ui.card>
 </div>
 

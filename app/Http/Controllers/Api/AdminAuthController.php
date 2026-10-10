@@ -1,11 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Api\Auth\AdminLoginRequest;
-use App\Models\User;
-use App\Services\AuditLogger;
+use App\Services\AuthenticationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,6 +14,10 @@ use Illuminate\View\View;
 
 class AdminAuthController extends Controller
 {
+    public function __construct(
+        protected AuthenticationService $authService
+    ) {}
+
     /**
      * Display the dedicated administrative login form.
      */
@@ -30,20 +35,7 @@ class AdminAuthController extends Controller
      */
     public function login(AdminLoginRequest $request): RedirectResponse
     {
-        $request->authenticate();
-
-        $request->session()->regenerate();
-
-        /** @var User $user */
-        $user = Auth::user();
-
-        AuditLogger::log(
-            action: 'auth.admin_login',
-            description: "Administrator '{$user->name}' ({$user->roleLabel()}) successfully logged in.",
-            module: 'Authentication',
-            auditable: $user,
-            user: $user,
-        );
+        $user = $this->authService->loginAdmin($request);
 
         return redirect()->intended(route('admin.dashboard'))
             ->with('success', "Welcome back, {$user->name} ({$user->roleLabel()})!");
@@ -54,23 +46,7 @@ class AdminAuthController extends Controller
      */
     public function logout(Request $request): RedirectResponse
     {
-        /** @var User|null $user */
-        $user = Auth::user();
-
-        if ($user) {
-            AuditLogger::log(
-                action: 'auth.admin_logout',
-                description: "Administrator '{$user->name}' signed out of the administrative console.",
-                module: 'Authentication',
-                auditable: $user,
-                user: $user,
-            );
-        }
-
-        Auth::logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $this->authService->logoutAdmin($request);
 
         return redirect()->route('admin.login')
             ->with('info', 'You have been safely signed out of the HOA Administrative Console.');

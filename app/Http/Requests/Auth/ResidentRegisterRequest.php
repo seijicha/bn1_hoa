@@ -32,6 +32,9 @@ class ResidentRegisterRequest extends FormRequest
             'house_no' => ['required', 'string', 'max:50'],
             'street_name' => ['required', 'string', 'max:150'],
             'residency_type' => ['required', 'string', 'in:homeowner,tenant,dependent'],
+            'emergency_contact_name' => ['nullable', 'string', 'max:150'],
+            'emergency_contact_phone' => ['nullable', 'string', 'max:25'],
+            'move_in_date' => ['nullable', 'date'],
             'proof_of_residency' => ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
             'password' => ['required', 'string', 'confirmed', Password::min(8)],
         ];

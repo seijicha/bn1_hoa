@@ -57,19 +57,22 @@
         </div>
 
         <!-- Roles Table Card -->
-        <x-ui.card class="overflow-hidden p-0 shadow-xs">
+        <x-ui.card class="p-0 shadow-xs">
             <x-ui.table :headers="[
+
         'Display Name',
         'Name',
         'Description',
         'Actions',
-    ]" :hover="true" id="roles-directory-table">
+    ]" :hover="true"
+                id="roles-directory-table">
                 @forelse($roles as $role)
                     @php
                         $assignedUsers = $role->users_count ?? $role->users()->count();
+                        $isSystemRole = $role->isSystem();
+                        $canDelete = !$isSystemRole && $assignedUsers === 0;
                     @endphp
-                    <tr class="transition duration-100 hover:bg-slate-50/70"
-                        data-role-row="{{ $role->id }}">
+                    <tr class="transition duration-100 hover:bg-slate-50/70" data-role-row="{{ $role->id }}">
                         <!-- Display Name -->
                         <td class="px-4 py-3.5">
                             <span class="font-semibold text-slate-900 text-sm" data-role-row-display-name>
@@ -82,8 +85,8 @@
                             <code
                                 class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200"
                                 data-role-row-name>
-                                {{ $role->name }}
-                            </code>
+                                    {{ $role->name }}
+                                </code>
                         </td>
 
                         <!-- Description -->
@@ -91,33 +94,59 @@
                             <span data-role-row-description>{{ $role->description ?: 'No description provided.' }}</span>
                         </td>
 
-                        <!-- Actions (Icon Only) -->
+                        <!-- Actions (3-Dots Menu) -->
                         <td class="px-4 py-3.5 text-right">
-                            <div class="flex items-center justify-end gap-1">
-                                <!-- Edit Role -->
-                                <button type="button"
-                                    class="p-1.5 rounded-md text-slate-500 hover:text-primary hover:bg-slate-100 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
-                                    title="Edit Role" data-edit-role data-role-id="{{ $role->id }}"
-                                    data-role-name="{{ $role->name }}" data-role-display-name="{{ $role->display_name }}"
-                                    data-role-description="{{ $role->description }}"
-                                    data-update-url="{{ route('api.roles.update', $role) }}">
-                                    <x-ui.icon name="pencil" :size="15" />
-                                </button>
+                            <div class="flex items-center justify-end">
+                                <x-ui.dropdown align="right" width="w-48">
+                                    <x-slot:trigger>
+                                        <button
+                                            type="button"
+                                            class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
+                                            aria-label="Role actions"
+                                        >
+                                            <x-ui.icon name="more-horizontal" :size="16" />
+                                        </button>
+                                    </x-slot:trigger>
 
-                                <!-- Delete Role (if unassigned) -->
-                                @if($assignedUsers === 0)
-                                    <button type="button"
-                                        class="p-1.5 rounded-md text-slate-500 hover:text-red-600 hover:bg-red-50 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
-                                        title="Delete Role"
-                                        data-delete-role
-                                        data-role-id="{{ $role->id }}"
-                                        data-role-name="{{ $role->display_name }}"
-                                        data-delete-url="{{ route('api.roles.destroy', $role) }}">
-                                        <x-ui.icon name="trash-2" :size="15" />
-                                    </button>
-                                @endif
+                                    <div class="p-1 space-y-0.5">
+                                        <!-- Edit Role -->
+                                        <button
+                                            type="button"
+                                            class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
+                                            data-modal-target="#edit-role-modal"
+                                            data-edit-role
+                                            data-role-id="{{ $role->id }}"
+                                            data-role-name="{{ $role->name }}"
+                                            data-role-display-name="{{ $role->display_name }}"
+                                            data-role-description="{{ $role->description }}"
+                                            data-update-url="{{ route('api.roles.update', $role) }}"
+                                        >
+                                            <x-ui.icon name="edit-3" :size="14" class="text-slate-400" />
+                                            <span>Edit Details</span>
+                                        </button>
+
+                                        <div class="my-1 border-t border-slate-100"></div>
+
+                                        <!-- Delete Role -->
+                                        <button
+                                            type="button"
+                                            class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
+                                            data-action="delete-role"
+                                            data-delete-role
+                                            data-role-id="{{ $role->id }}"
+                                            data-role-name="{{ $role->display_name }}"
+                                            data-assigned-users="{{ $assignedUsers }}"
+                                            data-is-system="{{ $isSystemRole ? 'true' : 'false' }}"
+                                            data-delete-url="{{ route('api.roles.destroy', $role) }}"
+                                        >
+                                            <x-ui.icon name="trash-2" :size="14" class="text-red-500" />
+                                            <span>Delete Role</span>
+                                        </button>
+                                    </div>
+                                </x-ui.dropdown>
                             </div>
                         </td>
+
                     </tr>
                 @empty
                     <tr>
@@ -144,19 +173,17 @@
                     Grant or revoke granular administrative, operational, and portal capabilities for each role.
                 </p>
             </div>
-            <div class="flex items-center gap-3 shrink-0">
-                @if($activeRole)
-                    <x-ui.button type="submit" form="permissions-matrix-form" variant="primary" size="md" icon="check">
-                        Save Changes
-                    </x-ui.button>
-                @endif
-            </div>
         </div>
 
         <!-- Role Tabs -->
         <x-ui.tabs :items="$roleTabs" />
 
         @if($activeRole)
+            @php
+                $isAdminRole = $activeRole->name === 'admin';
+            @endphp
+
+
             <form action="{{ route('api.roles.permissions.sync', $activeRole) }}" method="POST"
                 id="permissions-matrix-form">
                 @csrf
@@ -199,7 +226,7 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <button type="button"
-                                        class="text-xs font-semibold text-primary hover:text-primary-hover bg-transparent border-0 cursor-pointer p-0 select-none"
+                                        class="text-xs font-semibold text-primary hover:text-primary-hover bg-transparent border-0 cursor-pointer p-0 select-none {{ $isAdminRole ? 'hidden' : '' }}"
                                         data-toggle-module-perms="{{ $moduleSlug }}">
                                         Toggle All
                                     </button>
@@ -209,7 +236,7 @@
                             <!-- Accordion Module Permissions Rows (Initially Closed) -->
                             @foreach($modulePermissions as $perm)
                                 @php
-                                    $isGranted = $activeRole->hasPermission($perm->name);
+                                    $isGranted = $isAdminRole || $activeRole->hasPermission($perm->name);
                                 @endphp
                                 <tr class="hidden transition duration-100 hover:bg-slate-50/70 border-b border-slate-100"
                                     data-accordion-row="{{ $moduleSlug }}">
@@ -229,8 +256,8 @@
                                     <td class="px-3.5 py-3.5">
                                         <code
                                             class="text-xs font-mono bg-slate-100 text-slate-700 px-2 py-0.5 rounded border border-slate-200">
-                                                                    {{ $perm->name }}
-                                                                </code>
+                                            {{ $perm->name }}
+                                        </code>
                                     </td>
 
                                     <!-- Category -->
@@ -241,7 +268,7 @@
                                     <!-- Access Status Toggle -->
                                     <td class="px-4 py-3.5 text-right">
                                         <div class="flex items-center justify-end">
-                                            <x-ui.toggle name="permissions[]" :value="$perm->id" :checked="$isGranted"
+                                            <x-ui.toggle name="permissions[]" :value="$perm->id" :checked="$isGranted" :disabled="$isAdminRole"
                                                 data-perm-checkbox="{{ $moduleSlug }}" />
                                         </div>
                                     </td>
@@ -266,3 +293,4 @@
 <!-- ========================================== -->
 <x-features.roles.create-role-modal />
 <x-features.roles.edit-role-modal />
+<x-features.roles.delete-role-modal />

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use Illuminate\Support\Facades\Route;
@@ -18,6 +19,18 @@ use Illuminate\Support\Facades\Route;
 
 // Protected API Routes with RBAC Middleware (Session/Web or Sanctum Auth)
 Route::middleware(['web', 'admin'])->group(function () {
+    // Homeowners & Tenants Directory (RBAC: residents.directory)
+    Route::middleware('permission:residents.directory')->group(function () {
+        Route::patch('residents/{resident}/toggle-status', [ResidentController::class, 'toggleStatus'])->name('api.residents.toggle-status');
+        Route::apiResource('residents', ResidentController::class)->names([
+            'index' => 'api.residents.index',
+            'store' => 'api.residents.store',
+            'show' => 'api.residents.show',
+            'update' => 'api.residents.update',
+            'destroy' => 'api.residents.destroy',
+        ]);
+    });
+
     // User Accounts Management (RBAC: administration.users)
     Route::middleware('permission:administration.users')->group(function () {
         Route::patch('users/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('api.users.toggle-status');
@@ -33,6 +46,7 @@ Route::middleware(['web', 'admin'])->group(function () {
 
     // Roles & Permissions Matrix (RBAC: administration.roles)
     Route::middleware('permission:administration.roles')->group(function () {
+        Route::post('permissions', [RoleController::class, 'storePermission'])->name('api.permissions.store');
         Route::post('roles/{role}/permissions', [RoleController::class, 'syncPermissions'])->name('api.roles.permissions.sync');
         Route::apiResource('roles', RoleController::class)->names([
             'index' => 'api.roles.index',

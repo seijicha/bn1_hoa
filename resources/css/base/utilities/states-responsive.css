@@ -107,6 +107,8 @@
 .hover\:border-slate-500:hover { border-color: #64748b; }
 .hover\:border-gray-300:hover { border-color: #d1d5db; }
 .hover\:border-gray-400:hover { border-color: #9ca3af; }
+.hover\:border-white:hover { border-color: #ffffff; }
+.hover\:border-white\/40:hover { border-color: rgba(255, 255, 255, 0.4); }
 
 .hover\:opacity-50:hover { opacity: 0.5; }
 .hover\:opacity-60:hover { opacity: 0.6; }

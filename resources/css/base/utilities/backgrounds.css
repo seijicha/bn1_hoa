@@ -373,9 +373,18 @@
 
 /* Common Surface Glass & Dark Alpha Modifiers */
 .bg-primary\/10 { background-color: rgba(15, 118, 74, 0.1); }
+.bg-primary\/15 { background-color: rgba(15, 118, 74, 0.15); }
 .bg-primary\/20 { background-color: rgba(15, 118, 74, 0.2); }
+.bg-primary\/25 { background-color: rgba(15, 118, 74, 0.25); }
 .bg-primary\/30 { background-color: rgba(15, 118, 74, 0.3); }
+.bg-primary\/35 { background-color: rgba(15, 118, 74, 0.35); }
+.bg-primary\/40 { background-color: rgba(15, 118, 74, 0.4); }
+.bg-primary\/50 { background-color: rgba(15, 118, 74, 0.5); }
+.bg-primary\/60 { background-color: rgba(15, 118, 74, 0.6); }
+.bg-primary\/70 { background-color: rgba(15, 118, 74, 0.7); }
+.bg-primary\/75 { background-color: rgba(15, 118, 74, 0.75); }
 .bg-primary\/80 { background-color: rgba(15, 118, 74, 0.8); }
+.bg-primary\/85 { background-color: rgba(15, 118, 74, 0.85); }
 .bg-primary\/90 { background-color: rgba(15, 118, 74, 0.9); }
 
 .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }

@@ -113,7 +113,7 @@
                                 <h4 class="text-base font-bold text-slate-900 mb-1">Digital service portal</h4>
                                 <p class="text-sm leading-relaxed text-slate-700 m-0">The HOA launches its online
                                     portal for advisories, facility rentals,
-                                    and digital guest gate passes.</p>
+                                    and community service requests.</p>
                             </div>
                         </div>
                     </div>

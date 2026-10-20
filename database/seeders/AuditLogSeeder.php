@@ -83,10 +83,10 @@ class AuditLogSeeder extends Seeder
                 'new_values' => [
                     'permissions' => [
                         'finance.cashier', 'finance.receipts', 'finance.ledger', 'finance.reports',
-                        'residents.directory', 'residents.verifications', 'residents.households',
+                        'residents.directory', 'residents.verifications',
                         'facilities.calendar', 'facilities.court', 'facilities.hall_park',
-                        'security.gate_passes', 'security.blotter', 'maintenance.tickets',
-                        'maintenance.assets', 'governance.advisories', 'governance.resolutions',
+                        'maintenance.tickets', 'maintenance.assets',
+                        'governance.advisories', 'governance.resolutions',
                         'administration.users', 'administration.roles',
                     ],
                 ],

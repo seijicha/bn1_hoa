@@ -52,20 +52,20 @@
             trendVariant="warning"
         />
 
-        <!-- Expected Visitors Today -->
+        <!-- Registered Community Members -->
         <x-ui.stat-card
-            title="Gate Passes"
-            value="14 Expected"
-            icon="car"
+            title="Registered Residents"
+            value="342 Active"
+            icon="users"
             variant="blue"
-            trend="4 pending"
-            trendVariant="neutral"
+            trend="12 new"
+            trendVariant="success"
         />
     </div>
 
     <!-- 2. Main Two-Column Work Area -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <!-- Left 2-Columns: Dues Cashiering, Amenities & Gate Passes -->
+        <!-- Left 2-Columns: Dues Cashiering & Amenities -->
         <div class="lg:col-span-2 space-y-5">
             
             <!-- In-Person Dues & Recent Cashier Receipts -->
@@ -184,46 +184,33 @@
                 </x-ui.table>
             </x-ui.card>
 
-            <!-- Visitor & Guest Gate Pass Clearance Queue -->
+            <!-- Community Security Hotlines & Outposts -->
             <x-ui.card
-                title="Gate Passes"
-                subtitle="Visitor and entry queue"
+                title="Security Outposts"
+                subtitle="Community guard stations and dispatch"
                 bodyClass="p-0 overflow-x-auto"
             >
-                <x-ui.table :headers="['Visitor', 'Destination', 'Time', 'Status / Action']">
+                <x-ui.table :headers="['Station', 'Location', 'Personnel', 'Contact / Status']">
                     <tr>
                         <td class="px-3.5 py-2.5 font-medium text-slate-900 text-xs">
-                            Reynaldo Mendoza
-                            <span class="block text-xs text-slate-500 font-normal">Visitor</span>
+                            Gate 1 Main Guardhouse
+                            <span class="block text-xs text-slate-500 font-normal">24/7 Operations</span>
                         </td>
-                        <td class="px-3.5 py-2.5 text-slate-700 text-xs">
-                            Dela Cruz Family
-                            <span class="block text-xs text-slate-500 font-normal">Blk 12 Lot 4</span>
-                        </td>
-                        <td class="px-3.5 py-2.5 text-slate-600 text-xs">Today, 3:30 PM</td>
-                        <td class="px-3.5 py-2.5 text-center">
-                            <div class="flex items-center justify-center gap-1.5">
-                                <x-ui.tooltip text="Approve Entry">
-                                    <x-ui.button variant="primary" size="sm" icon="check" aria-label="Approve Pass" />
-                                </x-ui.tooltip>
-                                <x-ui.tooltip text="Deny Entry">
-                                    <x-ui.button variant="subtle" size="sm" icon="x" aria-label="Deny Pass" />
-                                </x-ui.tooltip>
-                            </div>
+                        <td class="px-3.5 py-2.5 text-slate-700 text-xs">Phase 1 Entrance</td>
+                        <td class="px-3.5 py-2.5 text-slate-600 text-xs">2 Guards on Duty</td>
+                        <td class="px-3.5 py-2.5 text-center text-xs font-semibold text-emerald-700">
+                            Active &bull; (02) 8696-1234
                         </td>
                     </tr>
                     <tr>
                         <td class="px-3.5 py-2.5 font-medium text-slate-900 text-xs">
-                            Lalamove Delivery
-                            <span class="block text-xs text-slate-500 font-normal">Plate: NDX 5421</span>
+                            Gate 2 East Outpost
+                            <span class="block text-xs text-slate-500 font-normal">Secondary Gate</span>
                         </td>
-                        <td class="px-3.5 py-2.5 text-slate-700 text-xs">
-                            Roberto Santos
-                            <span class="block text-xs text-slate-500 font-normal">Blk 2 Lot 15</span>
-                        </td>
-                        <td class="px-3.5 py-2.5 text-slate-600 text-xs">Today, 4:00 PM</td>
+                        <td class="px-3.5 py-2.5 text-slate-700 text-xs">Phase 2 Perimeter</td>
+                        <td class="px-3.5 py-2.5 text-slate-600 text-xs">1 Guard on Duty</td>
                         <td class="px-3.5 py-2.5 text-center text-xs font-semibold text-emerald-700">
-                            Pre-Approved
+                            Active &bull; Roving
                         </td>
                     </tr>
                 </x-ui.table>
@@ -238,6 +225,11 @@
                 subtitle="Pending resident registrations"
                 bodyClass="p-0 overflow-x-auto"
             >
+                <x-slot:headerAction>
+                    <a href="{{ route('admin.verifications.index') }}" class="text-xs font-semibold text-primary hover:text-primary-hover no-underline">
+                        View all &rarr;
+                    </a>
+                </x-slot:headerAction>
                 <x-ui.table :headers="['Applicant', 'Action']">
                     <tr>
                         <td class="px-3.5 py-2.5 text-xs">
@@ -288,7 +280,7 @@
                 </x-ui.table>
             </x-ui.card>
 
-            <!-- Maintenance & Blotter Quick Summary -->
+            <!-- Maintenance Quick Summary -->
             <x-ui.card
                 title="Service Tickets"
                 subtitle="Maintenance requests and issues"

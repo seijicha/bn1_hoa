@@ -7,6 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -155,6 +157,46 @@ class User extends Authenticatable
     public function roleModel(): BelongsTo
     {
         return $this->belongsTo(Role::class, 'role', 'name');
+    }
+
+    /**
+     * Get all account verifications submitted by the user.
+     *
+     * @return HasMany<AccountVerification, $this>
+     */
+    public function verifications(): HasMany
+    {
+        return $this->hasMany(AccountVerification::class, 'user_id');
+    }
+
+    /**
+     * Get the most recent account verification request.
+     *
+     * @return HasOne<AccountVerification, $this>
+     */
+    public function latestVerification(): HasOne
+    {
+        return $this->hasOne(AccountVerification::class, 'user_id')->latestOfMany();
+    }
+
+    /**
+     * Get the household this user belongs to as a resident or dependent.
+     *
+     * @return BelongsTo<Household, $this>
+     */
+    public function household(): BelongsTo
+    {
+        return $this->belongsTo(Household::class, 'household_id');
+    }
+
+    /**
+     * Get the household where this user is the designated household head.
+     *
+     * @return HasOne<Household, $this>
+     */
+    public function headedHousehold(): HasOne
+    {
+        return $this->hasOne(Household::class, 'household_head_id');
     }
 
     /**

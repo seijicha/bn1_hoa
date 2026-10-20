@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
@@ -28,6 +29,17 @@ Route::middleware(['web', 'admin'])->group(function () {
             'show' => 'api.residents.show',
             'update' => 'api.residents.update',
             'destroy' => 'api.residents.destroy',
+        ]);
+    });
+
+    // Account Verifications Review (RBAC: residents.verifications)
+    Route::middleware('permission:residents.verifications')->group(function () {
+        Route::post('verifications/{verification}/approve', [AccountVerificationController::class, 'approve'])->name('api.verifications.approve');
+        Route::post('verifications/{verification}/reject', [AccountVerificationController::class, 'reject'])->name('api.verifications.reject');
+        Route::apiResource('verifications', AccountVerificationController::class)->only(['index', 'show', 'destroy'])->names([
+            'index' => 'api.verifications.index',
+            'show' => 'api.verifications.show',
+            'destroy' => 'api.verifications.destroy',
         ]);
     });
 

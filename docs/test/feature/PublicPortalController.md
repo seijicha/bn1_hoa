@@ -87,22 +87,7 @@ php artisan test --compact
   - [x] Assert contains "Rental guidelines"
 - **Result:** Pass ✅
 
-### 5. `guestGatePass()` / Public Visitor Gate Pass Page
-- **Goal:** Verify public display of the purpose section, sample digital pass card with QR code, 5-step process from request to entry, 3-column rules & guidelines cards, and the sign-in CTA banner.
-- **Assertions:**
-  - [x] Assert HTTP 200 OK (`assertOk()`)
-  - [x] Assert view is `public.guest-gate-pass` (`assertViewIs('public.guest-gate-pass')`)
-  - [x] Assert contains "A digital pass for every visitor"
-  - [x] Assert contains "Purpose of the gate pass system"
-  - [x] Assert contains "SAMPLE DIGITAL PASS"
-  - [x] Assert contains "Five steps from request to entry"
-  - [x] Assert contains "Visitor requirements"
-  - [x] Assert contains "Gate pass rules"
-  - [x] Assert contains "Visitor guidelines"
-  - [x] Assert contains "Request a Guest Gate Pass"
-- **Result:** Pass ✅
-
-### 6. `contact()` / Contact Us & Inquiry Page
+### 5. `contact()` / Contact Us & Inquiry Page
 - **Goal:** Verify public display of deep forest green hero banner, 4 quick contact cards (Address, Contact numbers, Email, Office hours), split 2-column layout with "Message the HOA office" inquiry form, and 7 "Frequently asked questions" accordion items.
 - **Assertions:**
   - [x] Assert HTTP 200 OK (`assertOk()`)

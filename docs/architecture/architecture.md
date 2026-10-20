@@ -5,7 +5,7 @@
 
 ## 1. Executive Overview & Design Philosophy
 
-The **Barangay Bagong Nayon 1 Homeowners Association (BN1 HOA) Service Portal** is an integrated full-stack web application built on **Laravel 12 (PHP 8.5)**, **Blade Components**, and **jQuery**. It serves as the primary digital operations platform for community administration, resident services, security gate management, facility reservations, financial audits, and governance workflows.
+The **Barangay Bagong Nayon 1 Homeowners Association (BN1 HOA) Service Portal** is an integrated full-stack web application built on **Laravel 12 (PHP 8.5)**, **Blade Components**, and **jQuery**. It serves as the primary digital operations platform for community administration, resident services, facility reservations, financial audits, and governance workflows.
 
 ### Architectural Tenets
 1. **Flexible, Modular Evolution:** Built around domain services, atomic UI primitives, and clear layer boundaries that facilitate rapid, agile feature iteration without rigid phase dependencies.
@@ -69,13 +69,18 @@ Controllers must **NEVER** serve as catch-all dump files for multi-layer backend
 ### 3.3 Domain Service Layer & Eloquent API Resources
 - **Domain Services (`app/Services/`):** Business logic, metrics aggregation, state transitions, and database transactions reside in dedicated service classes:
   - `ResidentService`: Homeowner and tenant directory pagination, multi-facet filtering (residency type, street, status, verification), metrics aggregation, resident registrations, updates, active state toggles, deletions, and audit telemetry.
+  - `AccountVerificationService`: Account verification directory filtering (status, classification, street), summary metrics aggregation, verification creation, transactional approvals with account activation, rejections with mandatory rationale, ticket deletions, and audit telemetry.
+  - `HouseholdService`: Households directory pagination and multi-facet filtering (block, street, occupancy classification, status), blocks management, summary metrics aggregation, household code formatting (`HH-B{block}L{lot}`), transactional creation, member association/dissociation, block capacity checks, and audit telemetry.
   - `UserService`: User pagination, search/role/status filters, metric calculations, password hashing, residency logic, creation, updates, self-action guards, and audit telemetry.
   - `RoleService`: Role management data, module-grouped permissions, system role guards, permission synchronization, role mutations, and audit telemetry.
   - `AuditLogService`: Audit trail filtering (search, module, action, date ranges), summary metrics calculation, and filter dropdown options.
   - `AuthenticationService`: Admin and resident authentication, session management, file uploads for resident registration proofs, and login/logout audit logging.
   - `AuditLogger`: Centralized helper providing `AuditLogger::log()` and `AuditLogger::auth()`. Automatically sanitizes sensitive keys (passwords, tokens), resolves active user IDs, and extracts client IP/user-agent metadata into `audit_logs`.
 - **Eloquent API Resources (`app/Http/Resources/Api/`):**
+  - `HouseholdResource`: Standardizes household API payloads (`id`, `household_code`, `name`, `block_id`, `block_number`, `lot_number`, `street_name`, `full_address`, `short_address`, `occupancy_type`, `occupancy_type_label`, `occupancy_status`, `occupancy_status_label`, `status_badge_variant`, `members_count`, `vehicles_count`, `pets_count`, `contact_number`, `emergency_contact_name`, `emergency_contact_phone`, `move_in_date`, `notes`, loaded `head`, `members`, and `block` details, ISO timestamps).
+  - `BlockResource`: Standardizes community block API payloads (`id`, `block_number`, `formatted_name`, `street_name`, `phase`, `total_lots`, `occupied_lots`, `vacant_lots`, `occupancy_rate`, `description`, ISO timestamps).
   - `ResidentResource`: Standardizes resident API payloads (`id`, `name`, `username`, `email`, `mobile_number`, `house_no`, `street_name`, `full_address`, `residency_type`, `residency_type_label`, `is_active`, `is_verified`, `emergency_contact_name`, `emergency_contact_phone`, `move_in_date`, ISO timestamps).
+  - `AccountVerificationResource`: Standardizes account verification API payloads (`id`, `user_id`, `status`, `status_label`, `status_badge_variant`, `document_type`, `document_type_label`, `document_path`, `has_document`, `admin_notes`, `rejection_reason`, `reviewed_by`, `reviewer_name`, `reviewed_at`, `submitted_at`, nested `applicant` details, ISO timestamps).
   - `UserResource`: Standardizes user API payloads (`id`, `name`, `username`, `email`, `role`, `role_label`, `is_active`, `residency_type`, ISO timestamps).
   - `RoleResource`: Standardizes role payloads (`id`, `name`, `display_name`, `is_system`, loaded permissions and counts).
   - `AuditLogResource`: Standardizes immutable audit trail entries (`action`, `module`, `description`, `old_values`, `new_values`, `ip_address`, `formatted_created_at`).
@@ -100,6 +105,8 @@ resources/
 │   ├── features/                   # Authenticated feature view folders
 │   │   ├── residents/
 │   │   │   └── index.blade.php     # Route views MUST ALWAYS be named index.blade.php
+│   │   ├── verifications/
+│   │   │   └── index.blade.php
 │   │   ├── users/
 │   │   │   └── index.blade.php
 │   │   ├── roles/
@@ -118,8 +125,6 @@ resources/
 │   │   │   │   └── index.blade.php
 │   │   │   └── register/
 │   │   │       └── index.blade.php
-│   │   └── gate-pass/
-│   │       └── index.blade.php
 │   └── layouts/                    # Master layout shells (admin, app, guest)
 └── components/                     # Blade component registry (Blade::anonymousComponentPath)
     ├── ui/                         # Primitive atomic elements (<x-ui.*>)
@@ -143,6 +148,13 @@ resources/
     │   │   ├── view-resident-modal.blade.php
     │   │   ├── edit-resident-modal.blade.php
     │   │   └── delete-resident-modal.blade.php
+    │   ├── verifications/
+    │   │   ├── verification-view.blade.php
+    │   │   ├── verification-table.blade.php
+    │   │   ├── view-verification-modal.blade.php
+    │   │   ├── approve-verification-modal.blade.php
+    │   │   ├── reject-verification-modal.blade.php
+    │   │   └── delete-verification-modal.blade.php
     │   ├── users/                  
     │   │   ├── user-view.blade.php         # Main view: ALWAYS named [feature]-view.blade.php
     │   │   ├── user-table.blade.php        # Table: ALWAYS named [feature]-table.blade.php
@@ -184,6 +196,7 @@ resources/js/
 │   └── toast.js             # Toast notification engine (success, error, warning)
 └── features/                # Domain-specific client logic, state management & modal hydration
     ├── residents.js         # Homeowners & tenants modal population, dossier hydration, AJAX CRUD
+    ├── verifications.js     # Resident application review, proof document inspection, approval/rejection AJAX
     ├── roles.js             # Dynamic role & permission matrix state transitions
     └── users.js             # User account modal population, password resets, status toggles
 ```
@@ -214,21 +227,19 @@ Every domain entity is backed by an Eloquent model, strict foreign keys, and ded
 ```
 
 * **`users`**: Base credentials, names, mobile numbers, roles, and status (`active`, `suspended`, `pending_verification`).
+* **`account_verifications`**: Resident registration verification tickets storing `user_id`, `status` (`pending`, `approved`, `rejected`), `document_type`, `document_path`, `admin_notes`, `rejection_reason`, `reviewed_by`, `reviewed_at`, and `submitted_at`.
 * **`roles`**: System role definitions (`admin`, `staff`, `resident`, `guard`, or custom).
 * **`permissions`**: Granular system capabilities scoped by module (`users.create`, `roles.view`, `finance.manage`).
 * **`audit_logs`**: Immutable audit records storing `user_id`, `module`, `action`, `description`, `old_values` (JSON), `new_values` (JSON), `ip_address`, and `user_agent`.
 
-### 5.2 Community & Household Domains
-* **`households`**: Residential lot/block units representing the tenant boundary.
-* **`vehicles`**: Household vehicle registry, plate numbers, and RFID/decal tracking.
+### 5.2 Resident & Community Domains
+* **`vehicles`**: Resident vehicle registry, plate numbers, and RFID/decal tracking.
 * **`pets`**: Pet registry with vaccination tracking and renewal reminders.
 
 ### 5.3 Amenity & Operations Domains
 * **`facilities`**: Amenity listings (clubhouse, basketball court, pavilion) with hourly rates and rules.
 * **`facility_reservations`**: Amenity bookings with composite indexes `(facility_id, date, start_time, end_time)` and row-level locking to prevent double-booking.
-* **`gate_passes`**: Visitor pre-authorizations with 6-digit access PINs and QR codes verified at guard kiosks.
 * **`documents`**: Document repository for bylaws, financial audits, and permits with signed URL downloads.
-* **`incident_reports`**: Community violations and incident cases with photo attachments and admin resolution notes.
 * **`vendors` & `vendor_contracts`**: Approved vendor directory and maintenance contract lifecycles.
 * **`notifications_log`**: Outbound SMS/email notification audit log for idempotency and delivery tracking.
 

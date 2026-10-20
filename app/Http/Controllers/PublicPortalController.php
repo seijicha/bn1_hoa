@@ -39,14 +39,6 @@ class PublicPortalController extends Controller
     }
 
     /**
-     * Display the guest and visitor gate pass request and information page.
-     */
-    public function guestGatePass(): View
-    {
-        return view('public.gate-pass.index');
-    }
-
-    /**
      * Display the contact information, emergency hotlines, and FAQs page.
      */
     public function contact(): View

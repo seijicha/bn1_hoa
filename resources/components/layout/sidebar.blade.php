@@ -28,12 +28,6 @@
                 </a>
             </li>
             <li class="w-full">
-                <a href="/gate-passes" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('gate-passes*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="shield-check" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Gate Passes</span>
-                </a>
-            </li>
-            <li class="w-full">
                 <a href="/vehicles" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('vehicles*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
                     <x-ui.icon name="car" :size="18" class="w-5 h-5 shrink-0" />
                     <span>Vehicles & RFID</span>
@@ -43,12 +37,6 @@
                 <a href="/pets" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('pets*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
                     <x-ui.icon name="dog" :size="18" class="w-5 h-5 shrink-0" />
                     <span>Pet Registry</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/incidents" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('incidents*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="alert-triangle" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Report Incident</span>
                 </a>
             </li>
             <li class="w-full">

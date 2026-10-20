@@ -7,6 +7,7 @@ import { initCustomSelects } from './core/custom-select';
 import { initUserManagement } from './features/users';
 import { initRoleManagement } from './features/roles';
 import { initResidentManagement } from './features/residents';
+import { initVerificationManagement } from './features/verifications';
 import { initAuditManagement } from './features/audit';
 import { initHomeIntroTransition } from './features/home-intro';
 
@@ -19,6 +20,7 @@ $(document).ready(function() {
     initUserManagement();
     initRoleManagement();
     initResidentManagement();
+    initVerificationManagement();
     initAuditManagement();
     initHomeIntroTransition();
 

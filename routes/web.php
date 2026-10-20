@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AdminAuthController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\DashboardController;
@@ -28,8 +29,6 @@ Route::controller(PublicPortalController::class)->group(function () {
     Route::get('/advisories', 'advisories')->name('public.advisories');
     Route::get('/amenities', 'amenities')->name('public.amenities');
     Route::get('/amenities/guidelines', 'amenities'); // Alias for backward compatibility
-    Route::get('/gate-pass', 'guestGatePass')->name('public.guest-gate-pass');
-    Route::get('/gate-pass/request', 'guestGatePass'); // Alias for backward compatibility
     Route::get('/contact', 'contact')->name('public.contact');
 });
 
@@ -59,6 +58,11 @@ Route::middleware('admin')->group(function () {
     Route::get('/residents', [ResidentController::class, 'index'])
         ->middleware('permission:residents.directory')
         ->name('admin.residents.index');
+
+    // Account Verifications Review View Page (RBAC: residents.verifications)
+    Route::get('/verifications', [AccountVerificationController::class, 'index'])
+        ->middleware('permission:residents.verifications')
+        ->name('admin.verifications.index');
 
     // User Accounts Management View Page (RBAC: administration.users)
     Route::get('/users', [UserController::class, 'index'])

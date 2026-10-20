@@ -59,21 +59,6 @@ describe('PublicPortalController', function () {
             ->assertSee('Rental guidelines', false);
     });
 
-    it('renders the guest gate pass page with process steps, rules, and sample preview', function () {
-        $response = get(route('public.guest-gate-pass'));
-
-        $response->assertOk()
-            ->assertViewIs('public.gate-pass.index')
-            ->assertSee('A digital pass for every visitor', false)
-            ->assertSee('Purpose of the gate pass system', false)
-            ->assertSee('SAMPLE DIGITAL PASS', false)
-            ->assertSee('Five steps from request to entry', false)
-            ->assertSee('Visitor requirements', false)
-            ->assertSee('Gate pass rules', false)
-            ->assertSee('Visitor guidelines', false)
-            ->assertSee('Request a Guest Gate Pass', false);
-    });
-
     it('renders the contact us page with office info, inquiry form, and FAQs', function () {
         $response = get(route('public.contact'));
 

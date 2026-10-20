@@ -33,10 +33,6 @@
                 class="font-sans text-sm py-1 transition duration-150 whitespace-nowrap {{ request()->routeIs('public.amenities*') ? 'text-primary font-bold border-b-2 border-primary' : 'text-slate-600 font-semibold hover:text-primary' }}">
                 Amenities &amp; Rentals
             </a>
-            <a href="{{ route('public.guest-gate-pass') }}"
-                class="font-sans text-sm py-1 transition duration-150 whitespace-nowrap {{ request()->routeIs('public.guest-gate-pass*') ? 'text-primary font-bold border-b-2 border-primary' : 'text-slate-600 font-semibold hover:text-primary' }}">
-                Guest Gate Pass
-            </a>
         </nav>
 
         <!-- Right Side Actions & Mobile Toggle -->
@@ -82,11 +78,6 @@
             <a href="{{ route('public.amenities') }}"
                 class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition duration-150 {{ request()->routeIs('public.amenities*') ? 'bg-primary-light text-primary font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-primary' }}">
                 <span>Amenities &amp; Rentals</span>
-                <x-ui.icon name="chevron-right" :size="16" class="text-slate-400" />
-            </a>
-            <a href="{{ route('public.guest-gate-pass') }}"
-                class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition duration-150 {{ request()->routeIs('public.guest-gate-pass*') ? 'bg-primary-light text-primary font-bold' : 'text-slate-700 hover:bg-slate-50 hover:text-primary' }}">
-                <span>Guest Gate Pass</span>
                 <x-ui.icon name="chevron-right" :size="16" class="text-slate-400" />
             </a>
 

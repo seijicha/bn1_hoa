@@ -54,12 +54,6 @@ class PermissionSeeder extends Seeder
                 'module' => 'Residents',
                 'description' => 'Review submitted proofs of residency and approve pending resident registrations.',
             ],
-            [
-                'name' => 'residents.households',
-                'display_name' => 'Households & Blocks Management',
-                'module' => 'Residents',
-                'description' => 'Manage lot allocations, household dependents, and street assignments.',
-            ],
 
             // 3. Facilities
             [
@@ -81,21 +75,7 @@ class PermissionSeeder extends Seeder
                 'description' => 'Process clubhouse rentals, event permits, and park usage requests.',
             ],
 
-            // 4. Security
-            [
-                'name' => 'security.gate_passes',
-                'display_name' => 'Visitor Gate Passes & QR Scans',
-                'module' => 'Security',
-                'description' => 'Issue, verify, and monitor guest gate passes, delivery couriers, and contractor entry.',
-            ],
-            [
-                'name' => 'security.blotter',
-                'display_name' => 'Incident Blotter & Complaints',
-                'module' => 'Security',
-                'description' => 'Record neighborhood disputes, security incidents, noise complaints, and patrol logs.',
-            ],
-
-            // 5. Maintenance
+            // 4. Maintenance
             [
                 'name' => 'maintenance.tickets',
                 'display_name' => 'Service & Repair Tickets',
@@ -109,7 +89,7 @@ class PermissionSeeder extends Seeder
                 'description' => 'Maintain logs for HOA mowers, generators, pumps, tools, and clubhouse furniture.',
             ],
 
-            // 6. Governance
+            // 5. Governance
             [
                 'name' => 'governance.advisories',
                 'display_name' => 'Public Advisories & Notices',
@@ -123,7 +103,7 @@ class PermissionSeeder extends Seeder
                 'description' => 'Publish official HOA board resolutions, assembly meeting minutes, and bylaws.',
             ],
 
-            // 7. Administration
+            // 6. Administration
             [
                 'name' => 'administration.users',
                 'display_name' => 'User Accounts Management',

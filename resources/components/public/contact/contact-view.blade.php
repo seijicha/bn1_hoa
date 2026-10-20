@@ -97,9 +97,8 @@
                                 <option value="General inquiry" selected>General inquiry</option>
                                 <option value="Dues & billing">Dues &amp; billing</option>
                                 <option value="Facility rental">Facility rental</option>
-                                <option value="Gate pass assistance">Gate pass assistance</option>
                                 <option value="Maintenance / public works">Maintenance / public works</option>
-                                <option value="Complaint / dispute">Complaint / dispute</option>
+                                <option value="Community suggestion">Community suggestion</option>
                             </select>
                             <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 flex items-center">
                                 <x-ui.icon name="chevron-down" :size="16" />
@@ -141,20 +140,12 @@
                         Monthly association dues are &#8369;350.00 per residential household, due on or before the 15th of each month. Payments can be made directly at the HOA administration office or via online bank transfer through the resident portal.
                     </x-commons.accordion-item>
 
-                    <x-commons.accordion-item question="How do I request a guest gate pass?">
-                        Residents can generate a digital Guest Gate Pass online through the <a href="{{ route('public.guest-gate-pass') }}" class="text-primary font-semibold underline hover:text-primary-hover">Guest Gate Pass</a> page or Resident Portal with a valid QR code, or have their guests register at the gatehouse upon arrival.
-                    </x-commons.accordion-item>
-
                     <x-commons.accordion-item question="How far in advance should I reserve a facility?">
                         Facility reservations (Clubhouse, Basketball Court, Function Hall) should be booked at least 7 to 14 days in advance to ensure availability and proper scheduling confirmation.
                     </x-commons.accordion-item>
 
                     <x-commons.accordion-item question="What do I do during an emergency inside the community?">
                         Immediately contact the 24/7 Guardhouse hotline at 0917 845 2210 / (02) 8123 4567, or call the local Antipolo emergency dispatch and barangay security outposts for rapid response.
-                    </x-commons.accordion-item>
-
-                    <x-commons.accordion-item question="How are complaints between neighbors handled?">
-                        Neighbor disputes and grievances can be filed formally through the HOA Grievance Committee via the inquiry desk or in person at the office, where confidential mediation sessions are arranged.
                     </x-commons.accordion-item>
 
                     <x-commons.accordion-item question="Can non-residents rent the community facilities?">

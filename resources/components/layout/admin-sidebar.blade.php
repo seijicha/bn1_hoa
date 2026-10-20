@@ -10,8 +10,7 @@
 
     $residentItems = array_values(array_filter([
         $user?->hasPermissionTo('residents.directory') ? ['label' => 'Homeowners & Tenants', 'href' => route('admin.residents.index'), 'active' => request()->routeIs('admin.residents.*')] : null,
-        $user?->hasPermissionTo('residents.verifications') ? ['label' => 'Account Verifications', 'href' => '#'] : null,
-        $user?->hasPermissionTo('residents.households') ? ['label' => 'Households & Blocks', 'href' => '#'] : null,
+        $user?->hasPermissionTo('residents.verifications') ? ['label' => 'Account Verifications', 'href' => route('admin.verifications.index'), 'active' => request()->routeIs('admin.verifications.*')] : null,
     ]));
 
     $facilityItems = array_values(array_filter([
@@ -20,10 +19,6 @@
         $user?->hasPermissionTo('facilities.hall_park') ? ['label' => 'Multi-Purpose Hall & Park', 'href' => '#'] : null,
     ]));
 
-    $securityItems = array_values(array_filter([
-        $user?->hasPermissionTo('security.gate_passes') ? ['label' => 'Visitor Gate Passes', 'href' => '#'] : null,
-        $user?->hasPermissionTo('security.blotter') ? ['label' => 'Incident Blotter & Complaints', 'href' => '#'] : null,
-    ]));
 
     $maintenanceItems = array_values(array_filter([
         $user?->hasPermissionTo('maintenance.tickets') ? ['label' => 'Service Tickets', 'href' => '#'] : null,
@@ -43,7 +38,6 @@
     $isFinanceActive = collect($financeItems)->contains(fn($item) => !empty($item['active']));
     $isResidentActive = collect($residentItems)->contains(fn($item) => !empty($item['active']));
     $isFacilityActive = collect($facilityItems)->contains(fn($item) => !empty($item['active']));
-    $isSecurityActive = collect($securityItems)->contains(fn($item) => !empty($item['active']));
     $isMaintenanceActive = collect($maintenanceItems)->contains(fn($item) => !empty($item['active']));
     $isGovernanceActive = collect($governanceItems)->contains(fn($item) => !empty($item['active']));
     $isAdminActive = request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*') || request()->routeIs('admin.audit.*') || collect($adminItems)->contains(fn($item) => !empty($item['active']));
@@ -126,17 +120,6 @@
             />
         @endif
 
-        <!-- Security (RBAC Controlled) -->
-        @if(count($securityItems) > 0)
-            <x-ui.dropdown
-                variant="nav"
-                title="Security"
-                icon="shield"
-                :active="$isSecurityActive"
-                :defaultOpen="$isNavOpen('security', $isSecurityActive, false)"
-                :items="$securityItems"
-            />
-        @endif
 
         <!-- Maintenance (RBAC Controlled) -->
         @if(count($maintenanceItems) > 0)

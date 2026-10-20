@@ -44,19 +44,19 @@
                 advisoryId="1"
             />
 
-            <!-- Advisory 2: Digital Guest Gate Pass (Pinned / Featured) -->
+            <!-- Advisory 2: Enhanced Community Night Patrols (Pinned / Featured) -->
             <x-commons.advisory-card
-                title="Strict Implementation of the Digital Guest Gate Pass"
+                title="Enhanced Community Night Patrols and Perimeter Security"
                 ref="adv-2026-040"
                 category="Security"
                 categoryType="security"
                 :isPinned="true"
                 date="September 8, 2026"
                 office="HOA Security Committee"
-                affected="All Gates (Gate 1 Main, Gate 2 East, Gate 3 Service)"
-                schedule="Effective October 1, 2026 (Permanent Policy)"
-                summary="Beginning October 1, all visitors must present a digital gate pass with a valid QR code before entry at the main gate."
-                content="<p class='font-semibold text-slate-800 mb-2'>Beginning October 1, 2026, all visitors, delivery drivers, and service personnel must present a digital gate pass with a valid QR code before entry at any village gate.</p><p class='mb-2'>Paper gate passes will no longer be issued at the guardhouse starting October 15, 2026.</p><p class='mb-2'>Residents may generate guest passes online through this portal or at the HOA Secretariat Office during regular office hours.</p><p class='mb-2'>Visitors without a digital pass will be required to contact their host resident directly from the gate holding area before entry is granted.</p><p class='mb-0'>For inquiries, please contact the Security Office at (02) 8696-1234 or email security@bagongnayon1hoa.org.</p>"
+                affected="Phases 1, 2, 3 & 4 Perimeter Roads"
+                schedule="Nightly, 10:00 PM – 5:00 AM"
+                summary="The HOA Security Committee has deployed coordinated roving patrols and updated perimeter lighting for nighttime community safety."
+                content="<p class='font-semibold text-slate-800 mb-2'>Beginning September 2026, the HOA Security Committee has instituted coordinated roving nighttime patrols across all sectors.</p><p class='mb-2'>Security personnel will conduct hourly roving checks along major thoroughfares, parks, and outer perimeters from 10:00 PM to 5:00 AM.</p><p class='mb-2'>Residents are requested to ensure street-facing exterior lights are operational and to report any unusual activity to the 24/7 security guardhouse hotline.</p><p class='mb-0'>For security inquiries or emergencies, please contact the Guardhouse Dispatch at (02) 8696-1234 or email security@bagongnayon1hoa.org.</p>"
                 advisoryId="2"
             />
 

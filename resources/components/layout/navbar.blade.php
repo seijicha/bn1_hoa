@@ -28,9 +28,6 @@
             </div>
         @else
             <div class="flex items-center gap-2">
-                <x-ui.button :href="route('public.guest-gate-pass')" variant="outline-secondary" size="sm" icon="shield">
-                    Guest Pass
-                </x-ui.button>
                 <x-ui.button href="/login" variant="primary" size="sm" icon="user">
                     Resident Login
                 </x-ui.button>

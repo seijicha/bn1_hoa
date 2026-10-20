@@ -100,6 +100,11 @@ class AuthenticationService
             user: $user,
         );
 
+        app(AccountVerificationService::class)->createForUser($user, [
+            'document_path' => $proofPath,
+            'document_type' => $proofPath ? 'barangay_cert' : null,
+        ]);
+
         return $user;
     }
 

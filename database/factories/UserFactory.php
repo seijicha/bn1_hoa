@@ -37,7 +37,6 @@ class UserFactory extends Factory
             'is_active' => true,
             'last_login_at' => null,
             'last_login_ip' => null,
-            'household_id' => null,
             'emergency_contact_name' => fake()->name(),
             'emergency_contact_phone' => '09'.fake()->numerify('#########'),
             'move_in_date' => fake()->dateTimeBetween('-5 years', 'now')->format('Y-m-d'),

@@ -50,12 +50,7 @@
                             <span class="text-amber-400 text-xs">&rsaquo;</span> Amenities
                         </a>
                     </li>
-                    <li>
-                        <a href="{{ route('public.guest-gate-pass') }}"
-                            class="text-emerald-100 text-sm no-underline transition duration-150 hover:text-white hover:underline flex items-center gap-1.5">
-                            <span class="text-amber-400 text-xs">&rsaquo;</span> Gate Pass
-                        </a>
-                    </li>
+
                     <li>
                         <a href="{{ route('public.contact') }}"
                             class="text-emerald-100 text-sm no-underline transition duration-150 hover:text-white hover:underline flex items-center gap-1.5">

@@ -8,6 +8,7 @@ import { initUserManagement } from './features/users';
 import { initRoleManagement } from './features/roles';
 import { initResidentManagement } from './features/residents';
 import { initAuditManagement } from './features/audit';
+import { initHomeIntroTransition } from './features/home-intro';
 
 // Initialize core client-side modules on DOM ready
 $(document).ready(function() {
@@ -19,6 +20,7 @@ $(document).ready(function() {
     initRoleManagement();
     initResidentManagement();
     initAuditManagement();
+    initHomeIntroTransition();
 
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {

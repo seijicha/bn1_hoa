@@ -1,4 +1,4 @@
-<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs" data-public-navbar>
+<header class="{{ request()->routeIs('public.landing') ? 'fixed top-0 left-0 right-0 -translate-y-full opacity-0 pointer-events-none' : 'sticky top-0' }} z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-xs transition-all duration-700 ease-out" data-public-navbar @if(request()->routeIs('public.landing')) data-landing-nav @endif>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
         <!-- Brand Logo & Title -->
         <a href="{{ route('public.landing') }}" class="flex items-center gap-2.5 sm:gap-3.5 no-underline min-w-0 shrink-0 group"

@@ -170,6 +170,26 @@ class User extends Authenticatable
     }
 
     /**
+     * Get all advisories authored/posted by the user.
+     *
+     * @return HasMany<Advisory, $this>
+     */
+    public function advisories(): HasMany
+    {
+        return $this->hasMany(Advisory::class, 'author_id');
+    }
+
+    /**
+     * Get all board resolutions authored/recorded by the user.
+     *
+     * @return HasMany<BoardResolution, $this>
+     */
+    public function boardResolutions(): HasMany
+    {
+        return $this->hasMany(BoardResolution::class, 'author_id');
+    }
+
+    /**
      * Get the most recent account verification request.
      *
      * @return HasOne<AccountVerification, $this>

@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AdminAuthController;
+use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\BoardResolutionController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
@@ -81,4 +83,14 @@ Route::middleware('admin')->group(function () {
     Route::get('/audit/{auditLog}', [AuditLogController::class, 'show'])
         ->middleware('permission:administration.audit')
         ->name('admin.audit.show');
+
+    // Public Advisories Management View Page (RBAC: governance.advisories)
+    Route::get('/advisories/manage', [AdvisoryController::class, 'index'])
+        ->middleware('permission:governance.advisories')
+        ->name('admin.advisories.index');
+
+    // Board Resolutions Management View Page (RBAC: governance.resolutions)
+    Route::get('/resolutions', [BoardResolutionController::class, 'index'])
+        ->middleware('permission:governance.resolutions')
+        ->name('admin.resolutions.index');
 });

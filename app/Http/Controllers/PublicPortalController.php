@@ -2,16 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\AdvisoryService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\Request;
 
 class PublicPortalController extends Controller
 {
     /**
      * Display the public landing page.
      */
-    public function landing(): View
+    public function landing(AdvisoryService $advisoryService): View
     {
-        return view('public.home.index');
+        $featuredAdvisories = $advisoryService->getFeaturedAdvisories(4);
+
+        return view('public.home.index', compact('featuredAdvisories'));
     }
 
     /**
@@ -25,9 +29,11 @@ class PublicPortalController extends Controller
     /**
      * Display the public community advisories page.
      */
-    public function advisories(): View
+    public function advisories(Request $request, AdvisoryService $advisoryService): View
     {
-        return view('public.advisories.index');
+        $advisories = $advisoryService->getPublicAdvisories($request->query());
+
+        return view('public.advisories.index', compact('advisories'));
     }
 
     /**

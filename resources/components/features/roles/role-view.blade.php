@@ -29,7 +29,6 @@
         'Residents' => 'users',
         'Facilities' => 'building-2',
         'Security' => 'shield',
-        'Maintenance' => 'wrench',
         'Governance' => 'megaphone',
         'Administration' => 'settings',
     ];

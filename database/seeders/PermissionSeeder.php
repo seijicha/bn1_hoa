@@ -75,21 +75,7 @@ class PermissionSeeder extends Seeder
                 'description' => 'Process clubhouse rentals, event permits, and park usage requests.',
             ],
 
-            // 4. Maintenance
-            [
-                'name' => 'maintenance.tickets',
-                'display_name' => 'Service & Repair Tickets',
-                'module' => 'Maintenance',
-                'description' => 'Track streetlight fixes, drainage clearing, and communal repair work orders.',
-            ],
-            [
-                'name' => 'maintenance.assets',
-                'display_name' => 'HOA Asset & Equipment Inventory',
-                'module' => 'Maintenance',
-                'description' => 'Maintain logs for HOA mowers, generators, pumps, tools, and clubhouse furniture.',
-            ],
-
-            // 5. Governance
+            // 4. Governance
             [
                 'name' => 'governance.advisories',
                 'display_name' => 'Public Advisories & Notices',
@@ -103,7 +89,7 @@ class PermissionSeeder extends Seeder
                 'description' => 'Publish official HOA board resolutions, assembly meeting minutes, and bylaws.',
             ],
 
-            // 6. Administration
+            // 5. Administration
             [
                 'name' => 'administration.users',
                 'display_name' => 'User Accounts Management',

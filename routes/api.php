@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\AccountVerificationController;
+use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\BoardResolutionController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
@@ -73,5 +75,30 @@ Route::middleware(['web', 'admin'])->group(function () {
     Route::middleware('permission:administration.audit')->group(function () {
         Route::get('audit-logs', [AuditLogController::class, 'index'])->name('api.audit-logs.index');
         Route::get('audit-logs/{auditLog}', [AuditLogController::class, 'show'])->name('api.audit-logs.show');
+    });
+
+    // Public Advisories & Notices (RBAC: governance.advisories)
+    Route::middleware('permission:governance.advisories')->group(function () {
+        Route::patch('advisories/{advisory}/toggle-pin', [AdvisoryController::class, 'togglePin'])->name('api.advisories.toggle-pin');
+        Route::patch('advisories/{advisory}/status', [AdvisoryController::class, 'setStatus'])->name('api.advisories.set-status');
+        Route::apiResource('advisories', AdvisoryController::class)->names([
+            'index' => 'api.advisories.index',
+            'store' => 'api.advisories.store',
+            'show' => 'api.advisories.show',
+            'update' => 'api.advisories.update',
+            'destroy' => 'api.advisories.destroy',
+        ]);
+    });
+
+    // Board Resolutions & Minutes (RBAC: governance.resolutions)
+    Route::middleware('permission:governance.resolutions')->group(function () {
+        Route::patch('resolutions/{resolution}/status', [BoardResolutionController::class, 'setStatus'])->name('api.resolutions.set-status');
+        Route::apiResource('resolutions', BoardResolutionController::class)->names([
+            'index' => 'api.resolutions.index',
+            'store' => 'api.resolutions.store',
+            'show' => 'api.resolutions.show',
+            'update' => 'api.resolutions.update',
+            'destroy' => 'api.resolutions.destroy',
+        ]);
     });
 });

@@ -10,13 +10,13 @@
             <!-- Role Display Title -->
             <div class="sm:col-span-1">
                 <x-ui.input label="Role Title / Display Name" id="create_display_name" name="display_name" required
-                    placeholder="e.g. Maintenance Supervisor" wrapperClass="m-0" />
+                    placeholder="e.g. Security Officer" wrapperClass="m-0" />
             </div>
 
             <!-- Role Slug Identifier -->
             <div class="sm:col-span-1">
                 <x-ui.input label="Role Key / Identifier" id="create_role_name" name="name" required
-                    placeholder="e.g. maintenance_supervisor" wrapperClass="m-0" />
+                    placeholder="e.g. security_officer" wrapperClass="m-0" />
             </div>
 
             <!-- Description -->

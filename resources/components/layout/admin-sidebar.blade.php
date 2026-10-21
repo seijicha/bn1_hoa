@@ -20,14 +20,9 @@
     ]));
 
 
-    $maintenanceItems = array_values(array_filter([
-        $user?->hasPermissionTo('maintenance.tickets') ? ['label' => 'Service Tickets', 'href' => '#'] : null,
-        $user?->hasPermissionTo('maintenance.assets') ? ['label' => 'HOA Asset Inventory', 'href' => '#'] : null,
-    ]));
-
     $governanceItems = array_values(array_filter([
-        $user?->hasPermissionTo('governance.advisories') ? ['label' => 'Public Advisories', 'href' => '#'] : null,
-        $user?->hasPermissionTo('governance.resolutions') ? ['label' => 'Board Resolutions', 'href' => '#'] : null,
+        $user?->hasPermissionTo('governance.advisories') ? ['label' => 'Public Advisories', 'href' => route('admin.advisories.index'), 'active' => request()->routeIs('admin.advisories.*')] : null,
+        $user?->hasPermissionTo('governance.resolutions') ? ['label' => 'Board Resolutions', 'href' => route('admin.resolutions.index'), 'active' => request()->routeIs('admin.resolutions.*')] : null,
     ]));
 
     $adminItems = array_values(array_filter([
@@ -38,7 +33,6 @@
     $isFinanceActive = collect($financeItems)->contains(fn($item) => !empty($item['active']));
     $isResidentActive = collect($residentItems)->contains(fn($item) => !empty($item['active']));
     $isFacilityActive = collect($facilityItems)->contains(fn($item) => !empty($item['active']));
-    $isMaintenanceActive = collect($maintenanceItems)->contains(fn($item) => !empty($item['active']));
     $isGovernanceActive = collect($governanceItems)->contains(fn($item) => !empty($item['active']));
     $isAdminActive = request()->routeIs('admin.users.*') || request()->routeIs('admin.roles.*') || request()->routeIs('admin.audit.*') || collect($adminItems)->contains(fn($item) => !empty($item['active']));
 
@@ -121,17 +115,6 @@
         @endif
 
 
-        <!-- Maintenance (RBAC Controlled) -->
-        @if(count($maintenanceItems) > 0)
-            <x-ui.dropdown
-                variant="nav"
-                title="Maintenance"
-                icon="wrench"
-                :active="$isMaintenanceActive"
-                :defaultOpen="$isNavOpen('maintenance', $isMaintenanceActive, false)"
-                :items="$maintenanceItems"
-            />
-        @endif
 
         <!-- Governance (RBAC Controlled) -->
         @if(count($governanceItems) > 0)

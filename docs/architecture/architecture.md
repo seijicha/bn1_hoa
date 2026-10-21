@@ -70,6 +70,8 @@ Controllers must **NEVER** serve as catch-all dump files for multi-layer backend
 - **Domain Services (`app/Services/`):** Business logic, metrics aggregation, state transitions, and database transactions reside in dedicated service classes:
   - `ResidentService`: Homeowner and tenant directory pagination, multi-facet filtering (residency type, street, status, verification), metrics aggregation, resident registrations, updates, active state toggles, deletions, and audit telemetry.
   - `AccountVerificationService`: Account verification directory filtering (status, classification, street), summary metrics aggregation, verification creation, transactional approvals with account activation, rejections with mandatory rationale, ticket deletions, and audit telemetry.
+  - `AdvisoryService`: Public community notices retrieval and keyword/category filtering, featured homepage split-grid advisories, administrative pagination and metrics, notice drafting and creation, priority pin toggles, lifecycle status transitions, and audit telemetry.
+  - `BoardResolutionService`: Legislative resolutions directory pagination, multi-facet filtering (category, series year, meeting type, status), summary metrics, sequential number generation (`BR-YYYY-NNN`), status transitions, and audit telemetry.
   - `HouseholdService`: Households directory pagination and multi-facet filtering (block, street, occupancy classification, status), blocks management, summary metrics aggregation, household code formatting (`HH-B{block}L{lot}`), transactional creation, member association/dissociation, block capacity checks, and audit telemetry.
   - `UserService`: User pagination, search/role/status filters, metric calculations, password hashing, residency logic, creation, updates, self-action guards, and audit telemetry.
   - `RoleService`: Role management data, module-grouped permissions, system role guards, permission synchronization, role mutations, and audit telemetry.
@@ -77,6 +79,8 @@ Controllers must **NEVER** serve as catch-all dump files for multi-layer backend
   - `AuthenticationService`: Admin and resident authentication, session management, file uploads for resident registration proofs, and login/logout audit logging.
   - `AuditLogger`: Centralized helper providing `AuditLogger::log()` and `AuditLogger::auth()`. Automatically sanitizes sensitive keys (passwords, tokens), resolves active user IDs, and extracts client IP/user-agent metadata into `audit_logs`.
 - **Eloquent API Resources (`app/Http/Resources/Api/`):**
+  - `AdvisoryResource`: Standardizes public notice and administrative governance payloads (`id`, `reference_code`, `title`, `slug`, `category`, `category_type`, `category_label`, `summary`, `content`, `affected_areas`, `issuing_office`, `schedule_details`, `is_pinned`, `is_urgent`, `status`, `published_at`, `formatted_date`, author details, ISO timestamps).
+  - `BoardResolutionResource`: Standardizes legislative board resolution payloads (`id`, `resolution_number`, `title`, `slug`, `series_year`, `category`, `category_label`, `summary`, `content`, `status`, `status_label`, `meeting_type`, `meeting_type_label`, `voting_result`, `signatories`, `adopted_at`, `formatted_adopted_at`, `effective_date`, `formatted_effective_date`, `attachment_path`, author details, ISO timestamps).
   - `HouseholdResource`: Standardizes household API payloads (`id`, `household_code`, `name`, `block_id`, `block_number`, `lot_number`, `street_name`, `full_address`, `short_address`, `occupancy_type`, `occupancy_type_label`, `occupancy_status`, `occupancy_status_label`, `status_badge_variant`, `members_count`, `vehicles_count`, `pets_count`, `contact_number`, `emergency_contact_name`, `emergency_contact_phone`, `move_in_date`, `notes`, loaded `head`, `members`, and `block` details, ISO timestamps).
   - `BlockResource`: Standardizes community block API payloads (`id`, `block_number`, `formatted_name`, `street_name`, `phase`, `total_lots`, `occupied_lots`, `vacant_lots`, `occupancy_rate`, `description`, ISO timestamps).
   - `ResidentResource`: Standardizes resident API payloads (`id`, `name`, `username`, `email`, `mobile_number`, `house_no`, `street_name`, `full_address`, `residency_type`, `residency_type_label`, `is_active`, `is_verified`, `emergency_contact_name`, `emergency_contact_phone`, `move_in_date`, ISO timestamps).
@@ -86,8 +90,8 @@ Controllers must **NEVER** serve as catch-all dump files for multi-layer backend
   - `AuditLogResource`: Standardizes immutable audit trail entries (`action`, `module`, `description`, `old_values`, `new_values`, `ip_address`, `formatted_created_at`).
 
 ### 3.4 Dynamic RBAC Architecture
-- **Roles & Permissions:** Granular capabilities align with the 7 core navigation modules:
-  `Finance`, `Residents`, `Facilities`, `Security`, `Maintenance`, `Governance`, `Administration`.
+- **Roles & Permissions:** Granular capabilities align with the 6 core navigation modules:
+  `Finance`, `Residents`, `Facilities`, `Security`, `Governance`, `Administration`.
 - **Authorization Engine:**
   - `Gate::before` registered in `AppServiceProvider` allows the Superadmin (`admin`) to bypass permission checks.
   - Staff and custom roles are evaluated via `$user->hasPermissionTo($ability)`.
@@ -155,6 +159,13 @@ resources/
     │   │   ├── approve-verification-modal.blade.php
     │   │   ├── reject-verification-modal.blade.php
     │   │   └── delete-verification-modal.blade.php
+    │   ├── advisories/
+    │   │   ├── advisory-view.blade.php
+    │   │   ├── advisory-table.blade.php
+    │   │   ├── create-advisory-modal.blade.php
+    │   │   ├── edit-advisory-modal.blade.php
+    │   │   ├── view-advisory-modal.blade.php
+    │   │   └── delete-advisory-modal.blade.php
     │   ├── users/                  
     │   │   ├── user-view.blade.php         # Main view: ALWAYS named [feature]-view.blade.php
     │   │   ├── user-table.blade.php        # Table: ALWAYS named [feature]-table.blade.php
@@ -242,6 +253,10 @@ Every domain entity is backed by an Eloquent model, strict foreign keys, and ded
 * **`documents`**: Document repository for bylaws, financial audits, and permits with signed URL downloads.
 * **`vendors` & `vendor_contracts`**: Approved vendor directory and maintenance contract lifecycles.
 * **`notifications_log`**: Outbound SMS/email notification audit log for idempotency and delivery tracking.
+
+### 5.4 Governance Domain
+* **`advisories`**: Community advisories, water outage announcements, security advisories, and event notices storing `reference_code`, `title`, `slug`, `category`, `summary`, `content`, `affected_areas`, `issuing_office`, `schedule_details`, `is_pinned`, `is_urgent`, `status` (`draft`, `published`, `archived`), `published_at`, `expires_at`, and `author_id`.
+* **`board_resolutions`**: Official HOA Board of Directors enactments and policy directives storing `resolution_number`, `title`, `slug`, `series_year`, `category`, `summary`, `content`, `status` (`draft`, `approved`, `repealed`, `archived`), `meeting_type`, `voting_result`, `signatories`, `adopted_at`, `effective_date`, `attachment_path`, and `author_id`.
 
 ---
 

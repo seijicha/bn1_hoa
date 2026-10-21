@@ -36,8 +36,6 @@ class RoleSeeder extends Seeder
                     'facilities.calendar',
                     'facilities.court',
                     'facilities.hall_park',
-                    'maintenance.tickets',
-                    'maintenance.assets',
                     'governance.advisories',
                     'governance.resolutions',
                     'administration.users',

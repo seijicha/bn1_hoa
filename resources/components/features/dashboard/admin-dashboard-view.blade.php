@@ -13,9 +13,11 @@
             <x-ui.button variant="primary" size="sm" icon="receipt">
                 Record Payment
             </x-ui.button>
-            <x-ui.button variant="subtle" size="sm" icon="megaphone">
-                Post Advisory
-            </x-ui.button>
+            <a href="{{ route('admin.advisories.index') }}" class="no-underline">
+                <x-ui.button variant="subtle" size="sm" icon="megaphone">
+                    Post Advisory
+                </x-ui.button>
+            </a>
         </div>
     </div>
 
@@ -217,7 +219,7 @@
             </x-ui.card>
         </div>
 
-        <!-- Right 1-Column: Account Verification, Active Advisories & Quick Maintenance -->
+        <!-- Right 1-Column: Account Verification & Active Advisories -->
         <div class="space-y-5">
             <!-- Pending Resident Account Approvals -->
             <x-ui.card
@@ -276,28 +278,6 @@
                             <span class="text-slate-500 block">Multi-Purpose Hall</span>
                         </td>
                         <td class="px-3.5 py-2.5 text-xs text-slate-500 font-mono whitespace-nowrap">Oct 1</td>
-                    </tr>
-                </x-ui.table>
-            </x-ui.card>
-
-            <!-- Maintenance Quick Summary -->
-            <x-ui.card
-                title="Service Tickets"
-                subtitle="Maintenance requests and issues"
-                bodyClass="p-0 overflow-x-auto"
-            >
-                <x-ui.table :headers="['Issue', 'Status']">
-                    <tr>
-                        <td class="px-3.5 py-2.5 text-xs text-slate-800 font-medium">Streetlight (Narra St.)</td>
-                        <td class="px-3.5 py-2.5 text-xs text-amber-700 font-semibold">Open</td>
-                    </tr>
-                    <tr>
-                        <td class="px-3.5 py-2.5 text-xs text-slate-800 font-medium">Garbage Collection</td>
-                        <td class="px-3.5 py-2.5 text-xs text-emerald-700 font-semibold">Resolved</td>
-                    </tr>
-                    <tr>
-                        <td class="px-3.5 py-2.5 text-xs text-slate-800 font-medium">Drainage (Phase 1)</td>
-                        <td class="px-3.5 py-2.5 text-xs text-blue-700 font-semibold">Scheduled</td>
                     </tr>
                 </x-ui.table>
             </x-ui.card>

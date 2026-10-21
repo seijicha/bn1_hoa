@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             ResidentSeeder::class,
             AccountVerificationSeeder::class,
+            AdvisorySeeder::class,
+            BoardResolutionSeeder::class,
             AuditLogSeeder::class,
         ]);
     }

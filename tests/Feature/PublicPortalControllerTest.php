@@ -1,8 +1,13 @@
 <?php
 
+use Database\Seeders\AdvisorySeeder;
+
 use function Pest\Laravel\get;
 
 describe('PublicPortalController', function () {
+    beforeEach(function () {
+        $this->seed(AdvisorySeeder::class);
+    });
     it('renders the public landing page with core sections', function () {
         $response = get(route('public.landing'));
 

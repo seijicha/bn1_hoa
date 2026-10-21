@@ -10,6 +10,8 @@ import { initResidentManagement } from './features/residents';
 import { initVerificationManagement } from './features/verifications';
 import { initAuditManagement } from './features/audit';
 import { initHomeIntroTransition } from './features/home-intro';
+import { initPublicAdvisories, initAdvisoryManagement } from './features/advisories';
+import { initResolutionManagement } from './features/resolutions';
 
 // Initialize core client-side modules on DOM ready
 $(document).ready(function() {
@@ -23,6 +25,9 @@ $(document).ready(function() {
     initVerificationManagement();
     initAuditManagement();
     initHomeIntroTransition();
+    initPublicAdvisories();
+    initAdvisoryManagement();
+    initResolutionManagement();
 
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {

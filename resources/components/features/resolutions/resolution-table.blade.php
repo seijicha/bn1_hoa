@@ -2,7 +2,7 @@
     'resolutions',
 ])
 
-<div data-resolution-table-wrapper class="w-full min-w-0 max-w-full overflow-x-auto">
+<div data-resolution-table-wrapper class="w-full min-w-0 max-w-full">
     <x-ui.table
         :headers="[
             'Resolution & Series',
@@ -128,7 +128,7 @@
                             </x-slot:trigger>
 
                             <div class="p-1 space-y-0.5">
-                                <!-- View Official Dossier -->
+                                <!-- View Official Details -->
                                 <button
                                     type="button"
                                     class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
@@ -153,7 +153,7 @@
                                     data-author="{{ $resolution->author?->name ?? 'Board Secretariat' }}"
                                 >
                                     <x-ui.icon name="file-text" :size="14" class="text-slate-400" />
-                                    <span>View Dossier</span>
+                                    <span>View Details</span>
                                 </button>
 
                                 <!-- Edit Resolution -->
@@ -259,9 +259,5 @@
     </x-ui.table>
 
     <!-- Pagination Footer -->
-    @if($resolutions->hasPages())
-        <div class="px-4 py-3 border-t border-slate-200 bg-slate-50/50">
-            {{ $resolutions->links() }}
-        </div>
-    @endif
+    {{ $resolutions->links() }}
 </div>

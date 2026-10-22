@@ -2,7 +2,7 @@
     'verifications',
 ])
 
-<div data-verification-table-wrapper class="w-full min-w-0 max-w-full overflow-x-auto">
+<div data-verification-table-wrapper class="w-full min-w-0 max-w-full">
     <x-ui.table
         :headers="[
             'Applicant',
@@ -159,7 +159,7 @@
                                     data-submitted-at="{{ $submittedFormatted }}"
                                 >
                                     <x-ui.icon name="file-text" :size="14" class="text-slate-400" />
-                                    <span>Review Dossier</span>
+                                    <span>Review Details</span>
                                 </button>
 
                                 @if(! $isApproved)
@@ -226,7 +226,5 @@
     </x-ui.table>
 
     <!-- Pagination Footer -->
-    <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
-        {{ $verifications->links() }}
-    </div>
+    {{ $verifications->links() }}
 </div>

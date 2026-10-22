@@ -16,7 +16,7 @@ export function initVerificationManagement() {
         }
     });
 
-    // Handle View / Inspect Verification Dossier modal trigger
+    // Handle View / Inspect Verification Details modal trigger
     $(document).on('click', '[data-action="view-verification"]', function(e) {
         e.preventDefault();
         $('[data-dropdown-menu]').addClass('hidden');

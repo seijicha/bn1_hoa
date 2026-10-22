@@ -211,9 +211,7 @@
         </x-ui.table>
 
         <!-- Pagination Footer -->
-        <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
-            {{ $logs->links() }}
-        </div>
+        {{ $logs->links() }}
     </x-ui.card>
 </div>
 

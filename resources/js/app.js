@@ -29,6 +29,14 @@ $(document).ready(function() {
     initAdvisoryManagement();
     initResolutionManagement();
 
+    $(document).on('change', '[data-pagination] [data-custom-select-native]', function() {
+        const pageName = $(this).closest('[data-pagination]').attr('data-page-name');
+        const url = new URL(window.location.href);
+        url.searchParams.set('per_page', $(this).val());
+        url.searchParams.set(pageName, '1');
+        window.location.assign(url.toString());
+    });
+
     // Public mobile navbar menu toggle
     $(document).on('click', '[data-nav-toggle], #publicNavToggle', function(e) {
         e.stopPropagation();

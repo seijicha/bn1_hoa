@@ -1,4 +1,4 @@
-<x-ui.modal id="view-verification-modal" title="Account Verification Dossier" size="lg">
+<x-ui.modal id="view-verification-modal" title="Account Verification Details" size="lg">
     <div class="space-y-5">
         <!-- Applicant Profile Header Section -->
         <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">

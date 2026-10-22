@@ -65,6 +65,7 @@ export function initCustomSelects() {
         $chevron.removeClass('rotate-180');
         $container.removeClass('z-50');
         $trigger.attr('aria-expanded', 'false');
+        $trigger.trigger('focus');
 
         // Update native select and trigger change event for form handling / auto-submit
         if ($nativeSelect.val() !== value) {
@@ -95,6 +96,56 @@ export function initCustomSelects() {
                 .attr('aria-selected', 'true')
                 .append('<svg class="w-3.5 h-3.5 text-primary shrink-0 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" data-option-check><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>');
         }
+    });
+
+    // Keep the custom listbox usable from the keyboard.
+    $(document).on('keydown', '[data-custom-select-trigger], [data-custom-select-option]', function(e) {
+        const $container = $(this).closest('[data-custom-select]');
+        const $trigger = $container.find('[data-custom-select-trigger]');
+        const $menu = $container.find('[data-custom-select-menu]');
+        const $options = $menu.find('[data-custom-select-option]');
+
+        if (e.key === 'Tab' || e.key === 'Escape') {
+            $menu.addClass('hidden');
+            $container.removeClass('z-50');
+            $trigger.attr('aria-expanded', 'false').find('[data-custom-select-chevron]').removeClass('rotate-180');
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                $trigger.trigger('focus');
+            }
+            return;
+        }
+
+        if (!['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', ' '].includes(e.key)) {
+            return;
+        }
+
+        e.preventDefault();
+
+        if ($(this).is('[data-custom-select-trigger]')) {
+            if ($menu.hasClass('hidden')) {
+                $trigger.trigger('click');
+            }
+            const $selected = $options.filter('[aria-selected="true"]');
+            ($selected.length ? $selected : $options.first()).trigger('focus');
+            return;
+        }
+
+        if (e.key === 'Enter' || e.key === ' ') {
+            $(this).trigger('click');
+            return;
+        }
+
+        const index = $options.index(this);
+        let nextIndex = index;
+        if (e.key === 'Home') {
+            nextIndex = 0;
+        } else if (e.key === 'End') {
+            nextIndex = $options.length - 1;
+        } else {
+            nextIndex = (index + (e.key === 'ArrowDown' ? 1 : -1) + $options.length) % $options.length;
+        }
+        $options.eq(nextIndex).trigger('focus');
     });
 
     // Close all open custom select menus when clicking outside

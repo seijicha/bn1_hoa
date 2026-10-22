@@ -9,10 +9,15 @@
     'helper' => null,
     'wrapperClass' => 'mb-4',
     'options' => [],
+    'size' => 'md',
+    'placement' => 'bottom',
 ])
 
 @php
     $hasError = $error || ($name && $errors->has($name));
+    $selectId = $attributes->get('id', $name);
+    $triggerClasses = $size === 'sm' ? 'px-2.5 py-1.5 text-xs' : 'px-3 py-2 text-sm';
+    $menuClasses = $placement === 'top' ? 'bottom-full mb-1.5 origin-bottom' : 'top-full mt-1.5 origin-top';
     $stateClasses = $hasError
         ? 'border-red-500 focus:border-red-500 focus:ring-red-200 active:border-red-500'
         : 'border-slate-300 hover:border-slate-400 focus:border-primary focus:ring-primary active:border-primary';
@@ -61,7 +66,7 @@
 
 <div class="{{ $wrapperClass }} overflow-visible" data-custom-select-wrapper>
     @if ($label)
-        <label for="{{ $attributes->get('id', $name) }}" class="block text-sm font-semibold text-slate-700 mb-1.5">
+        <label for="{{ $selectId }}-trigger" class="block text-sm font-semibold text-slate-700 mb-1.5">
             {{ $label }}
             @if ($required)
                 <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
@@ -73,7 +78,7 @@
         <!-- Native Select (Accessible & Synchronized for Form Submissions) -->
         <select
             name="{{ $name }}"
-            id="{{ $attributes->get('id', $name) }}"
+            id="{{ $selectId }}"
             {{ $required ? 'required' : '' }}
             {{ $disabled ? 'disabled' : '' }}
             class="sr-only"
@@ -92,10 +97,13 @@
         <!-- Custom Select Trigger Button with Animated Arrow -->
         <button
             type="button"
-            class="w-full flex items-center justify-between px-3 py-2 text-sm leading-normal text-slate-800 bg-white border rounded-lg shadow-xs hover:border-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed text-left group {{ $stateClasses }}"
+            id="{{ $selectId }}-trigger"
+            class="w-full flex items-center justify-between {{ $triggerClasses }} leading-normal text-slate-800 bg-white border rounded-lg shadow-xs hover:border-slate-400 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition duration-150 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed text-left group {{ $stateClasses }}"
             data-custom-select-trigger
             aria-haspopup="listbox"
             aria-expanded="false"
+            aria-controls="{{ $selectId }}-options"
+            @if ($attributes->has('aria-label')) aria-label="{{ $attributes->get('aria-label') }}" @endif
             {{ $disabled ? 'disabled' : '' }}
         >
             <span class="truncate font-medium text-slate-700" data-custom-select-label>
@@ -108,7 +116,8 @@
 
         <!-- Custom Styled Options Dropdown Menu (Floating Above Parent Boundaries) -->
         <div
-            class="absolute z-50 left-0 mt-1.5 w-full min-w-full bg-white border border-slate-200 rounded-xl shadow-xl p-1 max-h-60 overflow-y-auto overflow-x-hidden space-y-0.5 hidden transition-all duration-150 origin-top"
+            id="{{ $selectId }}-options"
+            class="absolute z-50 left-0 {{ $menuClasses }} w-full min-w-full bg-white border border-slate-200 rounded-xl shadow-xl p-1 max-h-60 overflow-y-auto overflow-x-hidden space-y-0.5 hidden transition-all duration-150"
             role="listbox"
             data-custom-select-menu
         >
@@ -116,6 +125,7 @@
                 <div
                     class="flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition duration-150 select-none whitespace-nowrap {{ $opt['selected'] ? 'bg-primary/10 text-primary font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900' }}"
                     role="option"
+                    tabindex="-1"
                     aria-selected="{{ $opt['selected'] ? 'true' : 'false' }}"
                     data-custom-select-option
                     data-value="{{ $opt['value'] }}"

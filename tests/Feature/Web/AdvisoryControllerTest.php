@@ -13,6 +13,15 @@ use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
 
 describe('AdvisoryController Web View Tests', function () {
+    it('renders pagination even when no advisories match the current filters', function () {
+        actingAs($this->admin)
+            ->get(route('admin.advisories.index', ['q' => 'No matching pagination records', 'per_page' => 25]))
+            ->assertViewHas('advisories', fn ($paginator) => $paginator->total() === 0 && $paginator->perPage() === 25)
+            ->assertSee('data-pagination', false)
+            ->assertSee('name="pagination_per_page"', false)
+            ->assertSee('<option value="25" selected>', false);
+    });
+
     beforeEach(function () {
         $this->permission = Permission::updateOrCreate(
             ['name' => 'governance.advisories'],

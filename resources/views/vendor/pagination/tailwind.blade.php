@@ -1,4 +1,8 @@
-<nav role="navigation" aria-label="{{ __('Pagination Navigation') }}" class="flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 w-full text-center sm:text-left" data-pagination>
+@php
+    $perPageSelectId = 'pagination-'.$paginator->getPageName().'-per-page';
+@endphp
+
+<nav role="navigation" aria-label="{{ __('Pagination Navigation') }}" class="flex flex-col sm:flex-row sm:flex-wrap items-center justify-between gap-3 sm:gap-4 w-full px-4 sm:px-6 py-4 border-t border-slate-200 rounded-b-xl bg-slate-50/50 text-center sm:text-left" data-pagination data-page-name="{{ $paginator->getPageName() }}">
     <!-- Left: Showing records count & Per Page Selector -->
     <div class="flex flex-col sm:flex-row items-center justify-center sm:justify-start gap-2 sm:gap-3 text-xs text-slate-600 w-full sm:w-auto">
         <p class="m-0 font-medium text-center sm:text-left">
@@ -23,22 +27,20 @@
 
         <!-- Per Page Selection -->
         <div class="flex items-center justify-center gap-1.5" data-per-page-container>
-            <label for="per_page_select" class="text-slate-500 font-medium whitespace-nowrap">Show:</label>
-            <select
-                id="per_page_select"
-                class="py-1 px-2.5 text-xs font-semibold bg-white border border-slate-300 rounded-lg text-slate-800 focus:outline-hidden focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer transition duration-150 shadow-2xs"
-                onchange="window.location.href = this.value"
+            <label for="{{ $perPageSelectId }}-trigger" class="text-slate-500 font-medium whitespace-nowrap">Show:</label>
+            <x-ui.select
+                :id="$perPageSelectId"
+                name="pagination_per_page"
+                :value="$paginator->perPage()"
+                size="sm"
+                placement="top"
+                wrapperClass="w-36 mb-0"
                 aria-label="Select number of records per page"
             >
                 @foreach([10, 15, 25, 50, 100] as $option)
-                    <option
-                        value="{{ request()->fullUrlWithQuery(['per_page' => $option, 'page' => 1]) }}"
-                        {{ request('per_page', 15) == $option ? 'selected' : '' }}
-                    >
-                        {{ $option }} per page
-                    </option>
+                    <option value="{{ $option }}">{{ $option }} per page</option>
                 @endforeach
-            </select>
+            </x-ui.select>
         </div>
     </div>
 

@@ -1,4 +1,4 @@
-<x-ui.modal id="view-user-modal" title="User Profile & Dossier" size="lg">
+<x-ui.modal id="view-user-modal" title="User Profile & Details" size="lg">
     <div class="space-y-5">
         <!-- User Profile Header Section -->
         <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">

@@ -7,7 +7,7 @@ import { Toast } from '../core/toast';
 
 /**
  * Administrative Board Resolutions Management Interactions
- * Handles resolution drafting, editing, dossier viewing, status transitions, and deletions.
+ * Handles resolution drafting, editing, details viewing, status transitions, and deletions.
  */
 export function initResolutionManagement() {
     const $module = $('[data-resolutions-module]');
@@ -57,7 +57,7 @@ export function initResolutionManagement() {
         });
     });
 
-    // View Resolution Dossier Modal Population
+    // View Resolution Details Modal Population
     $(document).on('click', '[data-action="view-resolution"]', function (e) {
         e.preventDefault();
         $('[data-dropdown-menu]').addClass('hidden');

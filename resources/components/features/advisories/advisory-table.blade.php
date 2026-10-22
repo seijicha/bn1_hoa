@@ -2,7 +2,7 @@
     'advisories',
 ])
 
-<div data-advisory-table-wrapper class="w-full min-w-0 max-w-full overflow-x-auto">
+<div data-advisory-table-wrapper class="w-full min-w-0 max-w-full">
     <x-ui.table
         :headers="[
             'Notice & Category',
@@ -269,9 +269,5 @@
     </x-ui.table>
 
     <!-- Pagination Wrapper -->
-    @if($advisories->hasPages())
-        <div class="px-4 py-3 border-t border-slate-200 bg-slate-50/50">
-            {{ $advisories->links() }}
-        </div>
-    @endif
+    {{ $advisories->links() }}
 </div>

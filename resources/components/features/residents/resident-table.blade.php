@@ -2,7 +2,7 @@
     'residents',
 ])
 
-<div data-resident-table-wrapper class="w-full min-w-0 max-w-full overflow-x-auto">
+<div data-resident-table-wrapper class="w-full min-w-0 max-w-full">
     <x-ui.table
         :headers="[
             'Resident Profile',
@@ -255,7 +255,5 @@
     </x-ui.table>
 
     <!-- Pagination Footer -->
-    <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
-        {{ $residents->links() }}
-    </div>
+    {{ $residents->links() }}
 </div>

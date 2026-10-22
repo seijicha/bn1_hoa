@@ -63,6 +63,26 @@ describe('BoardResolutionController Web View Tests', function () {
         ]);
     });
 
+    it('renders consistent pagination even when no resolutions match the current filters', function (?string $perPage, int $expectedPageSize) {
+        actingAs($this->admin)
+            ->get(route('admin.resolutions.index', ['q' => 'No matching pagination records', 'per_page' => $perPage]))
+            ->assertViewHas('resolutions', fn ($paginator) => $paginator->total() === 0 && $paginator->perPage() === $expectedPageSize)
+            ->assertSee('data-pagination', false)
+            ->assertSee('name="pagination_per_page"', false)
+            ->assertSee('<option value="'.$expectedPageSize.'" selected>', false);
+    })->with([
+        'default' => [null, 15],
+        'ten rows' => ['10', 10],
+        'fifteen rows' => ['15', 15],
+        'twenty-five rows' => ['25', 25],
+        'fifty rows' => ['50', 50],
+        'one hundred rows' => ['100', 100],
+        'zero' => ['0', 15],
+        'negative' => ['-1', 15],
+        'unsupported' => ['999', 15],
+        'non-numeric' => ['invalid', 15],
+    ]);
+
     it('redirects unauthenticated guest to admin login page', function () {
         get(route('admin.resolutions.index'))
             ->assertRedirect(route('admin.login'));

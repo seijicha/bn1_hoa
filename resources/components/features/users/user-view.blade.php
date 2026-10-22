@@ -326,9 +326,7 @@
         </x-ui.table>
 
         <!-- Pagination Section -->
-        <div class="px-4 sm:px-6 py-4 border-t border-slate-200 bg-slate-50/50">
-            {{ $users->links() }}
-        </div>
+        {{ $users->links() }}
     </x-ui.card>
 </div>
 

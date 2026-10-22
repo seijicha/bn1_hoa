@@ -1,4 +1,4 @@
-<x-ui.modal id="view-resolution-modal" title="Official Board Resolution Dossier" size="xl">
+<x-ui.modal id="view-resolution-modal" title="Official Board Resolution Details" size="xl">
     <div class="space-y-6" data-view-resolution-container>
         <!-- Header Banner -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 bg-slate-50 border border-slate-200 rounded-xl">
@@ -90,7 +90,7 @@
                 icon="printer"
                 onclick="window.print()"
             >
-                Print Dossier
+                Print Details
             </x-ui.button>
             <x-ui.button
                 type="button"
@@ -98,7 +98,7 @@
                 size="sm"
                 data-modal-close
             >
-                Close Dossier
+                Close Details
             </x-ui.button>
         </div>
     </x-slot:footer>

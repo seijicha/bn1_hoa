@@ -223,6 +223,14 @@ resources/js/
 
 ---
 
+### 4.4 Shared Administrative Table Pagination
+
+- Users, residents, account verifications, audit logs, advisories, and board resolutions render `links()` using the default `resources/views/vendor/pagination/tailwind.blade.php` view.
+- The shared view owns footer spacing, borders, result counts, and navigation. Each module renders it for empty and single-page results as well as multi-page results; table scrolling stays inside `<x-ui.table>` so the pagination dropdown is not clipped.
+- Page size uses `<x-ui.select size="sm" placement="top">` with 10, 15, 25, 50, and 100 rows. All six services default to 15 and fall back to 15 for unsupported sizes. The selected option comes from the paginator's actual `perPage()` value.
+- A delegated change handler in `resources/js/app.js` updates `per_page`, resets the paginator's page parameter to 1, and preserves the current URL filters. Services retain query parameters through `withQueryString()`.
+- The select primitive supports compact sizing and upward menus, associates labels with its trigger, and exposes listbox controls. Shared custom-select scripting supports keyboard opening, option navigation, selection, and dismissal.
+
 ## 5. Core Data Models & Database Architecture
 
 Every domain entity is backed by an Eloquent model, strict foreign keys, and dedicated database seeders in `database/seeders/`.

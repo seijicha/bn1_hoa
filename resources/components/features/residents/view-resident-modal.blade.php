@@ -1,4 +1,4 @@
-<x-ui.modal id="view-resident-modal" title="Resident Profile & Dossier" size="lg">
+<x-ui.modal id="view-resident-modal" title="Resident Profile & Details" size="lg">
     <div class="space-y-5">
         <!-- Resident Profile Header Section -->
         <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">

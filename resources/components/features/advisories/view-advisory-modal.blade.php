@@ -1,4 +1,4 @@
-<x-ui.modal id="view-advisory-modal" title="Notice Dossier & Preview" size="lg">
+<x-ui.modal id="view-advisory-modal" title="Notice Details & Preview" size="lg">
     <div class="space-y-5">
         <!-- Top Metadata Header -->
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 flex-wrap gap-2">

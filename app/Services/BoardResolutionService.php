@@ -100,9 +100,9 @@ class BoardResolutionService
             $query->search((string) $filters['q']);
         }
 
-        $perPage = isset($filters['per_page']) && is_numeric($filters['per_page'])
+        $perPage = (isset($filters['per_page']) && in_array((int) $filters['per_page'], [10, 15, 25, 50, 100], true))
             ? (int) $filters['per_page']
-            : 10;
+            : 15;
 
         $resolutions = $query->orderByDesc('series_year')
             ->orderByDesc('adopted_at')

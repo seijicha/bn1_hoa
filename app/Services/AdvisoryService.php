@@ -37,6 +37,11 @@ class AdvisoryService
             ->get();
     }
 
+    public function getPublicAdvisory(int $advisoryId): Advisory
+    {
+        return Advisory::query()->published()->findOrFail($advisoryId);
+    }
+
     /**
      * Retrieve featured advisories for the homepage magazine split grid.
      *
@@ -100,6 +105,7 @@ class AdvisoryService
 
         $advisories = $query->orderByDesc('is_pinned')
             ->orderByDesc('created_at')
+            ->orderByDesc('id')
             ->paginate($perPage)
             ->withQueryString();
 
@@ -182,8 +188,8 @@ class AdvisoryService
             $data['slug'] = $slug;
         }
 
-        if (isset($data['status']) && $data['status'] === Advisory::STATUS_PUBLISHED && ! $advisory->published_at && empty($data['published_at'])) {
-            $data['published_at'] = now();
+        if (($data['status'] ?? $advisory->status) === Advisory::STATUS_PUBLISHED && empty($data['published_at'])) {
+            $data['published_at'] = $advisory->published_at ?? now();
         }
 
         if (isset($data['is_pinned'])) {

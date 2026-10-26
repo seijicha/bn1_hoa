@@ -2,14 +2,27 @@
     'question' => '',
     'open' => false,
     'id' => null,
+    'group' => 'default',
+    'exclusive' => true,
 ])
 
-<div {{ $attributes->merge(['class' => 'border-b border-slate-200 last:border-b-0']) }} data-accordion-item @if($id) id="{{ $id }}" @endif>
-    <button type="button" class="w-full flex items-center gap-3 py-4 bg-transparent border-0 text-left cursor-pointer font-sans select-none" data-accordion-trigger aria-expanded="{{ $open ? 'true' : 'false' }}">
-        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary-light text-primary font-bold text-base leading-none shrink-0 transition duration-150" data-accordion-icon>{{ $open ? '−' : '+' }}</span>
-        <span class="text-sm md:text-base font-semibold text-slate-800">{{ $question }}</span>
+@php
+    $accordionId = $id ?? 'accordion-'.Illuminate\Support\Str::uuid();
+@endphp
+
+<div id="{{ $accordionId }}" x-data="commonAccordion(@js($open), @js($exclusive))" x-modelable="open"
+    x-on:keydown="navigate($event)"
+    x-on:common-accordion-open.window="if (@js($exclusive) && $event.detail.group === $el.dataset.accordionGroup && $event.detail.id !== $el.id) open = false"
+    {{ $attributes->merge(['class' => 'border-b border-slate-200 last:border-b-0']) }}
+    data-accordion-item data-alpine-accordion data-accordion-group="{{ $group }}">
+    <button type="button" id="{{ $accordionId }}-trigger" x-on:click="toggle()" x-bind:aria-expanded="open"
+        aria-expanded="{{ $open ? 'true' : 'false' }}" aria-controls="{{ $accordionId }}-content"
+        class="group flex w-full items-center justify-between gap-4 rounded-lg border-0 bg-transparent py-4 text-left font-sans cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary" data-accordion-trigger>
+        <span class="text-sm sm:text-base font-semibold text-slate-900 group-hover:text-primary">{{ $question }}</span>
+        <x-ui.icon name="chevron-down" :size="18" class="shrink-0 text-primary transition-transform duration-150 motion-reduce:transition-none" x-bind:class="{ 'rotate-180': open }" data-accordion-icon />
     </button>
-    <div class="pb-4 pl-9 text-sm leading-relaxed text-slate-600 {{ $open ? '' : 'hidden' }}" data-accordion-content>
+    <div id="{{ $accordionId }}-content" role="region" aria-labelledby="{{ $accordionId }}-trigger" x-show="open" @if (!$open) x-cloak @endif
+        class="pb-5 pr-8 text-sm leading-relaxed text-slate-600" data-accordion-content>
         {{ $slot }}
     </div>
 </div>

@@ -21,7 +21,6 @@ class DatabaseSeeder extends Seeder
             ResidentSeeder::class,
             AccountVerificationSeeder::class,
             AdvisorySeeder::class,
-            BoardResolutionSeeder::class,
             AuditLogSeeder::class,
         ]);
     }

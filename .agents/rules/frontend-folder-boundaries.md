@@ -1,27 +1,22 @@
 # Frontend Folder Boundaries & Architecture
 
-## 1. Stylesheet Boundaries (`resources/css/`)
+## Frontend Stack
+- The stack is Tailwind CSS 4, Livewire 4, and Livewire's bundled Alpine.js.
 
-- **Strict No-Custom-CSS Boundary:**
-  - **DO NOT create custom CSS files.**
-  - Never create component stylesheets in `resources/css/components/`.
-  - Never create page or role-specific stylesheets in `resources/css/public/`, `resources/css/admin/`, or `resources/css/resident/`.
-- **Approved Stylesheet Locations:**
-  - All styling must originate exclusively from `resources/css/base/utilities.css` and its modular definitions under `resources/css/base/utilities/` (e.g., `layout.css`, `typography.css`, `colors.css`, `borders.css`, `effects.css`).
-  - Brand theme tokens and design variables are defined exclusively in `resources/css/base/variables.css`.
+## Component and View Boundaries
+- `resources/components/ui/`: presentational Blade primitives styled with generated Tailwind utilities; Alpine owns local UI state. Stateless buttons, icons, labels, badges, and cards do not need a Livewire server component.
+- `resources/components/commons/`: reusable composite components.
+- `resources/components/features/<feature>/`: feature components, tables, and modals.
+- `resources/views/features/<feature>/index.blade.php` and `resources/views/public/<feature>/index.blade.php`: thin page entrypoints.
+- `resources/views/layouts/` and `resources/components/layout/`: layout templates and structural shells.
+- Livewire uses Blade templates. New server-backed feature state belongs in focused Livewire components, while business operations remain in domain services.
+- Preserve `<x-ui.*>`, `<x-commons.*>`, and `<x-features.*>` caller APIs. Forward Livewire bindings and form attributes to actual controls.
 
-## 2. JavaScript Boundaries & Modular Architecture (`resources/js/`)
-
-- **Structured JS Architecture (`resources/js/`):**
-  - All JavaScript must reside in `resources/js/` and be bundled through Vite:
-    - `resources/js/bootstrap.js`: Global libraries (`window.$ = window.jQuery = $`) and automatic CSRF setup.
-    - `resources/js/app.js`: Main entrypoint; initializes core modules and feature handlers on DOM ready.
-    - `resources/js/core/`: Reusable shared client utilities (`toast.js`, `modal.js`, `sidebar.js`, `custom-select.js`, `ajax-helper.js`).
-    - `resources/js/features/`: Feature-scoped interactive modules (`residents.js`, `roles.js`, `users.js`). Each feature exports an `init<Feature>Management()` function.
-- **Strict Prohibition of Inline `<script>` and `@push('scripts')` (MANDATORY):**
-  - **NEVER** place JavaScript logic inside Blade templates or `@push('scripts')`.
-  - Vite bundles scripts via deferred ES modules (`type="module"`), causing inline scripts to execute before jQuery is bound and breaking module scoping.
-  - All interactive code must be authored in `resources/js/` and compiled with `npm run build`.
+## JavaScript Boundaries
+- Keep reusable Alpine providers in `resources/js/core/`, registered before `Livewire.start()`.
+- Use the Alpine instance exported by Livewire's ESM bundle. Do not install, import, or start a second Alpine runtime.
+- Declarative Alpine expressions and Livewire directives are allowed in Blade. Keep complex or reusable JavaScript in Vite modules; do not add inline script blocks.
+- Rebuild with `npm run build` whenever source styles, JavaScript, or component class usage changes.
 
 ## 3. Blade Component & View Architecture (`resources/views/` & `resources/components/` Next.js-Style Pattern)
 

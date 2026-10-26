@@ -1,30 +1,10 @@
-<x-ui.modal id="delete-user-modal" title="Remove User Account" size="sm">
-    <form action="" method="POST" id="delete-user-form" class="space-y-4">
-        @csrf
-        @method('DELETE')
+@props(['user' => null])
 
-        <div class="flex items-center gap-3 p-3 bg-red-50 border border-red-200 rounded-xl text-red-800 text-xs">
-            <x-ui.icon name="alert-triangle" :size="24" class="text-red-600 shrink-0" />
-            <div>
-                <strong class="font-bold block">Permanent Deletion Warning</strong>
-                <span>Are you sure you want to remove account for <strong id="delete-target-user-name">User</strong>? This action cannot be undone.</span>
-            </div>
-        </div>
-
-        <div class="pt-3 flex items-center justify-end gap-3">
-            <x-ui.button
-                type="button"
-                variant="subtle"
-                data-modal-close
-            >
-                Cancel
-            </x-ui.button>
-            <x-ui.button
-                type="submit"
-                variant="danger"
-            >
-                Confirm Delete
-            </x-ui.button>
-        </div>
-    </form>
+<x-ui.modal id="delete-user-modal" title="Delete user account?" size="sm" wire:ignore.self>
+    <p class="m-0 text-sm leading-relaxed text-slate-700">Permanently delete <strong>{{ $user?->name }}</strong>? This action cannot be undone.</p>
+    @error('userAction')<x-ui.alert type="danger" class="mt-4">{{ $message }}</x-ui.alert>@enderror
+    <x-slot:footer>
+        <x-ui.button variant="subtle" data-modal-close>Cancel</x-ui.button>
+        <x-ui.button variant="danger" wire:click="deleteUser" wire:loading.attr="disabled" wire:target="deleteUser">Delete account</x-ui.button>
+    </x-slot:footer>
 </x-ui.modal>

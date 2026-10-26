@@ -319,3 +319,14 @@ describe('AccountVerificationController Feature & API Tests', function () {
         $response->assertForbidden();
     });
 });
+
+it('cannot activate or deactivate administrative accounts through verification reviews', function (string $action) {
+    $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+    $staff = User::factory()->create(['role' => 'staff', 'is_active' => false]);
+    $ticket = AccountVerification::create(['user_id' => $staff->id, 'status' => 'pending', 'submitted_at' => now()]);
+
+    $this->actingAs($admin)->postJson(route('api.verifications.'.$action, $ticket), ['rejection_reason' => 'The target is no longer a resident.'])
+        ->assertNotFound();
+    expect($staff->fresh()->is_active)->toBeFalse();
+    expect($ticket->fresh()->status)->toBe('pending');
+})->with(['approve', 'reject']);

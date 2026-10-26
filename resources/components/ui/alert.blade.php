@@ -20,7 +20,7 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'relative flex items-center gap-3 p-3.5 rounded-xl shadow-xs text-xs font-medium ' . $typeClasses, 'role' => 'alert']) }} data-alert>
+<div x-data="{ open: true }" x-show="open" {{ $attributes->merge(['class' => 'relative flex items-center gap-3 p-4 rounded-xl text-sm font-medium ' . $typeClasses, 'role' => 'alert']) }} data-alert>
     <div class="shrink-0 inline-flex items-center justify-center">
         <x-ui.icon :name="$icons[$type] ?? 'info'" :size="18" />
     </div>
@@ -31,7 +31,7 @@
         <div>{{ $slot }}</div>
     </div>
     @if ($dismissible)
-        <button type="button" class="shrink-0 inline-flex items-center justify-center bg-transparent border-0 cursor-pointer opacity-60 hover:opacity-100 p-1 text-current transition duration-150 rounded-md leading-none" data-alert-dismiss onclick="$(this).closest('[data-alert]').fadeOut(200);" aria-label="Close">
+        <button type="button" class="shrink-0 inline-flex items-center justify-center bg-transparent border-0 cursor-pointer size-8 opacity-80 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current p-1 text-current transition duration-150 rounded-md leading-none" data-alert-dismiss x-on:click="open = false" aria-label="Dismiss alert">
             <x-ui.icon name="x" :size="16" />
         </button>
     @endif

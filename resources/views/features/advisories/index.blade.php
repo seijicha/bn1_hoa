@@ -4,9 +4,5 @@
 @section('page_title', 'Public Advisories')
 
 @section('content')
-    <x-features.advisories.advisory-view
-        :advisories="$advisories"
-        :metrics="$metrics"
-        :categories="$categories"
-    />
+    <livewire:admin.advisory-manager />
 @endsection

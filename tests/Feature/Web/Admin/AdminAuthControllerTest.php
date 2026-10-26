@@ -3,6 +3,8 @@
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\MessageBag;
+use Illuminate\Support\ViewErrorBag;
 
 use function Pest\Laravel\actingAs;
 use function Pest\Laravel\get;
@@ -156,4 +158,13 @@ describe('AdminAuthController', function () {
             ->assertSessionHas('info');
         expect(Auth::check())->toBeFalse();
     });
+});
+
+it('renders retained sign-in input safely with field errors and the shared runtime', function () {
+    $errors = (new ViewErrorBag)->put('default', new MessageBag(['login' => 'Check your username or email.']));
+    $response = $this->withSession(['errors' => $errors, '_old_input' => ['login' => '<script>identifier()</script>', 'remember' => '1']])
+        ->get(route('admin.login'));
+    $response->assertOk()->assertSee('Check your username or email.')->assertSee('&lt;script&gt;identifier()&lt;/script&gt;', false)
+        ->assertDontSee('<script>identifier()</script>', false)->assertSee('window.livewireScriptConfig', false)
+        ->assertSee('data-ui-modal', false)->assertSee('autocomplete="current-password"', false);
 });

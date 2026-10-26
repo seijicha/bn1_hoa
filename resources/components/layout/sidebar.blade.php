@@ -1,72 +1,39 @@
-<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-40 hidden" data-sidebar-overlay></div>
+<div x-cloak x-show="sidebarOpen && !desktop" x-on:click="closeSidebar()" class="fixed inset-0 z-40 bg-slate-900/50 lg:hidden" data-sidebar-overlay aria-hidden="true"></div>
 
-<aside class="w-64 bg-primary text-white flex flex-col shrink-0 min-h-screen shadow-lg z-50 transition-transform duration-200 fixed lg:static top-0 bottom-0 left-0 -translate-x-full lg:translate-x-0" data-sidebar>
-    <a href="/" class="h-16 flex items-center px-6 border-b border-white/10 gap-3 text-white no-underline">
-        <div class="w-8 h-8 rounded bg-white text-primary flex items-center justify-center shrink-0">
-            <x-ui.icon name="landmark" :size="20" />
-        </div>
-        <div class="flex flex-col">
-            <span class="font-bold text-base leading-tight">BN1 HOA Portal</span>
-            <span class="text-xs text-emerald-200/70 uppercase tracking-wider">Bagong Nayon 1</span>
-        </div>
-    </a>
-
-    <div class="flex-1 px-3 py-4 overflow-y-auto">
-        {{-- Resident Navigation Section --}}
-        <div class="text-xs uppercase tracking-wider text-emerald-200/70 px-3 pt-3 pb-1 font-bold">Resident Services</div>
-        <ul class="flex flex-col gap-1 list-none p-0 m-0">
-            <li class="w-full">
-                <a href="/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('dashboard') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="home" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/bookings" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('bookings*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="calendar" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Amenity Bookings</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/vehicles" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('vehicles*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="car" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Vehicles & RFID</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/pets" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('pets*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="dog" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Pet Registry</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/documents" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('documents*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="file-text" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Documents & Bylaws</span>
-                </a>
-            </li>
-        </ul>
-
-        {{-- Admin Console Section --}}
-        <div class="text-xs uppercase tracking-wider text-emerald-200/70 px-3 pt-4 pb-1 font-bold mt-4">Management & Ops</div>
-        <ul class="flex flex-col gap-1 list-none p-0 m-0">
-            <li class="w-full">
-                <a href="/admin/dashboard" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('admin*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="building" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Admin Console</span>
-                </a>
-            </li>
-            <li class="w-full">
-                <a href="/guard/verify" class="flex items-center gap-3 px-4 py-2.5 rounded-md text-sm transition duration-150 no-underline {{ request()->is('guard*') ? 'bg-secondary text-white font-semibold shadow-sm' : 'text-emerald-100 hover:text-white hover:bg-white/10 font-medium' }}">
-                    <x-ui.icon name="qr-code" :size="18" class="w-5 h-5 shrink-0" />
-                    <span>Guardhouse Kiosk</span>
-                </a>
-            </li>
-        </ul>
+<aside x-cloak x-ref="sidebar" x-bind:class="desktop || sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
+    x-bind:inert="!desktop && !sidebarOpen" x-bind:aria-hidden="!desktop && !sidebarOpen"
+    x-trap.noscroll.noreturn="sidebarOpen && !desktop" id="portal-sidebar" aria-label="Resident navigation"
+    class="fixed inset-y-0 left-0 z-50 flex h-dvh w-72 max-w-full shrink-0 flex-col border-r border-slate-200 bg-white text-slate-800 transition-transform duration-200 motion-reduce:transition-none lg:sticky lg:top-0 lg:z-30" data-sidebar>
+    <div class="flex min-h-16 shrink-0 items-center gap-3 border-b border-slate-100 px-4">
+        <a href="{{ route('public.landing') }}" class="flex min-w-0 items-center gap-2.5 no-underline focus-visible:outline-2 focus-visible:outline-primary">
+            <img src="{{ asset('logo.png') }}" alt="Bagong Nayon 1 HOA Logo" class="size-10 shrink-0 object-contain">
+            <span class="flex min-w-0 flex-col gap-0.5">
+                <span class="truncate font-serif text-sm font-bold leading-tight text-primary">Bagong Nayon 1</span>
+                <span class="truncate text-xs text-slate-500">Homeowners Association</span>
+            </span>
+        </a>
+        <x-ui.button variant="outline" size="sm" icon="x" class="ml-auto lg:hidden" aria-label="Close navigation" data-sidebar-close x-on:click="closeSidebar()" />
     </div>
-
-    <div class="px-6 py-4 border-t border-white/10 bg-black/15 flex items-center justify-between">
-        <span class="text-xs text-emerald-200/70">Session</span>
-        <x-ui.badge variant="outline" class="text-white border-white/30">Resident</x-ui.badge>
-    </div>
+    <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-4" aria-label="Portal services">
+        <div class="space-y-1">
+            <p class="m-0 px-3.5 pb-2 text-xs font-semibold text-slate-500">Resident services</p>
+            <x-ui.nav-link icon="home" label="Dashboard" disabled />
+            <x-ui.nav-link icon="calendar" label="Amenity Bookings" disabled />
+            <x-ui.nav-link icon="car" label="Vehicles & RFID" disabled />
+            <x-ui.nav-link icon="dog" label="Pet Registry" disabled />
+            <x-ui.nav-link icon="file-text" label="Documents & Bylaws" disabled />
+            <p class="m-0 px-3.5 pt-2 text-xs leading-relaxed text-slate-500">Resident services are not available online yet.</p>
+        </div>
+        <div class="space-y-1">
+            <p class="m-0 px-3.5 pb-2 text-xs font-semibold text-slate-500">Community</p>
+            <x-ui.nav-link :href="route('public.advisories')" icon="megaphone" label="Community advisories" />
+            <x-ui.nav-link :href="route('public.contact')" icon="phone" label="Contact the HOA office" />
+        </div>
+        @if (auth()->user()?->isAdmin())
+            <x-ui.nav-link :href="route('admin.dashboard')" icon="building-2" label="Admin Console" />
+        @endif
+        @if (auth()->user()?->isGuard())
+            <x-ui.nav-link icon="qr-code" label="Guardhouse Kiosk" disabled />
+        @endif
+    </nav>
 </aside>

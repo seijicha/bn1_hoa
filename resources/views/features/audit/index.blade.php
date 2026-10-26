@@ -4,10 +4,5 @@
 @section('page_title', 'System Audit Trail')
 
 @section('content')
-    <x-features.audit.audit-view
-        :logs="$logs"
-        :metrics="$metrics"
-        :modules="$modules"
-        :actions="$actions"
-    />
+    <livewire:admin.audit-directory />
 @endsection

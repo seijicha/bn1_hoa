@@ -3,7 +3,6 @@
 use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
-use App\Http\Controllers\Api\BoardResolutionController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
@@ -90,15 +89,4 @@ Route::middleware(['web', 'admin'])->group(function () {
         ]);
     });
 
-    // Board Resolutions & Minutes (RBAC: governance.resolutions)
-    Route::middleware('permission:governance.resolutions')->group(function () {
-        Route::patch('resolutions/{resolution}/status', [BoardResolutionController::class, 'setStatus'])->name('api.resolutions.set-status');
-        Route::apiResource('resolutions', BoardResolutionController::class)->names([
-            'index' => 'api.resolutions.index',
-            'store' => 'api.resolutions.store',
-            'show' => 'api.resolutions.show',
-            'update' => 'api.resolutions.update',
-            'destroy' => 'api.resolutions.destroy',
-        ]);
-    });
 });

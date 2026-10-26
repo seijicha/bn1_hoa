@@ -4,21 +4,16 @@
     'subtitle' => null,
 ])
 
-<div {{ $attributes->merge(['class' => 'bg-gradient-to-r from-emerald-900 via-primary to-emerald-950 text-white py-20 md:py-28 lg:py-32 relative']) }} data-page-hero>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        @if ($tag)
-            <div class="text-xs font-bold tracking-widest uppercase text-accent mb-6">{{ $tag }}</div>
-        @endif
+<div {{ $attributes->merge(['class' => 'bg-primary-hover text-white py-12 sm:py-16 lg:py-20']) }} data-page-hero>
+    <div class="mx-auto flex max-w-7xl flex-col items-start gap-4 px-4 sm:px-6 lg:px-8">
         @if ($title)
-            <h1
-                class="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-extrabold leading-snug sm:leading-tight text-white mb-6 max-w-3xl tracking-tight">
-                {!! $title !!}
-            </h1>
+            <h1 class="m-0 max-w-4xl font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white text-balance">{!! $title !!}</h1>
+        @endif
+        @if ($tag)
+            <p class="m-0 text-xs font-semibold text-white/90">{{ $tag }}</p>
         @endif
         @if ($subtitle)
-            <p class="text-base md:text-lg leading-relaxed text-slate-200/90 max-w-2xl m-0 font-normal">
-                {{ $subtitle }}
-            </p>
+            <p class="m-0 max-w-2xl text-base sm:text-lg leading-relaxed text-white/90">{{ $subtitle }}</p>
         @endif
         {{ $slot }}
     </div>

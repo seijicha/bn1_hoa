@@ -85,7 +85,7 @@ class AuditLogSeeder extends Seeder
                         'finance.cashier', 'finance.receipts', 'finance.ledger', 'finance.reports',
                         'residents.directory', 'residents.verifications',
                         'facilities.calendar', 'facilities.court', 'facilities.hall_park',
-                        'governance.advisories', 'governance.resolutions',
+                        'governance.advisories',
                         'administration.users', 'administration.roles',
                     ],
                 ],

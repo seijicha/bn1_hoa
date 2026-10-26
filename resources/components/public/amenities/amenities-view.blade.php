@@ -1,9 +1,18 @@
-<div>
+@php
+    $rentalFacilities = [
+        'clubhouse' => ['name' => 'Main Clubhouse', 'rate' => 'PHP 3,500 per 4 hours (members) • PHP 5,500 (non-members)'],
+        'function-hall' => ['name' => 'Function Hall', 'rate' => 'PHP 1,800 per 4 hours (members) • PHP 3,000 (non-members)'],
+        'basketball-court' => ['name' => 'Basketball Court', 'rate' => 'Free for residents • PHP 500 per hour for exclusive league use'],
+        'covered-court' => ['name' => 'Covered Court', 'rate' => 'PHP 2,500 per 4 hours (members) • PHP 4,000 (non-members)'],
+    ];
+@endphp
+
+<div x-data="publicRental(@js($rentalFacilities))">
     <!-- Page Header Banner -->
     <x-commons.page-hero tag="AMENITIES & RENTALS" title="Community facilities open to<br>residents and their guests"
-        subtitle="Browse the association's halls, courts, and open spaces — including capacity, rates, house rules, and current availability — then reserve a slot through the Resident Portal." />
+        subtitle="Browse the association's halls, courts, and open spaces, including capacity, published rates and house rules. Plan your rental, then contact the HOA office to confirm availability." />
 
-    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20">
         <!-- 1. Our Facilities Grid -->
         <section class="mb-20 sm:mb-24">
             <div class="mb-10 sm:mb-12">
@@ -13,10 +22,10 @@
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 <!-- Facility 1: Main Clubhouse -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-clubhouse">
+                <x-ui.card bodyClass="p-6 sm:p-7 flex flex-col" id="card-clubhouse">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Main Clubhouse</h3>
-                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">For rent</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-relaxed mb-5">
                         The heart of community life in Bagong Nayon 1. An air-conditioned venue ideal for birthdays, christenings, small receptions, and association meetings.
@@ -37,7 +46,7 @@
                         </div>
                         <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
                             <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
-                            <span>Availability: Open slots on weekdays; weekends booked until October 5</span>
+                            <span>Contact the HOA office to confirm availability for your date.</span>
                         </div>
                     </div>
 
@@ -71,17 +80,17 @@
                     </div>
 
                     <div class="mt-auto pt-4 border-t border-slate-100">
-                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="clubhouse">
-                            Check availability and reserve
+                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="clubhouse" x-on:click="chooseFacility('clubhouse')">
+                            Preview rental options
                         </x-ui.button>
                     </div>
-                </div>
+                </x-ui.card>
 
                 <!-- Facility 2: Function Hall -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-function-hall">
+                <x-ui.card bodyClass="p-6 sm:p-7 flex flex-col" id="card-function-hall">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Function Hall</h3>
-                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">For rent</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-relaxed mb-5">
                         A versatile multi-purpose hall suitable for committee meetings, workshops, seminars, and family gatherings up to 60 persons.
@@ -102,7 +111,7 @@
                         </div>
                         <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
                             <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
-                            <span>Availability: Open slots throughout the month</span>
+                            <span>Contact the HOA office to confirm availability for your date.</span>
                         </div>
                     </div>
 
@@ -131,17 +140,17 @@
                     </div>
 
                     <div class="mt-auto pt-4 border-t border-slate-100">
-                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="function-hall">
-                            Check availability and reserve
+                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="function-hall" x-on:click="chooseFacility('function-hall')">
+                            Preview rental options
                         </x-ui.button>
                     </div>
-                </div>
+                </x-ui.card>
 
                 <!-- Facility 3: Basketball Court -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-basketball-court">
+                <x-ui.card bodyClass="p-6 sm:p-7 flex flex-col" id="card-basketball-court">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Basketball Court</h3>
-                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">For rent</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-relaxed mb-5">
                         Open-air standard basketball court with fiberglass backboards and perimeter floodlights. Free for casual neighborhood play during day hours.
@@ -158,22 +167,22 @@
                         </div>
                         <div class="flex items-baseline gap-2.5 text-xs sm:text-sm text-slate-600 leading-normal">
                             <x-ui.icon name="calendar" :size="15" class="text-slate-400 shrink-0 relative top-0.5" />
-                            <span>Availability: Open play daily; night games require advance booking</span>
+                            <span>Contact the HOA office to confirm availability for your date.</span>
                         </div>
                     </div>
 
                     <div class="mt-auto pt-4 border-t border-slate-100">
-                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="basketball-court">
-                            Check availability and reserve
+                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="basketball-court" x-on:click="chooseFacility('basketball-court')">
+                            Preview rental options
                         </x-ui.button>
                     </div>
-                </div>
+                </x-ui.card>
 
                 <!-- Facility 4: Covered Court -->
-                <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 flex flex-col shadow-sm transition duration-150 hover:border-slate-300 hover:shadow-md" id="card-covered-court">
+                <x-ui.card bodyClass="p-6 sm:p-7 flex flex-col" id="card-covered-court">
                     <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
                         <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 m-0">Covered Court</h3>
-                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">Available</span>
+                        <span class="inline-flex items-center bg-primary-light text-primary border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">For rent</span>
                     </div>
                     <p class="text-sm text-slate-600 leading-relaxed mb-5">
                         A full-size all-weather covered court with bleacher seating, elevated stage, and electronic scoreboard. Used for village assemblies, sports tournaments, and large gatherings.
@@ -195,89 +204,53 @@
                     </div>
 
                     <div class="mt-auto pt-4 border-t border-slate-100">
-                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="covered-court">
-                            Check availability and reserve
+                        <x-ui.button type="button" class="w-full text-center" data-action="check-facility" data-facility="covered-court" x-on:click="chooseFacility('covered-court')">
+                            Preview rental options
                         </x-ui.button>
                     </div>
-                </div>
+                </x-ui.card>
             </div>
         </section>
 
         <!-- 2. Reservation Checker & Requirements -->
-        <section class="mb-20 pt-16 sm:pt-20 border-t border-slate-200" id="reservation-checker">
+        <section class="mb-20 scroll-mt-24 pt-10 sm:pt-12 border-t border-slate-200" id="reservation-checker">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <!-- Left: Interactive Reservation Form Card -->
-                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm">
+                <x-ui.card bodyClass="p-6 sm:p-9" class="lg:col-span-7">
                     <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">RESERVATION</div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3.5 leading-snug">Check a facility and start a rental request</h2>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 mb-3.5 leading-snug">Plan a facility rental</h2>
                     <p class="text-sm text-slate-500 leading-relaxed mb-8">
-                        Browsing availability is open to everyone. Submitting a reservation requires a verified resident account.
+                        Choose your preferences below, then contact the HOA office to arrange your reservation.
                     </p>
 
-                    <form onsubmit="return false;" class="flex flex-col gap-5">
-                        <!-- Facility Selector -->
-                        <div class="flex flex-col gap-1.5">
-                            <label for="rentalFacilitySelect" class="text-sm font-semibold text-slate-700">Facility</label>
-                            <select id="rentalFacilitySelect" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 bg-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary">
-                                <option value="clubhouse" data-name="Main Clubhouse" data-rate="PHP 3,500 per 4 hours (members) • PHP 5,500 (non-members)" data-note="Open slots on weekdays; weekends booked until October 5">Main Clubhouse &mdash; Available</option>
-                                <option value="function-hall" data-name="Function Hall" data-rate="PHP 1,800 per 4 hours (members) • PHP 3,000 (non-members)" data-note="Open slots throughout the month">Function Hall &mdash; Available</option>
-                                <option value="basketball-court" data-name="Basketball Court" data-rate="Free for residents • PHP 500 per hour for exclusive league use" data-note="Open play daily; night games require advance booking">Basketball Court &mdash; Available</option>
-                                <option value="covered-court" data-name="Covered Court" data-rate="PHP 2,500 per 4 hours (members) • PHP 4,000 (non-members)" data-note="Open for community and private event bookings">Covered Court &mdash; Available</option>
-                            </select>
+                    <form data-local-form x-on:submit.prevent class="space-y-5">
+                        <x-commons.notice-box icon="info" variant="info" title="Rental planning preview">Live availability and online booking are not connected. Contact the HOA office to confirm your date, rate and reservation.</x-commons.notice-box>
+                        <x-ui.select id="rentalFacilitySelect" name="facility" label="Facility" x-model="facility" wrapperClass="m-0"
+                            :options="collect($rentalFacilities)->map(fn ($facility, $key) => ['value' => $key, 'label' => $facility['name']])->values()->all()" />
+                        <div class="grid gap-4 sm:grid-cols-2">
+                            <x-ui.date id="rentalDateInput" name="date" label="Preferred date" x-model="date" :value="now()->addDays(3)->format('Y-m-d')" :min="now()->format('Y-m-d')" />
+                            <x-ui.select id="rentalDurationSelect" name="duration" label="Duration" x-model="duration" wrapperClass="m-0" :options="['4 hours', '8 hours', 'Full day (12 hours)']" />
                         </div>
-
-                        <!-- Date & Duration Row -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="flex flex-col gap-1.5">
-                                <label for="rentalDateInput" class="text-sm font-semibold text-slate-700">Date of use</label>
-                                <input type="date" id="rentalDateInput" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 bg-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary" value="{{ now()->addDays(3)->format('Y-m-d') }}" min="{{ now()->format('Y-m-d') }}">
+                        <fieldset class="m-0 border-0 p-0">
+                            <legend class="mb-2 text-sm font-semibold text-slate-700">Preferred start time</legend>
+                            <div class="flex flex-wrap gap-2" id="timeSlotsGroup">
+                                @foreach (['6:00 AM', '10:00 AM', '2:00 PM', '6:00 PM'] as $time)
+                                    <x-ui.button variant="outline" size="sm" :data-slot="$time" x-on:click="slot = $el.dataset.slot" x-bind:aria-pressed="slot === $el.dataset.slot" x-bind:class="{ 'ring-2 ring-primary': slot === $el.dataset.slot }">{{ $time }}</x-ui.button>
+                                @endforeach
                             </div>
-                            <div class="flex flex-col gap-1.5">
-                                <label for="rentalDurationSelect" class="text-sm font-semibold text-slate-700">Rental duration</label>
-                                <select id="rentalDurationSelect" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 bg-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary">
-                                    <option value="4 hours">4 hours</option>
-                                    <option value="8 hours">8 hours</option>
-                                    <option value="Full day (12 hours)">Full day (12 hours)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <!-- Available Time Slots -->
-                        <div class="flex flex-col gap-1.5">
-                            <label class="text-sm font-semibold text-slate-700">Available time slots</label>
-                            <div class="flex flex-wrap gap-2 mt-1" id="timeSlotsGroup">
-                                <button type="button" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-semibold border border-primary bg-primary text-white cursor-pointer transition" data-slot="6:00 AM – 10:00 AM" data-active="true">6:00 AM &ndash; 10:00 AM</button>
-                                <button type="button" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 cursor-pointer transition" data-slot="10:00 AM – 2:00 PM" data-active="false">10:00 AM &ndash; 2:00 PM</button>
-                                <button type="button" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 cursor-pointer transition" data-slot="2:00 PM – 6:00 PM" data-active="false">2:00 PM &ndash; 6:00 PM</button>
-                                <button type="button" class="px-3.5 py-2 rounded-md text-xs sm:text-sm font-medium border border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50 cursor-pointer transition" data-slot="6:00 PM – 10:00 PM" data-active="false">6:00 PM &ndash; 10:00 PM</button>
-                            </div>
-                        </div>
-
-                        <!-- Purpose of Rental -->
-                        <div class="flex flex-col gap-1.5">
-                            <label for="rentalPurposeInput" class="text-sm font-semibold text-slate-700">Purpose of rental</label>
-                            <textarea id="rentalPurposeInput" class="w-full border border-slate-200 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 bg-white outline-none transition focus:border-primary focus:ring-2 focus:ring-primary resize-y" placeholder="e.g. Birthday celebration for 80 guests" rows="3"></textarea>
-                        </div>
-
-                        <!-- Availability Preview Box -->
-                        <div class="bg-primary-light rounded-xl p-5 sm:p-6 flex flex-col gap-1.5 mt-2 border border-emerald-100">
-                            <div class="font-bold text-primary text-sm">Availability preview</div>
-                            <div class="text-sm text-slate-700 font-medium" id="previewHeadline">Main Clubhouse &middot; 6:00 AM &ndash; 10:00 AM &middot; 4 hours</div>
-                            <div class="text-sm text-slate-600">Status: <span class="text-emerald-600 font-semibold">Available</span> &mdash; <span id="previewNote">Open slots on weekdays; weekends booked until October 5</span></div>
-                            <div class="text-sm text-slate-600 mt-1">Rate: <span id="previewRate" class="font-medium text-slate-800">PHP 3,500 per 4 hours (members) &bull; PHP 5,500 (non-members)</span></div>
-                        </div>
-
-                        <div class="mt-3">
-                            <a href="{{ route('login') }}" class="w-full py-3 rounded-lg bg-primary hover:bg-primary-hover text-white font-semibold text-sm transition duration-150 inline-flex items-center justify-center gap-2 shadow-sm">
-                                <x-ui.icon name="log-in" :size="16" />
-                                <span>Sign in to complete reservation</span>
-                            </a>
-                        </div>
+                        </fieldset>
+                        <x-ui.textarea id="rentalPurposeInput" name="purpose" label="Purpose of rental" placeholder="e.g. Birthday celebration for 80 guests" rows="3" />
+                        <x-commons.notice-box variant="primary" title="Your rental preview">
+                            <p class="mb-2 font-medium" id="previewHeadline" x-text="headline"></p>
+                            <p class="m-0 text-sm">Published rate: <span id="previewRate" x-text="facilities[facility].rate"></span></p>
+                            <p class="mb-0 mt-2 text-xs">Availability is subject to confirmation by the HOA office.</p>
+                        </x-commons.notice-box>
+                        <x-ui.button :href="route('login')" icon="log-in">Sign in to the resident portal</x-ui.button>
                     </form>
-                </div>
+                </x-ui.card>
 
                 <!-- Right: Rules & Requirements Sidebar Card -->
-                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+                <x-ui.card bodyClass="p-6 sm:p-8" class="lg:col-span-5">
                     <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">REQUIREMENTS</div>
                     <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 mb-2 leading-snug">Reservation requirements</h3>
                     <p class="text-xs text-slate-500 mb-5">Rental guidelines & policy checklist</p>
@@ -315,7 +288,7 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </x-ui.card>
             </div>
         </section>
     </div>

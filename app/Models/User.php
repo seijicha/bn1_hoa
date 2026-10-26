@@ -180,16 +180,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Get all board resolutions authored/recorded by the user.
-     *
-     * @return HasMany<BoardResolution, $this>
-     */
-    public function boardResolutions(): HasMany
-    {
-        return $this->hasMany(BoardResolution::class, 'author_id');
-    }
-
-    /**
      * Get the most recent account verification request.
      *
      * @return HasOne<AccountVerification, $this>

@@ -5,18 +5,21 @@
 <div>
     <!-- 1. Centered Hero Section with Video Background Support -->
     <section
-        class="relative bg-primary text-white py-24 sm:py-28 md:py-36 flex items-center justify-center overflow-hidden text-center"
+        x-data="publicHero" x-on:wheel.window.once="finishIntro()" x-on:touchmove.window.once="finishIntro()" x-on:keydown.escape.window="finishIntro()"
+        x-bind:class="{ 'min-h-dvh': $store.publicIntro.active }"
+        class="relative bg-primary text-white pt-32 pb-24 sm:pt-40 sm:pb-28 flex items-center justify-center overflow-hidden text-center"
         data-hero-section>
         <!-- Repeating Video Background Wrapper -->
         <div class="absolute inset-0 w-full h-full overflow-hidden z-0" aria-hidden="true" data-hero-video-container>
-            <video class="w-full h-full object-cover absolute inset-0 pointer-events-none" autoplay muted loop
+            <video class="w-full h-full object-cover absolute inset-0 pointer-events-none" x-ref="video" poster="{{ asset('overview.jpg') }}" muted loop
                 playsinline data-hero-video>
                 <source src="{{ asset('hero.mp4') }}" type="video/mp4">
             </video>
         </div>
 
+        <div class="absolute inset-0 bg-slate-950/60" aria-hidden="true"></div>
         <!-- Centered Content on top of video -->
-        <div class="container mx-auto px-4 relative z-20 max-w-4xl text-center" data-hero-content>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 text-center" data-hero-content>
             <h1
                 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-6 tracking-tight drop-shadow-md">
                 Bagong Nayon 1<br>
@@ -66,14 +69,14 @@
         </div>
 
         <!-- Content Container with Overlapping Left Column -->
-        <div class="container mx-auto px-4 relative z-10 w-full">
-            <div
-                class="bg-white text-slate-800 p-8 sm:p-10 lg:p-12 rounded-2xl shadow-2xl max-w-xl w-full -mt-16 lg:mt-0 relative z-10">
-                <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">WHO WE ARE</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-xl w-full -mt-16 lg:mt-0 relative z-10">
+            <x-ui.card bodyClass="p-8 sm:p-10 lg:p-12" class="text-slate-800">
                 <h2
                     class="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-slate-900 leading-tight mb-5 tracking-tight">
                     A homeowners association run by volunteers, for every household
                 </h2>
+                <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">WHO WE ARE</div>
                 <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
                     Bagong Nayon 1 HOA is a registered, non-stock and non-profit association of the homeowners of Bagong
                     Nayon 1. Since 1983 our community has grown from a young resettlement neighborhood into 1,480
@@ -85,20 +88,19 @@
                     fairly, and organize the programs that bring neighbors together.
                 </p>
                 <div>
-                    <a href="{{ route('public.about') }}"
-                        class="inline-flex items-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg shadow-md hover:shadow-lg transition duration-150">
+                    <x-ui.button :href="route('public.about')" icon="arrow-right" icon-position="right">
                         <span>Learn more about the association</span>
-                        <x-ui.icon name="arrow-right" :size="16" />
-                    </a>
+                    </x-ui.button>
                 </div>
+            </x-ui.card>
             </div>
         </div>
     </section>
 
     <!-- 3. Our Services -->
-    <section class="bg-white text-slate-800 py-24 lg:py-32 border-b border-slate-200">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16 md:mb-20">
+    <section class="bg-white text-slate-800 py-16 lg:py-24 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10 md:mb-12">
                 <h2 class="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-primary m-0 tracking-tight">
                     Our Services
                 </h2>
@@ -176,17 +178,13 @@
             class="relative lg:absolute lg:inset-y-0 lg:left-0 w-full lg:w-7/12 h-80 sm:h-96 lg:h-full z-0 overflow-hidden">
             <img src="{{ asset('history-bg.jpg') }}" alt="Bagong Nayon 1 Community Homes"
                 class="w-full h-full object-cover object-center" loading="lazy">
-            <div class="absolute inset-0 bg-amber-600/90 flex items-center justify-center p-6 z-10">
+            <div class="absolute inset-0 bg-accent/70 flex items-center justify-center p-6 z-10">
                 <div class="max-w-sm text-white text-center flex flex-col items-center">
                     <h3 class="font-serif text-2xl md:text-3xl font-bold text-white leading-tight mb-5">
                         We&rsquo;re ready to help.<br>
                         Contact us today.
                     </h3>
-                    <a href="{{ route('public.contact') }}"
-                        class="inline-flex items-center justify-center gap-2 border-2 border-white bg-transparent hover:bg-white text-white hover:text-accent-hover font-bold text-xs uppercase tracking-wider px-6 py-3 rounded-lg mb-4 transition duration-150">
-                        <span>Contact the HOA Office</span>
-                        <x-ui.icon name="arrow-right" :size="14" />
-                    </a>
+                    <x-ui.button :href="route('public.contact')" variant="outline" class="mb-4 bg-white" icon="arrow-right">Contact the HOA Office</x-ui.button>
                     <div class="flex items-center justify-center gap-2 text-white font-bold text-base">
                         <x-ui.icon name="phone" :size="16" />
                         <a href="tel:0281234567" class="hover:underline">(02) 8123 4567</a>
@@ -196,14 +194,14 @@
         </div>
 
         <!-- Content Container with Overlapping Right Column -->
-        <div class="container mx-auto px-4 relative z-10 w-full">
-            <div
-                class="bg-white text-slate-800 p-8 sm:p-10 lg:p-12 rounded-2xl shadow-2xl max-w-xl w-full ml-auto -mt-16 lg:mt-0 relative z-10">
-                <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">COMMUNITY VOICES</div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="max-w-xl w-full ml-auto -mt-16 lg:mt-0 relative z-10">
+            <x-ui.card bodyClass="p-8 sm:p-10 lg:p-12" class="text-slate-800">
                 <h2
                     class="font-serif text-2xl sm:text-3xl lg:text-4xl font-normal text-slate-900 leading-tight mb-5 tracking-tight">
                     What homeowners say about living in Bagong Nayon 1
                 </h2>
+                <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-3">COMMUNITY VOICES</div>
                 <blockquote
                     class="font-serif italic text-base sm:text-lg text-slate-700 leading-relaxed mb-6 p-0 border-none m-0">
                     &ldquo;Living in Bagong Nayon 1 gives our family true peace of mind. The volunteer officers are
@@ -222,17 +220,18 @@
                         <div class="text-xs text-slate-500 mt-1">Phase 2, Barangay Bagong Nayon 1</div>
                     </div>
                 </div>
+            </x-ui.card>
             </div>
         </div>
     </section>
 
     <!-- 5. Latest Advisories -->
     <section class="py-20 lg:py-24 bg-slate-50 border-b border-slate-200">
-        <div class="container mx-auto px-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-10">
                 <div>
-                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">LATEST ADVISORIES</div>
                     <h2 class="font-serif text-3xl md:text-4xl font-bold text-slate-900 m-0 tracking-tight">What's happening in the community</h2>
+                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">LATEST ADVISORIES</div>
                 </div>
                 <div>
                     <a href="{{ route('public.advisories') }}"
@@ -252,8 +251,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
                 <!-- Left: Dominant Latest Advisory -->
                 @if($primaryAdvisory)
-                    <article
-                        class="lg:col-span-7 bg-white border border-slate-200 border-t-4 border-t-accent rounded-2xl p-7 md:p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition duration-200">
+                    <x-ui.card bodyClass="p-7 md:p-8 flex flex-col justify-between" class="lg:col-span-7"  role="article">
                         <div>
                             <div class="flex justify-between items-center mb-4">
                                 <x-ui.badge variant="{{ $primaryAdvisory->category === 'emergency' ? 'danger' : 'primary' }}">
@@ -288,38 +286,15 @@
                                 <x-ui.icon name="arrow-right" :size="14" />
                             </a>
                         </div>
-                    </article>
+                    </x-ui.card>
                 @else
-                    <article
-                        class="lg:col-span-7 bg-white border border-slate-200 border-t-4 border-t-accent rounded-2xl p-7 md:p-8 shadow-sm flex flex-col justify-between hover:shadow-md transition duration-200">
-                        <div>
-                            <div class="flex justify-between items-center mb-4">
-                                <x-ui.badge variant="primary">Emergency</x-ui.badge>
-                                <span class="text-xs text-slate-400">Sept 11, 2026</span>
-                            </div>
-                            <h3 class="font-serif text-2xl md:text-3xl font-bold text-slate-900 leading-tight my-4 tracking-tight">
-                                Scheduled Water Service Interruption &mdash; Phases 3 and 4
-                            </h3>
-                            <p class="text-sm md:text-base text-slate-600 leading-relaxed mb-6">
-                                Water service will be temporarily shut off for emergency repair of the main distribution
-                                line along Sampaguita Street. Homeowners are advised to store sufficient water.
-                            </p>
-                        </div>
-                        <div class="flex justify-between items-center pt-4 border-t border-slate-100 mt-auto">
-                            <span class="text-xs text-slate-400">HOA Utilities Committee</span>
-                            <a href="{{ route('public.advisories') }}" class="text-xs md:text-sm font-semibold text-primary hover:text-primary-hover hover:underline inline-flex items-center gap-1 transition duration-150">
-                                <span>Read full notice</span>
-                                <x-ui.icon name="arrow-right" :size="14" />
-                            </a>
-                        </div>
-                    </article>
+                    <x-commons.notice-box class="lg:col-span-12" icon="newspaper" title="No advisories published yet">Community notices will appear here when the HOA office publishes an update.</x-commons.notice-box>
                 @endif
 
                 <!-- Right: 3 Stacked Recent Advisories -->
                 <div class="lg:col-span-5 flex flex-col justify-between gap-4 h-full">
-                    @forelse($secondaryAdvisories as $advisory)
-                        <article
-                            class="bg-white border border-slate-200 rounded-xl p-5 md:p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-slate-300 transition duration-200 flex-1">
+                    @foreach($secondaryAdvisories as $advisory)
+                        <x-ui.card bodyClass="p-5 md:p-6 flex flex-col justify-between flex-1"  role="article">
                             <div>
                                 <div class="flex justify-between items-center mb-3">
                                     <x-ui.badge variant="{{ $advisory->category === 'emergency' ? 'danger' : 'primary' }}">{{ $advisory->category_label }}</x-ui.badge>
@@ -333,37 +308,15 @@
                                 </p>
                             </div>
                             <div class="flex justify-between items-center pt-3 border-t border-slate-100 mt-auto">
-                                <span class="text-xs text-slate-400 truncate max-w-[180px]">{{ $advisory->issuing_office }}</span>
+                                <span class="text-xs text-slate-400 truncate max-w-44">{{ $advisory->issuing_office }}</span>
                                 <a href="{{ route('public.advisories') }}"
                                     class="text-xs font-semibold text-primary hover:text-primary-hover hover:underline inline-flex items-center gap-1 transition duration-150 shrink-0">
                                     <span>Details</span>
                                     <x-ui.icon name="arrow-right" :size="12" />
                                 </a>
                             </div>
-                        </article>
-                    @empty
-                        <article class="bg-white border border-slate-200 rounded-xl p-5 md:p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-slate-300 transition duration-200 flex-1">
-                            <div>
-                                <div class="flex justify-between items-center mb-3">
-                                    <x-ui.badge variant="primary">Security</x-ui.badge>
-                                    <span class="text-xs text-slate-400">Sept 8, 2026</span>
-                                </div>
-                                <h4 class="font-serif text-base md:text-lg font-bold text-slate-900 leading-snug mb-2">
-                                    Enhanced Community Night Patrols and Perimeter Security
-                                </h4>
-                                <p class="text-xs md:text-sm text-slate-500 leading-relaxed mb-4">
-                                    The HOA Security Committee has deployed coordinated roving patrols and updated perimeter lighting.
-                                </p>
-                            </div>
-                            <div class="flex justify-between items-center pt-3 border-t border-slate-100 mt-auto">
-                                <span class="text-xs text-slate-400">Security Committee</span>
-                                <a href="{{ route('public.advisories') }}" class="text-xs font-semibold text-primary hover:text-primary-hover hover:underline inline-flex items-center gap-1 transition duration-150">
-                                    <span>Details</span>
-                                    <x-ui.icon name="arrow-right" :size="12" />
-                                </a>
-                            </div>
-                        </article>
-                    @endforelse
+                        </x-ui.card>
+                    @endforeach
                 </div>
             </div>
         </div>

@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\AuditLog;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Validator;
 
 class AuditLogService
 {
@@ -61,7 +62,11 @@ class AuditLogService
             $query->action((string) $filters['action']);
         }
 
-        if (! empty($filters['date_from']) || ! empty($filters['date_to'])) {
+        $dateRules = ['date_from' => ['nullable', 'date_format:Y-m-d'], 'date_to' => ['nullable', 'date_format:Y-m-d']];
+        if (! empty($filters['date_from']) && ! empty($filters['date_to'])) {
+            $dateRules['date_to'][] = 'after_or_equal:date_from';
+        }
+        if ((! empty($filters['date_from']) || ! empty($filters['date_to'])) && Validator::make($filters, $dateRules)->passes()) {
             $query->dateRange(
                 $filters['date_from'] ?? null,
                 $filters['date_to'] ?? null

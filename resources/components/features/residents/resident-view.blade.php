@@ -1,116 +1,52 @@
-@props([
-    'residents',
-    'metrics' => [],
-])
+@props(['residents', 'metrics' => [], 'streets' => [], 'selectedResident' => null])
 
 @php
-    $currentType = request('residency_type');
-    $currentStatus = request('status');
-    $currentStreet = request('street');
-    $currentVerification = request('verification');
-    $isAllActive = (empty($currentType) || $currentType === 'all') && $currentStatus !== 'inactive';
-
-    $tabItems = [
-        [
-            'label' => 'All Residents',
-            'count' => $metrics['total'] ?? $residents->total(),
-            'href' => route('admin.residents.index', array_filter(array_merge(request()->except(['page']), ['residency_type' => null, 'status' => null]))),
-            'active' => $isAllActive,
-        ],
-        [
-            'label' => 'Homeowners',
-            'count' => $metrics['homeowners'] ?? 0,
-            'href' => route('admin.residents.index', array_filter(array_merge(request()->except(['page']), ['residency_type' => 'homeowner', 'status' => null]))),
-            'active' => $currentType === 'homeowner' && $currentStatus !== 'inactive',
-        ],
-        [
-            'label' => 'Tenants',
-            'count' => $metrics['tenants'] ?? 0,
-            'href' => route('admin.residents.index', array_filter(array_merge(request()->except(['page']), ['residency_type' => 'tenant', 'status' => null]))),
-            'active' => $currentType === 'tenant' && $currentStatus !== 'inactive',
-        ],
-        [
-            'label' => 'Dependents',
-            'count' => $metrics['dependents'] ?? 0,
-            'href' => route('admin.residents.index', array_filter(array_merge(request()->except(['page']), ['residency_type' => 'dependent', 'status' => null]))),
-            'active' => $currentType === 'dependent' && $currentStatus !== 'inactive',
-        ],
-        [
-            'label' => 'Archived / Inactive',
-            'count' => $metrics['inactive'] ?? 0,
-            'href' => route('admin.residents.index', array_filter(array_merge(request()->except(['page', 'residency_type']), ['status' => 'inactive']))),
-            'active' => $currentStatus === 'inactive',
-        ],
-    ];
+    $tabs = [['label' => 'All residents', 'count' => $metrics['total'] ?? 0, 'active' => $this->residencyType === 'all', 'attributes' => ['wire:click' => "\$set('residencyType', 'all')"]]];
+    foreach (['homeowner' => 'Homeowners', 'tenant' => 'Tenants', 'dependent' => 'Dependents'] as $value => $label) {
+        $tabs[] = ['label' => $label, 'count' => $metrics[strtolower($label)] ?? 0, 'active' => $this->residencyType === $value, 'attributes' => ['wire:click' => "\$set('residencyType', ".json_encode($value).')']];
+    }
 @endphp
 
-<div class="space-y-6" data-residents-module>
-    <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-        <div>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900 font-display m-0">Homeowners & Tenants Directory</h1>
-            <p class="text-sm text-slate-500 mt-1 mb-0">
-                Browse and manage resident profiles, verified homeowners, active tenants, and household records in Barangay Bagong Nayon 1.
-            </p>
+<div data-residents-module>
+    <div class="space-y-6">
+        <header class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+            <div class="space-y-2">
+                <h1 class="m-0 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Homeowners &amp; Tenants Directory</h1>
+                <p class="m-0 max-w-2xl text-sm leading-relaxed text-slate-600">Manage resident accounts, household addresses and emergency contact details in Bagong Nayon 1.</p>
+            </div>
+            <x-ui.button icon="user-plus" wire:click="createResident">Register Resident</x-ui.button>
+        </header>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            <x-commons.stat-card compact label="Total Residents" :value="number_format($metrics['total'] ?? 0)" icon="users" description="All resident accounts" />
+            <x-commons.stat-card compact label="Active Accounts" :value="number_format($metrics['active'] ?? 0)" icon="user-check" iconVariant="emerald" description="Accounts with portal access" />
+            <x-commons.stat-card compact label="Verified Accounts" :value="number_format($metrics['verified'] ?? 0)" icon="badge-check" description="Accounts marked as verified" />
+            <x-commons.stat-card compact label="Inactive Accounts" :value="number_format($metrics['inactive'] ?? 0)" icon="user-x" iconVariant="amber" description="Portal access suspended" />
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-            <x-ui.button
-                type="button"
-                variant="primary"
-                size="md"
-                icon="user-plus"
-                data-modal-target="#create-resident-modal"
-            >
-                Register Resident
-            </x-ui.button>
-        </div>
+        @if ($this->notice)<x-ui.alert type="success" role="status">{{ $this->notice }}</x-ui.alert>@endif
+        <x-ui.tabs :items="$tabs" />
+        <x-commons.search-filter stacked :filterColumns="3" searchId="resident-search" searchLabel="Search residents" placeholder="Search name, email, mobile or address…" wire:model.live.debounce.350ms="search" wire:submit="resetPage" resetAction="clearFilters">
+            <x-slot:filters>
+                <x-ui.select id="resident-status" label="Account status" wire:model.live="status" wrapperClass="w-full mb-0">
+                    <option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option>
+                </x-ui.select>
+                <x-ui.select id="resident-verification" label="Account verification" wire:model.live="verification" wrapperClass="w-full mb-0">
+                    <option value="all">All accounts</option><option value="verified">Verified</option><option value="unverified">Unverified</option>
+                </x-ui.select>
+                <x-ui.select id="resident-street" label="Street" wire:model.live="street" wrapperClass="w-full mb-0">
+                    <option value="all">All streets</option>
+                    @foreach ($streets as $street)<option value="{{ $street }}">{{ $street }}</option>@endforeach
+                </x-ui.select>
+            </x-slot:filters>
+        </x-commons.search-filter>
+        <p class="m-0 text-sm text-slate-600" role="status" wire:loading.delay>Updating residents…</p>
+        <x-ui.card bodyClass="p-0" wire:loading.class="opacity-60">
+            <x-features.residents.resident-table :residents="$residents" />
+            {{ $residents->links('vendor.pagination.tailwind', ['reactive' => true]) }}
+        </x-ui.card>
     </div>
-
-    <!-- Filter Tabs Component -->
-    <x-ui.tabs :items="$tabItems" />
-
-    <!-- Search & Multi-Filter Controls Component -->
-    <x-commons.search-filter
-        :action="route('admin.residents.index')"
-        searchName="q"
-        :searchValue="request('q')"
-        placeholder="Search resident name, username, email, phone, street, house..."
-        :resetUrl="route('admin.residents.index')"
-    >
-        <x-slot:filters>
-            @if(request()->filled('residency_type') && request('residency_type') !== 'all')
-                <input type="hidden" name="residency_type" value="{{ request('residency_type') }}" />
-            @endif
-
-            <!-- Status Filter Select -->
-            <div class="w-full sm:w-44">
-                <x-ui.select name="status" :value="request('status', 'all')" wrapperClass="m-0">
-                    <option value="all" {{ request('status') === 'all' || !request('status') ? 'selected' : '' }}>All Statuses</option>
-                    <option value="active" {{ request('status') === 'active' ? 'selected' : '' }}>Active Only</option>
-                    <option value="inactive" {{ request('status') === 'inactive' ? 'selected' : '' }}>Inactive / Suspended</option>
-                </x-ui.select>
-            </div>
-
-            <!-- Verification Filter Select -->
-            <div class="w-full sm:w-44">
-                <x-ui.select name="verification" :value="request('verification', 'all')" wrapperClass="m-0">
-                    <option value="all" {{ request('verification') === 'all' || !request('verification') ? 'selected' : '' }}>All Verifications</option>
-                    <option value="verified" {{ request('verification') === 'verified' ? 'selected' : '' }}>Verified Only</option>
-                    <option value="unverified" {{ request('verification') === 'unverified' ? 'selected' : '' }}>Unverified Only</option>
-                </x-ui.select>
-            </div>
-        </x-slot:filters>
-    </x-commons.search-filter>
-
-    <!-- Residents Data Table Card -->
-    <x-ui.card class="p-0 shadow-xs">
-        <x-features.residents.resident-table :residents="$residents" />
-    </x-ui.card>
-
-
-    <!-- Modal Elements Registry -->
     <x-features.residents.create-resident-modal />
-    <x-features.residents.view-resident-modal />
     <x-features.residents.edit-resident-modal />
-    <x-features.residents.delete-resident-modal />
+    <x-features.residents.view-resident-modal :resident="$selectedResident" />
+    <x-features.residents.delete-resident-modal :resident="$selectedResident" />
+    <x-features.residents.status-resident-modal :resident="$selectedResident" />
 </div>

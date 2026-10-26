@@ -1,230 +1,57 @@
-@props([
-    'verifications',
-])
+@props(['verifications'])
 
-<div data-verification-table-wrapper class="w-full min-w-0 max-w-full">
-    <x-ui.table
-        :headers="[
-            'Applicant',
-            'Residency & Address',
-            'Proof Document',
-            'Submitted',
-            'Status',
-            'Reviewer',
-            'Actions',
-        ]"
-        :hover="true"
-    >
-        @forelse($verifications as $verification)
-            @php
-                $applicant = $verification->user;
-                $initial = $applicant ? strtoupper(substr($applicant->name, 0, 1)) : '?';
-                $statusVariant = $verification->statusBadgeVariant();
-                $statusLabel = $verification->statusLabel();
-                $residencyType = $applicant?->residency_type ?? 'homeowner';
-                $residencyLabel = $applicant?->residencyTypeLabel() ?? 'Resident';
-                $hasDoc = ! empty($verification->document_path);
-                $isPending = $verification->isPending();
-                $isApproved = $verification->isApproved();
-                $isRejected = $verification->isRejected();
-                $submittedFormatted = $verification->submitted_at ? $verification->submitted_at->format('M d, Y h:i A') : 'N/A';
-                $reviewedFormatted = $verification->reviewed_at ? $verification->reviewed_at->format('M d, Y h:i A') : null;
-            @endphp
-
-            <tr class="hover:bg-slate-50/70 transition duration-100" data-verification-row="{{ $verification->id }}">
-                <!-- Applicant Name & Contact -->
-                <td class="px-4 py-3 text-xs">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-primary-light text-primary flex items-center justify-center font-bold text-xs shrink-0 select-none">
-                            {{ $initial }}
-                        </div>
-                        <div class="min-w-0">
-                            <span class="font-bold text-slate-900 block truncate text-xs">{{ $applicant?->name ?? 'Unknown Applicant' }}</span>
-                            <span class="text-slate-400 block text-xs">
-                                {{ '@' . ($applicant?->username ?? 'user') }} &bull; {{ $applicant?->email ?? 'No email' }}
-                            </span>
-                            @if($applicant?->mobile_number)
-                                <span class="text-slate-500 block text-xs mt-0.5">{{ $applicant->mobile_number }}</span>
-                            @endif
-                        </div>
-                    </div>
-                </td>
-
-                <!-- Residency Classification & Address -->
-                <td class="px-4 py-3 text-xs">
-                    <div class="space-y-1">
-                        <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold
-                            @if($residencyType === 'homeowner') bg-emerald-50 text-emerald-700 border border-emerald-200
-                            @elseif($residencyType === 'tenant') bg-blue-50 text-blue-700 border border-blue-200
-                            @else bg-purple-50 text-purple-700 border border-purple-200
-                            @endif">
-                            {{ $residencyLabel }}
-                        </span>
-                        <div class="text-slate-700 font-medium truncate max-w-xs text-xs">
-                            {{ $applicant?->house_no }}, {{ $applicant?->street_name }}
-                        </div>
-                    </div>
-                </td>
-
-                <!-- Proof Document -->
-                <td class="px-4 py-3 text-xs">
-                    @if($hasDoc)
-                        <div class="flex items-center gap-1.5">
-                            <x-ui.icon name="file-check" class="w-4 h-4 text-emerald-600 shrink-0" />
-                            <span class="font-medium text-slate-800 truncate max-w-xs block text-xs" title="{{ $verification->documentTypeLabel() }}">
-                                {{ $verification->documentTypeLabel() }}
-                            </span>
-                        </div>
-                    @else
-                        <div class="flex items-center gap-1.5 text-slate-400">
-                            <x-ui.icon name="file-x" class="w-4 h-4 text-slate-400 shrink-0" />
-                            <span class="italic text-xs">No file attached</span>
-                        </div>
-                    @endif
-                </td>
-
-                <!-- Submitted Date -->
-                <td class="px-4 py-3 text-xs whitespace-nowrap">
-                    <span class="text-slate-800 font-medium block text-xs">{{ $verification->submitted_at?->format('M d, Y') ?? 'N/A' }}</span>
-                    <span class="text-slate-400 text-xs">{{ $verification->submitted_at?->format('h:i A') ?? '' }}</span>
-                </td>
-
-                <!-- Verification Status Badge -->
-                <td class="px-4 py-3 text-xs whitespace-nowrap" data-verification-status-cell>
-                    <x-ui.badge :variant="$statusVariant" class="gap-1">
-                        @if($isApproved)
-                            <x-ui.icon name="check-circle" class="w-3 h-3 text-emerald-600" />
-                        @elseif($isRejected)
-                            <x-ui.icon name="alert-triangle" class="w-3 h-3 text-red-600" />
-                        @else
-                            <x-ui.icon name="clock" class="w-3 h-3 text-amber-600" />
+<x-ui.table :headers="['Applicant', 'Residency / Address', 'Proof of Residency', 'Application Status', 'Review Details', 'Actions']" data-verification-table-wrapper>
+    @forelse ($verifications as $verification)
+        @php($applicant = $verification->user)
+        <tr wire:key="verification-{{ $verification->id }}" data-verification-row="{{ $verification->id }}">
+            <td class="min-w-56 px-4 py-4">
+                @if ($applicant?->isResident())
+                    <button type="button" wire:click="showVerification({{ $verification->id }})" class="cursor-pointer border-0 bg-transparent p-0 text-left text-sm font-semibold text-slate-950 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-primary">{{ $applicant->name }}</button>
+                @else
+                    <span class="text-sm font-semibold text-slate-700">Resident account unavailable</span>
+                @endif
+                <p class="m-0 mt-1 break-all text-xs text-slate-600">{{ $applicant?->email }}</p>
+                <p class="m-0 mt-1 text-xs text-slate-600">#{{ $verification->id }} · {{ $verification->submitted_at?->timezone('Asia/Manila')->format('M j, Y · h:i A') ?? 'Submission date unavailable' }}</p>
+            </td>
+            <td class="min-w-44 px-4 py-4">
+                <span class="text-sm font-medium text-slate-900">{{ $applicant?->residency_type ? $applicant->residencyTypeLabel() : 'Classification not provided' }}</span>
+                <p class="m-0 mt-1 text-xs text-slate-600">{{ trim(($applicant?->house_no ?? '').' '.($applicant?->street_name ?? '')) ?: 'Address not provided' }}</p>
+            </td>
+            <td class="min-w-40 px-4 py-4">
+                <span class="block text-sm text-slate-700">{{ $verification->documentTypeLabel() }}</span>
+                <span class="mt-1 block text-xs text-slate-600">{{ $verification->document_path ? 'Attachment recorded' : 'No attachment recorded' }}</span>
+            </td>
+            <td class="px-4 py-4"><x-ui.badge :variant="$verification->statusBadgeVariant()">{{ $verification->status === 'approved' ? 'Approved' : $verification->statusLabel() }}</x-ui.badge></td>
+            <td class="min-w-40 px-4 py-4 text-xs text-slate-600">
+                @if ($verification->reviewed_at)
+                    <span class="block font-medium text-slate-800">{{ $verification->reviewer?->name ?? 'Reviewer unavailable' }}</span>
+                    <time class="mt-1 block" datetime="{{ $verification->reviewed_at->toIso8601String() }}">{{ $verification->reviewed_at->timezone('Asia/Manila')->format('M j, Y · h:i A') }}</time>
+                @else
+                    Awaiting review
+                @endif
+            </td>
+            <td class="px-4 py-4">
+                <div class="flex justify-end gap-2">
+                    <x-ui.button variant="white" size="sm" icon="eye" wire:click="showVerification({{ $verification->id }})" :disabled="!$applicant?->isResident()" aria-label="Review application for {{ $applicant?->name ?? 'unavailable resident' }}" />
+                    <x-ui.dropdown align="right">
+                        <x-slot:trigger><x-ui.button variant="white" size="sm" icon="ellipsis" aria-label="More actions for application {{ $verification->id }}" :disabled="!$applicant?->isResident()" /></x-slot:trigger>
+                        @if (!$verification->isApproved())
+                            <x-ui.button variant="white" class="w-full justify-start" icon="check" wire:click="confirmReview({{ $verification->id }}, 'approve')" x-on:click="close(true)">Approve application</x-ui.button>
                         @endif
-                        <span>{{ $statusLabel }}</span>
-                    </x-ui.badge>
-                </td>
-
-                <!-- Reviewer & Review Date -->
-                <td class="px-4 py-3 text-xs whitespace-nowrap">
-                    @if($verification->reviewer)
-                        <span class="font-semibold text-slate-800 block text-xs">{{ $verification->reviewer->name }}</span>
-                        <span class="text-slate-400 text-xs">{{ $reviewedFormatted }}</span>
-                    @else
-                        <span class="text-slate-400 italic text-xs">Pending Review</span>
-                    @endif
-                </td>
-
-                <!-- Actions Menu -->
-                <td class="px-4 py-3.5 text-right">
-                    <div class="flex items-center justify-end">
-                        <x-ui.dropdown align="right" width="w-44">
-                            <x-slot:trigger>
-                                <button
-                                    type="button"
-                                    class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition duration-150 border-0 bg-transparent cursor-pointer inline-flex items-center justify-center"
-                                    aria-label="Verification actions"
-                                >
-                                    <x-ui.icon name="more-horizontal" :size="16" />
-                                </button>
-                            </x-slot:trigger>
-
-                            <div class="p-1 space-y-0.5">
-                                <button
-                                    type="button"
-                                    class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
-                                    data-modal-target="#view-verification-modal"
-                                    data-action="view-verification"
-                                    data-verification-id="{{ $verification->id }}"
-                                    data-applicant-name="{{ $applicant?->name }}"
-                                    data-applicant-username="{{ $applicant?->username }}"
-                                    data-applicant-email="{{ $applicant?->email }}"
-                                    data-applicant-mobile="{{ $applicant?->mobile_number }}"
-                                    data-applicant-type="{{ $residencyType }}"
-                                    data-applicant-type-label="{{ $residencyLabel }}"
-                                    data-applicant-house="{{ $applicant?->house_no }}"
-                                    data-applicant-street="{{ $applicant?->street_name }}"
-                                    data-applicant-full-address="{{ $applicant?->formattedAddress() }}"
-                                    data-applicant-emergency-name="{{ $applicant?->emergency_contact_name }}"
-                                    data-applicant-emergency-phone="{{ $applicant?->emergency_contact_phone }}"
-                                    data-applicant-move-in="{{ $applicant?->move_in_date?->format('M d, Y') }}"
-                                    data-verification-status="{{ $verification->status }}"
-                                    data-verification-status-label="{{ $statusLabel }}"
-                                    data-document-type="{{ $verification->document_type }}"
-                                    data-document-type-label="{{ $verification->documentTypeLabel() }}"
-                                    data-document-path="{{ $verification->document_path }}"
-                                    data-has-document="{{ $hasDoc ? '1' : '0' }}"
-                                    data-admin-notes="{{ $verification->admin_notes }}"
-                                    data-rejection-reason="{{ $verification->rejection_reason }}"
-                                    data-reviewer-name="{{ $verification->reviewer?->name }}"
-                                    data-reviewed-at="{{ $reviewedFormatted }}"
-                                    data-submitted-at="{{ $submittedFormatted }}"
-                                >
-                                    <x-ui.icon name="file-text" :size="14" class="text-slate-400" />
-                                    <span>Review Details</span>
-                                </button>
-
-                                @if(! $isApproved)
-                                    <button
-                                        type="button"
-                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-emerald-700 hover:bg-emerald-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
-                                        data-modal-target="#approve-verification-modal"
-                                        data-action="approve-verification"
-                                        data-verification-id="{{ $verification->id }}"
-                                        data-applicant-name="{{ $applicant?->name }}"
-                                    >
-                                        <x-ui.icon name="check-circle" :size="14" class="text-emerald-600" />
-                                        <span>Approve Account</span>
-                                    </button>
-                                @endif
-
-                                @if(! $isRejected)
-                                    <button
-                                        type="button"
-                                        class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-amber-700 hover:bg-amber-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
-                                        data-modal-target="#reject-verification-modal"
-                                        data-action="reject-verification"
-                                        data-verification-id="{{ $verification->id }}"
-                                        data-applicant-name="{{ $applicant?->name }}"
-                                    >
-                                        <x-ui.icon name="x-circle" :size="14" class="text-amber-600" />
-                                        <span>Reject Request</span>
-                                    </button>
-                                @endif
-
-                                <div class="my-1 border-t border-slate-100"></div>
-
-                                <button
-                                    type="button"
-                                    class="w-full flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-md transition duration-150 border-0 bg-transparent text-left cursor-pointer"
-                                    data-modal-target="#delete-verification-modal"
-                                    data-action="delete-verification"
-                                    data-verification-id="{{ $verification->id }}"
-                                    data-applicant-name="{{ $applicant?->name }}"
-                                >
-                                    <x-ui.icon name="trash-2" :size="14" class="text-red-500" />
-                                    <span>Delete Ticket</span>
-                                </button>
-                            </div>
-                        </x-ui.dropdown>
-                    </div>
-                </td>
-            </tr>
-        @empty
-            <tr>
-                <td colspan="7" class="px-6 py-12 text-center">
-                    <div class="flex flex-col items-center justify-center max-w-sm mx-auto text-slate-400">
-                        <div class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mb-3 text-slate-400">
-                            <x-ui.icon name="inbox" :size="24" />
-                        </div>
-                        <h4 class="text-sm font-bold text-slate-800 m-0 font-display">No Verification Records</h4>
-                        <p class="text-xs text-slate-500 mt-1 mb-0">
-                            There are no resident verification applications matching your selected filters.
-                        </p>
-                    </div>
-                </td>
-            </tr>
-        @endforelse
-    </x-ui.table>
-
-    <!-- Pagination Footer -->
-    {{ $verifications->links() }}
-</div>
+                        @if (!$verification->isRejected())
+                            <x-ui.button variant="white" class="w-full justify-start" icon="x" wire:click="confirmReview({{ $verification->id }}, 'reject')" x-on:click="close(true)">Reject application</x-ui.button>
+                        @endif
+                        <x-ui.button variant="white" class="w-full justify-start" icon="trash-2" wire:click="confirmReview({{ $verification->id }}, 'delete')" x-on:click="close(true)">Delete ticket</x-ui.button>
+                    </x-ui.dropdown>
+                </div>
+            </td>
+        </tr>
+    @empty
+        <tr><td colspan="6" class="px-6 py-14 text-center">
+            <x-ui.icon name="clipboard-list" :size="28" class="mx-auto mb-3 text-slate-500" />
+            <h2 class="m-0 text-base font-semibold text-slate-900">No applications match your filters</h2>
+            <p class="mb-4 mt-2 text-sm text-slate-600">Try another applicant name, status or street.</p>
+            <x-ui.button variant="subtle" wire:click="clearFilters">Clear filters</x-ui.button>
+        </td></tr>
+    @endforelse
+</x-ui.table>

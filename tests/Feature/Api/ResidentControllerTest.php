@@ -245,3 +245,21 @@ describe('ResidentController API & Web Endpoints', function () {
         ]);
     });
 });
+
+it('rejects nonresident targets through every resident account endpoint', function (string $operation) {
+    $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+    $target = User::factory()->create(['role' => 'guard', 'is_active' => true]);
+    $payload = ['name' => 'Guard must remain unchanged', 'email' => $target->email, 'residency_type' => 'homeowner', 'house_no' => 'Gate 1', 'street_name' => 'Camia St.', 'is_active' => false];
+    $this->actingAs($admin);
+
+    $response = match ($operation) {
+        'show' => $this->getJson(route('api.residents.show', $target)),
+        'update' => $this->putJson(route('api.residents.update', $target), $payload),
+        'delete' => $this->deleteJson(route('api.residents.destroy', $target)),
+        'status' => $this->patchJson(route('api.residents.toggle-status', $target)),
+    };
+    $response->assertNotFound();
+    expect($target->fresh()->role)->toBe('guard');
+    expect($target->fresh()->is_active)->toBeTrue();
+    expect($target->fresh()->name)->not->toBe('Guard must remain unchanged');
+})->with(['show', 'update', 'delete', 'status']);

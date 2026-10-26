@@ -19,6 +19,8 @@ it('renders consistent pagination for an empty users table', function (?string $
     $response->assertViewHas('users', fn ($paginator) => $paginator->perPage() === $expectedPageSize && $paginator->total() === 0)
         ->assertSee('data-pagination', false)
         ->assertSee('name="pagination_per_page"', false)
+        ->assertDontSee('/dist/notify.js', false)
+        ->assertSee('window.livewireScriptConfig', false)
         ->assertSee('aria-label="Select number of records per page"', false)
         ->assertSee('<option value="'.$expectedPageSize.'" selected>', false);
 })->with([

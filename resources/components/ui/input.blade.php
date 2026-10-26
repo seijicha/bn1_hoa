@@ -17,14 +17,20 @@
     'prefix' => null,
     'prefixText' => null,
     'prefixId' => null,
+    'revealable' => false,
 ])
 
 @php
-    $hasError = $error || ($name && $errors->has($name));
+    $modelName = array_values($attributes->whereStartsWith('wire:model')->getAttributes())[0] ?? null;
+    $fieldName = $name ?? $modelName;
+    $hasError = $error || ($fieldName && $errors->has($fieldName));
+    $inputId = $attributes->get('id', $fieldName ?? 'input-'.Illuminate\Support\Str::uuid());
+    $messageId = $inputId.($hasError ? '-error' : '-helper');
+    $describedBy = trim(($attributes->get('aria-describedby') ?? '').' '.(($hasError || $helper) ? $messageId : ''));
 
     $stateClasses = $hasError
-        ? 'border-red-400 bg-red-50/20 text-red-950 focus:border-red-500 focus:ring-red-200 active:border-red-500'
-        : 'border-slate-300 bg-white hover:border-slate-400 focus:border-primary focus:bg-white focus:ring-primary active:border-primary';
+        ? 'border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20'
+        : 'border-slate-300 bg-white hover:border-slate-400 focus:border-primary focus:ring-primary/20';
 
     $hasSuffix = (bool) ($suffix ?? $suffixText ?? false);
     $hasPrefix = (bool) ($prefix ?? $prefixText ?? false);
@@ -36,17 +42,18 @@
     };
 
     $rightPadding = match (true) {
+        $revealable && $type === 'password' => 'pr-12',
         $hasSuffix => 'pr-20',
         $icon && $iconPosition === 'right' => 'pr-9',
         default => 'pr-3',
     };
 
-    $inputClasses = "w-full py-2 text-sm leading-normal text-slate-800 border rounded-lg shadow-xs hover:shadow-sm transition duration-150 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100 {$leftPadding} {$rightPadding} {$stateClasses}";
+    $inputClasses = "w-full min-h-10 py-2 text-sm leading-normal text-slate-800 border rounded-lg shadow-xs transition-colors duration-150 focus:outline-none focus:ring-2 placeholder:text-slate-500 caret-primary disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100 motion-reduce:transition-none {$leftPadding} {$rightPadding} {$stateClasses}";
 @endphp
 
-<div class="{{ $wrapperClass }}" data-input-wrapper>
+<div class="{{ $wrapperClass }}" @if ($revealable && $type === 'password') x-data="{ visible: false }" @endif data-input-wrapper>
     @if ($label)
-        <label for="{{ $attributes->get('id', $name) }}" class="block text-sm font-semibold text-slate-700 mb-1.5">
+        <label for="{{ $inputId }}" class="block text-sm font-semibold text-slate-700 mb-1.5">
             {{ $label }}
             @if ($required)
                 <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
@@ -67,18 +74,25 @@
 
         <input
             type="{{ $type }}"
+            @if ($revealable && $type === 'password') x-bind:type="visible ? 'text' : 'password'" @endif
             name="{{ $name }}"
-            id="{{ $attributes->get('id', $name) }}"
-            value="{{ old($name, $value) }}"
+            id="{{ $inputId }}"
+            value="{{ $modelName || !$name ? $value : old($name, $value) }}"
             placeholder="{{ $placeholder }}"
             {{ $required ? 'required' : '' }}
             {{ $disabled ? 'disabled' : '' }}
-            {{ $attributes->merge(['class' => $inputClasses]) }}
+            {{ $attributes->except(['id', 'aria-describedby'])->merge(['class' => $inputClasses]) }}
+            @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
             data-input
-            @if ($hasError) data-invalid="true" @endif
+            @if ($hasError) data-invalid="true" aria-invalid="true" @endif
         />
 
-        @if ($hasSuffix)
+        @if ($revealable && $type === 'password')
+            <x-ui.button size="sm" variant="subtle" class="absolute right-1" x-on:click="visible = !visible" x-bind:aria-label="visible ? 'Hide password' : 'Show password'" x-bind:aria-pressed="visible" aria-label="Show password" :disabled="$disabled">
+                <x-ui.icon name="eye" :size="16" x-show="!visible" />
+                <x-ui.icon name="eye-off" :size="16" x-show="visible" x-cloak />
+            </x-ui.button>
+        @elseif ($hasSuffix)
             <div class="absolute right-2 flex items-center pointer-events-none">
                 <span @if($suffixId) id="{{ $suffixId }}" @endif class="text-xs sm:text-sm text-slate-500 font-medium px-2 py-1 bg-slate-100 rounded-md border border-slate-200 select-none whitespace-nowrap">
                     {{ $suffix ?? $suffixText }}
@@ -92,11 +106,11 @@
     </div>
 
     @if ($hasError)
-        <span class="block text-xs mt-1.5 text-red-600 font-medium" data-input-error>
-            {{ $error ?? $errors->first($name) }}
+        <span id="{{ $messageId }}" class="block text-xs mt-1.5 text-red-700 font-medium" data-input-error>
+            {{ $error ?? $errors->first($fieldName) }}
         </span>
     @elseif ($helper)
-        <span class="block text-xs mt-1.5 text-slate-500" data-input-helper>
+        <span id="{{ $messageId }}" class="block text-xs mt-1.5 text-slate-600" data-input-helper>
             {{ $helper }}
         </span>
     @endif

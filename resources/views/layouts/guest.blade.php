@@ -16,18 +16,19 @@
         rel="stylesheet">
 
     <!-- Styles & Scripts -->
-    @notifyCss
+    @livewireStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>
 
 <body class="min-h-screen bg-slate-50 text-slate-800 antialiased font-sans">
-    <div class="w-full max-w-screen-desktop mx-auto">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-primary focus:outline-2 focus:outline-primary">Skip to main content</a>
+    <div class="flex min-h-dvh w-full flex-col">
         <!-- Public Header Navigation -->
         <x-layout.guest-navbar />
 
         <!-- Main Content -->
-        <main>
+        <main id="main-content" tabindex="-1" class="flex-1">
             @yield('content')
         </main>
 
@@ -35,10 +36,10 @@
         <x-layout.footer />
     </div>
 
-    <!-- Laravel Notify Toast UI Component -->
-    <x-notify::notify />
+    <!-- Shared session and browser notifications -->
+    <x-commons.notifications :skipFlash="request()->routeIs('login') ? ['success', 'error', 'info'] : (request()->routeIs('admin.login') ? ['error', 'info'] : [])" />
 
-    @notifyJs
+    @livewireScriptConfig
     @stack('scripts')
 </body>
 

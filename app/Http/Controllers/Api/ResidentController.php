@@ -64,6 +64,7 @@ class ResidentController extends Controller
      */
     public function show(Request $request, User $resident): JsonResponse|RedirectResponse
     {
+        abort_unless($resident->isResident(), 404);
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
@@ -79,6 +80,7 @@ class ResidentController extends Controller
      */
     public function update(UpdateResidentRequest $request, User $resident): RedirectResponse|JsonResponse
     {
+        abort_unless($resident->isResident(), 404);
         $updatedResident = $this->residentService->updateResident($resident, $request->validated());
         $message = "Resident '{$updatedResident->name}' updated successfully.";
 
@@ -98,6 +100,7 @@ class ResidentController extends Controller
      */
     public function destroy(Request $request, User $resident): RedirectResponse|JsonResponse
     {
+        abort_unless($resident->isResident(), 404);
         $name = $resident->name;
         $this->residentService->deleteResident($resident);
         $message = "Resident '{$name}' deleted successfully.";
@@ -117,6 +120,7 @@ class ResidentController extends Controller
      */
     public function toggleStatus(Request $request, User $resident): RedirectResponse|JsonResponse
     {
+        abort_unless($resident->isResident(), 404);
         $updatedResident = $this->residentService->toggleStatus($resident);
         $statusText = $updatedResident->is_active ? 'activated' : 'deactivated';
         $message = "Resident '{$updatedResident->name}' has been {$statusText}.";

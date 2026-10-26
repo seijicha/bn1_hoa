@@ -3,14 +3,14 @@
     <x-commons.page-hero
         tag="CONTACT US"
         title="Reach the HOA office, the<br>guardhouse, or a specific<br>department"
-        subtitle="Walk in during office hours, call the hotlines, or send an inquiry online. Emergency and security lines are answered 24 hours a day."
+        subtitle="Walk in during office hours, call the hotlines, or email the HOA office. Emergency and security lines are answered 24 hours a day."
     />
 
-    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20">
         <!-- 1. 4-Column Quick Contact Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             <!-- Card 1: Office Address -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 shadow-sm">
+            <x-ui.card bodyClass="p-6 flex flex-col">
                 <div class="text-accent mb-4 inline-flex items-center">
                     <x-ui.icon name="map-pin" :size="20" />
                 </div>
@@ -18,33 +18,33 @@
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
                     HOA Administration Building, Sampaguita St. cor. Ilang-Ilang St., Bagong Nayon 1, Brgy. Mayamot, Antipolo City, Rizal 1870
                 </p>
-            </div>
+            </x-ui.card>
 
             <!-- Card 2: Contact Numbers -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 shadow-sm">
+            <x-ui.card bodyClass="p-6 flex flex-col">
                 <div class="text-accent mb-4 inline-flex items-center">
                     <x-ui.icon name="phone" :size="20" />
                 </div>
                 <h3 class="font-serif text-lg font-bold text-slate-900 mb-3 leading-snug">Contact numbers</h3>
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
-                    Landline: (02) 8123 4567<br>
-                    Mobile: 0917 845 2210
+                    Landline: <a href="tel:0281234567" class="text-primary underline underline-offset-4">(02) 8123 4567</a><br>
+                    Mobile: <a href="tel:09178452210" class="text-primary underline underline-offset-4">0917 845 2210</a>
                 </p>
-            </div>
+            </x-ui.card>
 
             <!-- Card 3: Email -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 shadow-sm">
+            <x-ui.card bodyClass="p-6 flex flex-col">
                 <div class="text-accent mb-4 inline-flex items-center">
                     <x-ui.icon name="mail" :size="20" />
                 </div>
                 <h3 class="font-serif text-lg font-bold text-slate-900 mb-3 leading-snug">Email</h3>
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
-                    admin@bagongnayon1hoa.org
+                    <a href="mailto:admin@bagongnayon1hoa.org" class="break-all text-primary underline underline-offset-4">admin@bagongnayon1hoa.org</a>
                 </p>
-            </div>
+            </x-ui.card>
 
             <!-- Card 4: Office Hours -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 flex flex-col transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-slate-300 shadow-sm">
+            <x-ui.card bodyClass="p-6 flex flex-col">
                 <div class="text-accent mb-4 inline-flex items-center">
                     <x-ui.icon name="clock" :size="20" />
                 </div>
@@ -55,13 +55,13 @@
                     Sunday &amp; Holidays: Closed<br>
                     <span class="text-slate-400 text-xs">(Guardhouse open 24/7)</span>
                 </p>
-            </div>
+            </x-ui.card>
         </div>
 
         <!-- 2. Split 2-Column Section: Inquiry Form & FAQs -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <!-- Left: Message the HOA office form -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm" id="contact-inquiry">
+            <x-ui.card bodyClass="p-6 sm:p-9" id="contact-inquiry">
                 <div class="mb-6">
                     <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">SEND AN INQUIRY</div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 mb-2 leading-tight">Message the HOA office</h2>
@@ -70,62 +70,26 @@
                     </p>
                 </div>
 
-                <form id="publicInquiryForm" onsubmit="return false;" class="flex flex-col gap-5">
-                    @csrf
-
-                    <div class="flex flex-col gap-1.5">
-                        <label for="inq_name" class="text-xs sm:text-sm font-semibold text-slate-700">Full name <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
-                        <input type="text" id="inq_name" name="name" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
+                <x-commons.notice-box variant="info" icon="info" title="Online inquiries are not available yet" class="mb-5">
+                    Please email or call the HOA office. This form does not send a message or create an inquiry ticket.
+                </x-commons.notice-box>
+                <form id="publicInquiryForm" x-data x-on:submit.prevent class="space-y-4">
+                    <x-ui.input id="inq_name" name="name" label="Full name" required disabled wrapperClass="m-0" />
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <x-ui.input id="inq_email" name="email" type="email" label="Email address" required disabled wrapperClass="m-0" />
+                        <x-ui.input id="inq_phone" name="phone" type="tel" label="Contact number" disabled wrapperClass="m-0" />
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="flex flex-col gap-1.5">
-                            <label for="inq_email" class="text-xs sm:text-sm font-semibold text-slate-700">Email address <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
-                            <input type="email" id="inq_email" name="email" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
-                        </div>
-
-                        <div class="flex flex-col gap-1.5">
-                            <label for="inq_phone" class="text-xs sm:text-sm font-semibold text-slate-700">Contact number</label>
-                            <input type="tel" id="inq_phone" name="phone" class="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-md transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col gap-1.5">
-                        <label for="inq_topic" class="text-xs sm:text-sm font-semibold text-slate-700">Topic <span class="text-red-500 ml-0.5" aria-hidden="true">*</span></label>
-                        <div class="relative w-full">
-                            <select id="inq_topic" name="topic" class="w-full px-3.5 py-2.5 pr-10 text-sm text-slate-900 bg-white border border-slate-300 rounded-md appearance-none cursor-pointer transition focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary" required>
-                                <option value="General inquiry" selected>General inquiry</option>
-                                <option value="Dues & billing">Dues &amp; billing</option>
-                                <option value="Facility rental">Facility rental</option>
-                                <option value="Maintenance / public works">Maintenance / public works</option>
-                                <option value="Community suggestion">Community suggestion</option>
-                            </select>
-                            <div class="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-slate-500 flex items-center">
-                                <x-ui.icon name="chevron-down" :size="16" />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-col gap-1.5">
-                        <x-ui.textarea
-                            id="inq_message"
-                            name="message"
-                            label="Message"
-                            rows="5"
-                            required
-                        />
-                    </div>
-
-                    <div class="mt-2">
-                        <x-ui.button type="button" variant="primary" icon="send" id="submitInquiryBtn">
-                            Send inquiry
-                        </x-ui.button>
+                    <x-ui.select id="inq_topic" name="topic" label="Topic" required disabled wrapperClass="m-0" :options="['General inquiry', 'Dues & billing', 'Facility rental', 'Maintenance / public works', 'Community suggestion']" />
+                    <x-ui.textarea id="inq_message" name="message" label="Message" rows="4" required disabled />
+                    <div class="flex flex-wrap items-center gap-3">
+                        <x-ui.button id="submitInquiryBtn" type="submit" icon="send" disabled>Send inquiry</x-ui.button>
+                        <x-ui.button href="mailto:admin@bagongnayon1hoa.org" variant="outline" icon="mail">Email the HOA office</x-ui.button>
                     </div>
                 </form>
-            </div>
+            </x-ui.card>
 
             <!-- Right: Frequently Asked Questions Accordion -->
-            <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 shadow-sm" id="community-faqs">
+            <x-ui.card bodyClass="p-6 sm:p-9" id="community-faqs">
                 <div class="mb-5">
                     <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">FAQ</div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 leading-tight">Frequently asked questions</h2>
@@ -152,35 +116,8 @@
                         Yes, non-residents may rent designated community facilities subject to standard non-resident rates, advance scheduling, and approval from the HOA administrative board. Please visit our <a href="{{ route('public.amenities') }}" class="text-primary font-semibold underline hover:text-primary-hover">Amenities</a> page for details.
                     </x-commons.accordion-item>
                 </div>
-            </div>
+            </x-ui.card>
         </div>
     </div>
 
-    <!-- Modal: Inquiry Submitted Acknowledgment -->
-    <div id="inquirySubmittedModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center p-4 sm:p-6 hidden" role="dialog" aria-modal="true">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 sm:p-8 relative">
-            <div class="flex items-center justify-between pb-4 border-b border-slate-100">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-primary text-white inline-flex items-center justify-center shrink-0">
-                        <x-ui.icon name="mail-check" :size="18" />
-                    </div>
-                    <h3 class="m-0 font-bold text-base text-slate-900">Inquiry Received</h3>
-                </div>
-                <button type="button" class="text-slate-400 hover:text-slate-700 hover:bg-slate-100 p-1.5 rounded-md transition inline-flex items-center justify-center cursor-pointer" id="closeInquiryModalBtn" aria-label="Close modal">
-                    <x-ui.icon name="x" :size="20" />
-                </button>
-            </div>
-            <div class="py-6 text-center">
-                <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-                    Thank you for reaching out to Barangay Bagong Nayon 1 HOA! Your inquiry ticket has been logged with the Secretariat desk. A representative will contact you via email or phone within 2 business days.
-                </p>
-                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-500 mb-6">
-                    Ticket Reference: <strong class="font-mono text-primary font-bold">INQ-BN1-{{ rand(10000, 99999) }}</strong>
-                </div>
-                <x-ui.button type="button" variant="primary" size="sm" id="dismissInquiryModalBtn">
-                    Return to Contact Page
-                </x-ui.button>
-            </div>
-        </div>
-    </div>
 </div>

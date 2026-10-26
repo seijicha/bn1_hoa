@@ -46,9 +46,9 @@ Whenever preparing to implement a new feature, module, or substantial code chang
      * Backend: Laravel 12 on PHP 8.5, Clean Architecture with strict code splitting: Thin Controllers (`app/Http/Controllers/`), Form Requests (`app/Http/Requests/Api/<Feature>/`), Domain Services (`app/Services/`), Eloquent API Resources (`app/Http/Resources/`), and `AuditLogger` telemetry. Never dump multi-layer logic into a single controller.
      * API & Routes: `routes/web.php` for view rendering, `routes/api.php` for JSON mutations.
      * Validation & Transformation: Dedicated Form Requests in `app/Http/Requests/Api/<Feature>/` (no inline controller arrays) and Eloquent API Resources for standardized JSON formatting.
-     * Frontend: Next.js App Router-style Blade structure (`<x-features.*>`, `<x-commons.*>`, `<x-ui.*>`).
-     * Styling: Authentic Tailwind CSS utility classes (no custom CSS or arbitrary pixel brackets).
-     * Scripting: jQuery DOM manipulation with explicit `data-*` attributes and reactive auto-submission.
+     * Frontend: Livewire 4 with Blade templates; retain the existing component structure (`<x-features.*>`, `<x-commons.*>`, `<x-ui.*>`).
+     * Styling: Generated Tailwind CSS 4 utilities and project theme tokens.
+     * Scripting: Alpine bundled with Livewire owns local UI interactions. Initialize Alpine only through Livewire.
      * Database: Origin migration editing (`migrate:fresh --seed`) and mandatory Philippine HOA seeders.
 2. **Determine Target Scope & Requirements:**
    - Clarify the prompt's functional and technical objectives across all affected layers.

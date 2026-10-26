@@ -4,13 +4,13 @@ use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AdminAuthController;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
-use App\Http\Controllers\Api\BoardResolutionController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Auth\ResidentAuthController;
 use App\Http\Controllers\PublicPortalController;
+use App\Http\Controllers\Web\VerificationDocumentController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -66,6 +66,10 @@ Route::middleware('admin')->group(function () {
         ->middleware('permission:residents.verifications')
         ->name('admin.verifications.index');
 
+    Route::get('/verifications/{verification}/document', VerificationDocumentController::class)
+        ->middleware('permission:residents.verifications')
+        ->name('admin.verifications.document');
+
     // User Accounts Management View Page (RBAC: administration.users)
     Route::get('/users', [UserController::class, 'index'])
         ->middleware('permission:administration.users')
@@ -89,8 +93,4 @@ Route::middleware('admin')->group(function () {
         ->middleware('permission:governance.advisories')
         ->name('admin.advisories.index');
 
-    // Board Resolutions Management View Page (RBAC: governance.resolutions)
-    Route::get('/resolutions', [BoardResolutionController::class, 'index'])
-        ->middleware('permission:governance.resolutions')
-        ->name('admin.resolutions.index');
 });

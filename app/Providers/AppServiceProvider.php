@@ -26,7 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::defaultView('vendor.pagination.tailwind');
-        Paginator::defaultSimpleView('vendor.pagination.simple-tailwind');
+        Paginator::defaultSimpleView('vendor.pagination.tailwind');
 
         Blade::anonymousComponentPath(resource_path('components'));
         View::addLocation(resource_path('components'));

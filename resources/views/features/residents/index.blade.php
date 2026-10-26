@@ -4,5 +4,5 @@
 @section('page_title', 'Homeowners & Tenants Directory')
 
 @section('content')
-    <x-features.residents.resident-view :residents="$residents" :metrics="$metrics" />
+    <livewire:admin.resident-directory />
 @endsection

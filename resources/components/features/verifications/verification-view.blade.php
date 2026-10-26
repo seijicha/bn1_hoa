@@ -1,146 +1,45 @@
-@props([
-    'verifications',
-    'metrics' => [],
-    'streets' => [],
-])
+@props(['verifications', 'metrics' => [], 'streets' => [], 'selectedVerification' => null, 'documentAvailable' => false])
 
 @php
-    $currentStatus = request('status');
-    $currentType = request('residency_type');
-    $currentStreet = request('street');
-    $isAllActive = empty($currentStatus) || $currentStatus === 'all';
-
-    $tabItems = [
-        [
-            'label' => 'All Applications',
-            'count' => $metrics['total'] ?? $verifications->total(),
-            'href' => route('admin.verifications.index', array_filter(array_merge(request()->except(['page']), ['status' => null]))),
-            'active' => $isAllActive,
-        ],
-        [
-            'label' => 'Pending Review',
-            'count' => $metrics['pending'] ?? 0,
-            'href' => route('admin.verifications.index', array_filter(array_merge(request()->except(['page']), ['status' => 'pending']))),
-            'active' => $currentStatus === 'pending',
-        ],
-        [
-            'label' => 'Verified / Approved',
-            'count' => $metrics['approved'] ?? 0,
-            'href' => route('admin.verifications.index', array_filter(array_merge(request()->except(['page']), ['status' => 'approved']))),
-            'active' => $currentStatus === 'approved',
-        ],
-        [
-            'label' => 'Rejected / Flagged',
-            'count' => $metrics['rejected'] ?? 0,
-            'href' => route('admin.verifications.index', array_filter(array_merge(request()->except(['page']), ['status' => 'rejected']))),
-            'active' => $currentStatus === 'rejected',
-        ],
-    ];
+    $tabs = [];
+    foreach (['all' => ['All applications', 'total'], 'pending' => ['Pending review', 'pending'], 'approved' => ['Approved', 'approved'], 'rejected' => ['Rejected', 'rejected']] as $value => [$label, $metric]) {
+        $tabs[] = ['label' => $label, 'count' => $metrics[$metric] ?? 0, 'active' => $this->status === $value, 'attributes' => ['wire:click' => "\$set('status', ".json_encode($value).')']];
+    }
 @endphp
 
-<div class="space-y-6" data-verifications-module>
-    <!-- Header Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-slate-200">
-        <div>
-            <h1 class="text-2xl font-bold tracking-tight text-slate-900 font-display m-0">Account Verifications</h1>
-            <p class="text-sm text-slate-500 mt-1 mb-0">
-                Review resident registration submissions, inspect uploaded proofs of residency, and approve or decline portal access.
-            </p>
+<div data-verifications-module>
+    <div class="space-y-6">
+        <header class="space-y-2">
+            <h1 class="m-0 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">Account Verifications</h1>
+            <p class="m-0 max-w-3xl text-sm leading-relaxed text-slate-600">Review residency applications and supporting documents, then record an approval or rejection. Times are shown in Philippine Standard Time.</p>
+        </header>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+            <x-commons.stat-card compact label="Total Applications" :value="number_format($metrics['total'] ?? 0)" icon="clipboard-list" description="All submitted applications" />
+            <x-commons.stat-card compact label="Pending Review" :value="number_format($metrics['pending'] ?? 0)" icon="clock" iconVariant="amber" :description="($metrics['today'] ?? 0).' submitted today'" />
+            <x-commons.stat-card compact label="Approved" :value="number_format($metrics['approved'] ?? 0)" icon="user-check" iconVariant="emerald" description="Applications approved" />
+            <x-commons.stat-card compact label="Rejected" :value="number_format($metrics['rejected'] ?? 0)" icon="user-x" iconVariant="red" description="Applications rejected" />
         </div>
-        <div class="flex items-center gap-3 shrink-0">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-semibold border border-amber-200">
-                <x-ui.icon name="clock" class="w-3.5 h-3.5 text-amber-600" />
-                <span>{{ $metrics['pending'] ?? 0 }} Pending Review</span>
-            </span>
-        </div>
-    </div>
-
-    <!-- Stat Metrics Row -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <x-ui.stat-card
-            title="Total Applications"
-            :value="(string) ($metrics['total'] ?? 0)"
-            icon="clipboard-list"
-            variant="brand"
-            trend="All-time registrations"
-            trend-icon="layers"
-            trend-variant="neutral"
-        />
-        <x-ui.stat-card
-            title="Pending Review"
-            :value="(string) ($metrics['pending'] ?? 0)"
-            icon="clock"
-            variant="warning"
-            trend="{{ ($metrics['today'] ?? 0) . ' submitted today' }}"
-            trend-icon="alert-circle"
-            trend-variant="warning"
-        />
-        <x-ui.stat-card
-            title="Verified Accounts"
-            :value="(string) ($metrics['approved'] ?? 0)"
-            icon="user-check"
-            variant="brand"
-            trend="Active portal access"
-            trend-icon="check-circle"
-            trend-variant="success"
-        />
-        <x-ui.stat-card
-            title="Rejected Requests"
-            :value="(string) ($metrics['rejected'] ?? 0)"
-            icon="user-x"
-            variant="danger"
-            trend="Action required"
-            trend-icon="x-circle"
-            trend-variant="danger"
-        />
-    </div>
-
-    <!-- Filter Tabs Component -->
-    <x-ui.tabs :items="$tabItems" />
-
-    <!-- Search & Multi-Filter Controls Component -->
-    <x-commons.search-filter
-        :action="route('admin.verifications.index')"
-        searchName="q"
-        :searchValue="request('q')"
-        placeholder="Search applicant name, username, email, phone, street, house..."
-        :resetUrl="route('admin.verifications.index')"
-    >
-        <x-slot:filters>
-            @if(request()->filled('status') && request('status') !== 'all')
-                <input type="hidden" name="status" value="{{ request('status') }}" />
-            @endif
-
-            <!-- Residency Classification Filter -->
-            <div class="w-full sm:w-44">
-                <x-ui.select name="residency_type" :value="request('residency_type', 'all')" wrapperClass="m-0">
-                    <option value="all" {{ request('residency_type') === 'all' || !request('residency_type') ? 'selected' : '' }}>All Classifications</option>
-                    <option value="homeowner" {{ request('residency_type') === 'homeowner' ? 'selected' : '' }}>Homeowners</option>
-                    <option value="tenant" {{ request('residency_type') === 'tenant' ? 'selected' : '' }}>Tenants</option>
-                    <option value="dependent" {{ request('residency_type') === 'dependent' ? 'selected' : '' }}>Dependents</option>
+        @if ($this->notice)<x-ui.alert type="success" role="status">{{ $this->notice }}</x-ui.alert>@endif
+        <x-ui.tabs :items="$tabs" />
+        <x-commons.search-filter stacked :filterColumns="2" searchId="verification-search" searchLabel="Search applications" placeholder="Search applicant, address or review notes…" wire:model.live.debounce.350ms="search" wire:submit="resetPage" resetAction="clearFilters">
+            <x-slot:filters>
+                <x-ui.select id="verification-type" label="Residency classification" wire:model.live="residencyType" wrapperClass="w-full mb-0">
+                    <option value="all">All classifications</option><option value="homeowner">Homeowner</option><option value="tenant">Tenant</option><option value="dependent">Dependent</option>
                 </x-ui.select>
-            </div>
-
-            <!-- Street Filter -->
-            <div class="w-full sm:w-44">
-                <x-ui.select name="street" :value="request('street', 'all')" wrapperClass="m-0">
-                    <option value="all" {{ request('street') === 'all' || !request('street') ? 'selected' : '' }}>All Streets</option>
-                    @foreach($streets as $street)
-                        <option value="{{ $street }}" {{ request('street') === $street ? 'selected' : '' }}>{{ $street }}</option>
-                    @endforeach
+                <x-ui.select id="verification-street" label="Street" wire:model.live="street" wrapperClass="w-full mb-0">
+                    <option value="all">All streets</option>
+                    @foreach ($streets as $street)<option value="{{ $street }}">{{ $street }}</option>@endforeach
                 </x-ui.select>
-            </div>
-        </x-slot:filters>
-    </x-commons.search-filter>
-
-    <!-- Verifications Data Table Card -->
-    <x-ui.card class="p-0 shadow-xs">
-        <x-features.verifications.verification-table :verifications="$verifications" />
-    </x-ui.card>
-
-    <!-- Modal Elements Registry -->
-    <x-features.verifications.view-verification-modal />
-    <x-features.verifications.approve-verification-modal />
-    <x-features.verifications.reject-verification-modal />
-    <x-features.verifications.delete-verification-modal />
+            </x-slot:filters>
+        </x-commons.search-filter>
+        <p class="m-0 text-sm text-slate-600" role="status" wire:loading.delay>Updating applications…</p>
+        <x-ui.card bodyClass="p-0" wire:loading.class="opacity-60">
+            <x-features.verifications.verification-table :verifications="$verifications" />
+            {{ $verifications->links('vendor.pagination.tailwind', ['reactive' => true]) }}
+        </x-ui.card>
+    </div>
+    <x-features.verifications.view-verification-modal :verification="$selectedVerification" :documentAvailable="$documentAvailable" />
+    <x-features.verifications.approve-verification-modal :verification="$selectedVerification" />
+    <x-features.verifications.reject-verification-modal :verification="$selectedVerification" />
+    <x-features.verifications.delete-verification-modal :verification="$selectedVerification" />
 </div>

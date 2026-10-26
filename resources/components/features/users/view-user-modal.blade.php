@@ -1,95 +1,31 @@
-<x-ui.modal id="view-user-modal" title="User Profile & Details" size="lg">
-    <div class="space-y-5">
-        <!-- User Profile Header Section -->
-        <div class="flex items-center gap-4 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
-            <div id="view-user-avatar"
-                class="w-14 h-14 rounded-2xl bg-primary/10 text-primary font-extrabold text-xl flex items-center justify-center border border-primary/20 shrink-0 font-display">
-                U
-            </div>
-            <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-2.5 flex-wrap">
-                    <h3 id="view-user-name" class="text-lg font-bold text-slate-900 m-0 font-display truncate">
-                        User Name
-                    </h3>
-                    <span id="view-user-status-wrapper"
-                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
-                        <span id="view-user-status-text">Active</span>
-                    </span>
-                </div>
-                <div class="flex items-center gap-2 text-xs text-slate-500 mt-1 flex-wrap">
-                    <span id="view-user-username" class="font-medium text-slate-700">@username</span>
-                    <span>&bull;</span>
-                    <span id="view-user-email" class="truncate">email@example.com</span>
-                </div>
-            </div>
-        </div>
+@props(['user' => null])
 
-        <!-- User Information Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Account & Role Details -->
-            <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
-                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider m-0">Account Information</h4>
-                <dl class="space-y-2 text-xs m-0">
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Assigned Role</dt>
-                        <dd id="view-user-role" class="text-slate-800 font-semibold m-0 capitalize">Resident</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Mobile Number</dt>
-                        <dd id="view-user-mobile" class="text-slate-800 font-mono font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Account ID</dt>
-                        <dd id="view-user-id" class="text-slate-800 font-mono font-semibold m-0">#0</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1">
-                        <dt class="text-slate-500 font-medium">Last Login</dt>
-                        <dd id="view-user-last-login" class="text-slate-800 font-medium m-0">Never logged in</dd>
-                    </div>
-                </dl>
+<x-ui.modal id="view-user-modal" title="User details" size="lg" wire:ignore.self>
+    @if ($user)
+        <div class="space-y-6">
+            <div class="space-y-2">
+                <h2 class="m-0 font-display text-xl font-bold text-slate-950">{{ $user->name }}</h2>
+                <p class="m-0 break-all text-sm text-slate-600">{{ $user->email }}</p>
+                <x-ui.badge :variant="$user->is_active ? 'success' : 'warning'">{{ $user->is_active ? 'Active' : 'Inactive' }}</x-ui.badge>
             </div>
-
-            <!-- Residence & Location Details -->
-            <div class="p-4 bg-white border border-slate-200 rounded-xl space-y-3">
-                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider m-0">Residence & Household Details</h4>
-                <dl class="space-y-2 text-xs m-0">
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Residency Type</dt>
-                        <dd id="view-user-residency" class="text-slate-800 font-semibold m-0 capitalize">Homeowner</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">House / Block & Lot</dt>
-                        <dd id="view-user-house" class="text-slate-800 font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Street Name</dt>
-                        <dd id="view-user-street" class="text-slate-800 font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Emergency Contact</dt>
-                        <dd id="view-user-emergency-name" class="text-slate-800 font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Emergency Phone</dt>
-                        <dd id="view-user-emergency-phone" class="text-slate-800 font-mono font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1 border-b border-slate-100">
-                        <dt class="text-slate-500 font-medium">Move-In Date</dt>
-                        <dd id="view-user-move-in-date" class="text-slate-800 font-medium m-0">N/A</dd>
-                    </div>
-                    <div class="flex items-center justify-between py-1">
-                        <dt class="text-slate-500 font-medium">Subdivision</dt>
-                        <dd class="text-slate-800 font-medium m-0">Brgy. Bagong Nayon 1</dd>
-                    </div>
-                </dl>
-            </div>
+            <dl class="m-0 grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+                @foreach ([
+                    'Account ID' => '#'.$user->id,
+                    'Username' => $user->username,
+                    'Role' => $user->roleLabel(),
+                    'Mobile number' => $user->mobile_number,
+                    'Residency type' => $user->residency_type ? ucfirst($user->residency_type) : null,
+                    'House / block and lot' => $user->house_no,
+                    'Street' => $user->street_name,
+                    'Move-in date' => $user->move_in_date?->format('M j, Y'),
+                    'Emergency contact' => $user->emergency_contact_name,
+                    'Emergency phone' => $user->emergency_contact_phone,
+                    'Last sign-in (Philippine time)' => $user->last_login_at?->timezone('Asia/Manila')->format('M j, Y · h:i A'),
+                ] as $label => $value)
+                    <div class="border-t border-slate-100 pt-3"><dt class="text-xs text-slate-600">{{ $label }}</dt><dd class="m-0 mt-1 break-words text-sm font-medium text-slate-950">{{ $value ?: 'Not provided' }}</dd></div>
+                @endforeach
+            </dl>
         </div>
-
-        <!-- Footer Actions -->
-        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-3">
-            <x-ui.button type="button" variant="subtle" data-modal-close>
-                Close
-            </x-ui.button>
-        </div>
-    </div>
+    @endif
+    <x-slot:footer><x-ui.button variant="subtle" data-modal-close>Close</x-ui.button></x-slot:footer>
 </x-ui.modal>

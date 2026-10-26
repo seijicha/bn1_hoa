@@ -4,99 +4,78 @@
     'searchId' => null,
     'searchName' => 'q',
     'searchValue' => null,
+    'searchLabel' => 'Search',
     'placeholder' => 'Search by keyword...',
     'resetUrl' => null,
+    'resetAction' => null,
     'autoSubmit' => true,
     'countBadge' => null,
     'countId' => null,
     'filterGroupId' => null,
     'categories' => [],
     'formId' => null,
+    'stacked' => false,
+    'filterColumns' => 4,
 ])
 
 @php
     $resolvedAction = $action ?? url()->current();
     $cleanResetUrl = $resetUrl ?? (request()->has('per_page') ? request()->fullUrlWithQuery([$searchName => null, 'role' => null, 'status' => null, 'type' => null, 'category' => null, 'module' => null, 'action' => null, 'date_from' => null, 'date_to' => null, 'page' => 1]) : $resolvedAction);
-    $resolvedSearchValue = $searchValue ?? request($searchName);
+    $modelAttributes = $attributes->whereStartsWith('wire:model');
+    $formAttributes = $attributes->whereStartsWith('wire:submit');
+    $resolvedSearchValue = $searchValue ?? (count($modelAttributes->getAttributes()) ? null : request($searchName));
     $hasCategories = !empty($categories);
+    $nativeSubmit = $autoSubmit && !$hasCategories && !count($modelAttributes->getAttributes()) && !count($formAttributes->getAttributes());
+    $filterGridClasses = match ($filterColumns) {
+        2 => 'order-3 grid min-w-0 grid-cols-1 gap-3 sm:col-span-4 sm:grid-cols-2',
+        3 => 'order-3 grid min-w-0 grid-cols-1 gap-3 sm:col-span-4 sm:grid-cols-2 xl:grid-cols-3',
+        default => 'order-3 grid min-w-0 grid-cols-1 gap-3 sm:col-span-4 sm:grid-cols-2 xl:grid-cols-4',
+    };
 @endphp
 
-<x-ui.card {{ $attributes->merge(['class' => ($hasCategories ? 'bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 mb-10 sm:mb-12 shadow-sm' : 'p-2 sm:p-2.5 shadow-xs overflow-visible')]) }} data-search-filter-card>
-    <form
-        @if($formId) id="{{ $formId }}" @endif
-        method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}"
-        action="{{ $resolvedAction }}"
-        class="{{ $hasCategories ? 'space-y-5 m-0' : 'flex flex-col md:flex-row items-center gap-2.5 sm:gap-3 m-0' }}"
-        data-search-filter-form
-        @if($autoSubmit) data-auto-submit="true" @endif
-    >
-        @if(strtoupper($method) === 'POST')
+<x-ui.card :bodyClass="$hasCategories ? 'p-4 sm:p-5 space-y-4' : 'p-3'" overflow="visible"
+    {{ $attributes->whereDoesntStartWith(['wire:model', 'wire:submit'])->merge(['class' => $hasCategories ? 'mb-8 sm:mb-10' : '']) }} data-search-filter-card>
+    <form @if ($formId) id="{{ $formId }}" @endif method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}" action="{{ $resolvedAction }}"
+        class="m-0 {{ $hasCategories ? 'space-y-4' : ($stacked ? 'grid grid-cols-1 gap-4 sm:grid-cols-4' : 'flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center') }}"
+        {{ $formAttributes }} data-search-filter-form @if ($nativeSubmit) x-data="searchFilterForm" x-on:change="submit()" x-on:input.debounce.350ms="search($event)" @endif
+        @if ($hasCategories && $action === null && !count($formAttributes->getAttributes())) x-data x-on:submit.prevent @endif>
+        @if (strtoupper($method) === 'POST')
             @csrf
         @endif
-
-        {{-- Preserve per_page parameter if present in query --}}
-        @if(request()->has('per_page'))
+        @if (request()->has('per_page'))
             <input type="hidden" name="per_page" value="{{ request('per_page') }}" />
         @endif
-
-        @if(request()->has('role') && !isset($filters))
+        @if (request()->has('role') && !isset($filters))
             <input type="hidden" name="role" value="{{ request('role') }}" />
         @endif
-
-        @if(request()->has('status') && !isset($filters))
+        @if (request()->has('status') && !isset($filters))
             <input type="hidden" name="status" value="{{ request('status') }}" />
         @endif
-
-        <!-- Search Input Row / Element -->
-        <div class="{{ $hasCategories ? 'w-full' : 'w-full md:flex-1 relative' }}">
-            <x-ui.input
-                :id="$searchId ?? $searchName"
-                :name="$searchName"
-                :value="$resolvedSearchValue"
-                :placeholder="$placeholder"
-                icon="search"
-                :suffixText="$countBadge"
-                :suffixId="$countId"
-                wrapperClass="m-0"
-                data-search-input
-            />
+        <div class="{{ $stacked ? 'min-w-0 sm:col-span-3' : 'w-full min-w-0 flex-1 lg:min-w-48' }}">
+            <x-ui.input :id="$searchId ?? $searchName" :name="$searchName" :value="$resolvedSearchValue" :placeholder="$placeholder"
+                :label="$stacked ? $searchLabel : null" :aria-label="$searchLabel" icon="search" wrapperClass="m-0" {{ $attributes->whereStartsWith('wire:model') }} data-search-input />
         </div>
-
-        @if($hasCategories)
-            <!-- Category Filter Pills Mode -->
-            <div class="flex flex-wrap gap-2.5 items-center" @if($filterGroupId) id="{{ $filterGroupId }}" @endif>
-                @foreach($categories as $category)
-                    <x-commons.filter-pill
-                        :label="$category['label']"
-                        :category="$category['category'] ?? $category['value'] ?? strtolower($category['label'])"
-                        :active="$category['active'] ?? false"
-                    />
+        @if ($hasCategories)
+            <div class="flex flex-wrap items-center gap-2" @if ($filterGroupId) id="{{ $filterGroupId }}" @endif data-filter-group role="group" aria-label="Filter by category">
+                @foreach ($categories as $category)
+                    <x-commons.filter-pill wire:key="{{ ($filterGroupId ?? $formId ?? $searchId ?? $searchName).'-category-'.$loop->index }}" :label="$category['label']" :category="$category['category'] ?? $category['value'] ?? strtolower($category['label'])"
+                        :value="$category['value'] ?? null" :count="$category['count'] ?? null" :active="$category['active'] ?? false" />
                 @endforeach
             </div>
         @else
-            <!-- Custom Filter Controls Slot (Symmetrical Selects) -->
-            @if (isset($filters) || (isset($slot) && trim($slot)))
-                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-3 items-center shrink-0">
+            @if (isset($filters) || $slot->isNotEmpty())
+                <div class="{{ $stacked ? $filterGridClasses : 'flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto' }}">
                     {{ $filters ?? $slot }}
                 </div>
             @endif
-
-            <!-- Clear Button (Always Displayed in toolbar mode) -->
-            <div class="w-full md:w-auto shrink-0">
-                <x-ui.button
-                    type="button"
-                    variant="subtle"
-                    size="md"
-                    :href="$cleanResetUrl"
-                    icon="rotate-ccw"
-                    title="Clear all filters and search"
-                    aria-label="Clear all filters and search"
-                    class="w-full md:w-auto"
-                    data-search-filter-clear
-                >
-                    Clear
-                </x-ui.button>
-            </div>
+            @if ($resetAction)
+                <x-ui.button :wire:click="$resetAction" variant="subtle" icon="rotate-ccw" :class="$stacked ? 'order-4 w-full self-end sm:order-2' : 'w-full lg:w-auto'" aria-label="Clear all filters and search" data-search-filter-clear>Clear</x-ui.button>
+            @else
+                <x-ui.button :href="$cleanResetUrl" variant="subtle" icon="rotate-ccw" class="w-full lg:w-auto" aria-label="Clear all filters and search" data-search-filter-clear>Clear</x-ui.button>
+            @endif
+        @endif
+        @if ($countBadge !== null)
+            <p class="m-0 text-xs text-slate-600 tabular-nums {{ $hasCategories ? '' : 'shrink-0' }}" @if ($countId) id="{{ $countId }}" @endif role="status" aria-live="polite" aria-atomic="true">{{ $countBadge }}</p>
         @endif
     </form>
 </x-ui.card>

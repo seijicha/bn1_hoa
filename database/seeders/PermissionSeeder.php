@@ -82,12 +82,6 @@ class PermissionSeeder extends Seeder
                 'module' => 'Governance',
                 'description' => 'Draft and broadcast community advisories, water outage memos, and news announcements.',
             ],
-            [
-                'name' => 'governance.resolutions',
-                'display_name' => 'Board Resolutions & Minutes',
-                'module' => 'Governance',
-                'description' => 'Publish official HOA board resolutions, assembly meeting minutes, and bylaws.',
-            ],
 
             // 5. Administration
             [

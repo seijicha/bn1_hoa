@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Services\AdvisoryService;
 use Illuminate\Contracts\View\View;
-use Illuminate\Http\Request;
 
 class PublicPortalController extends Controller
 {
@@ -29,11 +28,9 @@ class PublicPortalController extends Controller
     /**
      * Display the public community advisories page.
      */
-    public function advisories(Request $request, AdvisoryService $advisoryService): View
+    public function advisories(): View
     {
-        $advisories = $advisoryService->getPublicAdvisories($request->query());
-
-        return view('public.advisories.index', compact('advisories'));
+        return view('public.advisories.index');
     }
 
     /**

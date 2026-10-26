@@ -9,23 +9,27 @@
     'progress' => null,
     'progressLabel' => null,
     'statusDot' => false,
+    'highlight' => false,
+    'compact' => false,
 ])
 
 @php
     $iconWrapperClasses = match ($variant) {
+        'brand', 'primary' => 'bg-primary-light text-primary',
         'emerald', 'success' => 'bg-emerald-50 text-emerald-600',
         'amber', 'warning' => 'bg-amber-50 text-amber-600',
         'blue', 'info' => 'bg-blue-50 text-blue-600',
         'purple' => 'bg-purple-50 text-purple-600',
+        'red', 'danger' => 'bg-red-50 text-red-700',
         'slate', 'neutral' => 'bg-slate-100 text-slate-600',
         default => 'bg-blue-50 text-blue-600',
     };
 
     $trendClasses = match ($trendVariant) {
-        'warning', 'amber' => 'text-amber-600',
+        'warning', 'amber' => 'text-amber-800',
         'info', 'blue' => 'text-blue-600',
         'neutral', 'slate' => 'text-slate-500',
-        default => 'text-emerald-600',
+        default => 'text-emerald-700',
     };
 @endphp
 
@@ -33,12 +37,12 @@
     <!-- Left Column: Title, Value & Subtext/Trend -->
     <div class="flex-1 min-w-0">
         <!-- Title / Header Label -->
-        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 m-0 truncate">
+        <p class="min-h-8 text-xs font-semibold uppercase tracking-wider leading-4 text-slate-600 m-0">
             {{ $title }}
         </p>
 
         <!-- Main Numeric Value -->
-        <p class="text-2xl sm:text-3xl font-extrabold text-slate-950 tracking-tight m-0 mt-1 mb-1.5 font-display truncate">
+        <p class="text-2xl sm:text-3xl font-extrabold {{ $highlight ? 'text-primary' : 'text-slate-950' }} tracking-tight m-0 mt-1 mb-1.5 font-display tabular-nums truncate">
             {{ $value }}
         </p>
 
@@ -55,9 +59,7 @@
                         <span class="font-bold text-slate-800 shrink-0">{{ $progress }}%</span>
                     </div>
                 @endif
-                <div class="w-full bg-slate-100 h-1.5 rounded-full overflow-hidden">
-                    <div class="bg-primary h-full rounded-full" style="width: {{ min(100, max(0, $progress)) }}%"></div>
-                </div>
+                <progress class="block w-full h-1.5 accent-primary rounded-full" max="100" value="{{ min(100, max(0, $progress)) }}" aria-label="{{ $progressLabel ?? $title }}">{{ $progress }}%</progress>
             </div>
         @elseif ($trend)
             <div class="flex items-center gap-1.5 text-xs font-medium m-0 {{ $trendClasses }}">
@@ -73,7 +75,7 @@
 
     <!-- Right Column: Larger Rounded Icon Badge -->
     @if ($icon)
-        <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl flex items-center justify-center shrink-0 {{ $iconWrapperClasses }}" data-stat-icon>
+        <div class="w-12 h-12 sm:w-13 sm:h-13 rounded-xl {{ $compact ? 'hidden sm:flex' : 'flex' }} items-center justify-center shrink-0 {{ $iconWrapperClasses }}" data-stat-icon>
             <x-ui.icon :name="$icon" :size="24" />
         </div>
     @endif

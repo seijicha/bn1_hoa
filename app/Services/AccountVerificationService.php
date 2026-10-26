@@ -7,8 +7,10 @@ namespace App\Services;
 use App\Models\AccountVerification;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 
 class AccountVerificationService
 {
@@ -41,7 +43,7 @@ class AccountVerificationService
             'pending' => AccountVerification::pending()->count(),
             'approved' => AccountVerification::approved()->count(),
             'rejected' => AccountVerification::rejected()->count(),
-            'today' => AccountVerification::whereDate('submitted_at', today())->count(),
+            'today' => AccountVerification::whereBetween('submitted_at', [Carbon::now('Asia/Manila')->startOfDay()->utc(), Carbon::now('Asia/Manila')->endOfDay()->utc()])->count(),
         ];
 
         $query = AccountVerification::query()->with(['user', 'reviewer']);
@@ -115,6 +117,8 @@ class AccountVerificationService
      */
     public function approveVerification(AccountVerification $verification, ?string $notes = null): AccountVerification
     {
+        abort_unless($verification->user?->isResident(), 404);
+
         return DB::transaction(function () use ($verification, $notes): AccountVerification {
             $oldValues = [
                 'verification_status' => $verification->status,
@@ -167,6 +171,8 @@ class AccountVerificationService
      */
     public function rejectVerification(AccountVerification $verification, string $reason, ?string $notes = null): AccountVerification
     {
+        abort_unless($verification->user?->isResident(), 404);
+
         return DB::transaction(function () use ($verification, $reason, $notes): AccountVerification {
             $oldValues = [
                 'verification_status' => $verification->status,
@@ -245,5 +251,21 @@ class AccountVerificationService
     public function getStreetOptions(): array
     {
         return self::STREETS;
+    }
+
+    public function proofDocumentPath(AccountVerification $verification): ?string
+    {
+        $path = $verification->document_path;
+        if (! is_string($path) || ! str_starts_with($path, 'proofs_of_residency/') || str_contains($path, "\0") || str_contains($path, '..') || str_contains($path, '\\') || ! in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'pdf'], true)) {
+            return null;
+        }
+        $disk = Storage::disk('local');
+        $root = realpath($disk->path(''));
+        $file = realpath($disk->path($path));
+        if (! $root || ! $file || ! is_file($file) || ! str_starts_with(str_replace('\\', '/', $file), rtrim(str_replace('\\', '/', $root), '/').'/')) {
+            return null;
+        }
+
+        return $path;
     }
 }

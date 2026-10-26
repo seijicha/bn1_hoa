@@ -37,7 +37,6 @@ class RoleSeeder extends Seeder
                     'facilities.court',
                     'facilities.hall_park',
                     'governance.advisories',
-                    'governance.resolutions',
                     'administration.users',
                     'administration.roles',
                 ],
@@ -58,7 +57,6 @@ class RoleSeeder extends Seeder
                     'finance.ledger',
                     'facilities.calendar',
                     'governance.advisories',
-                    'governance.resolutions',
                 ],
             ],
         ];

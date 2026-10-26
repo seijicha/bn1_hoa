@@ -1,40 +1,24 @@
-@props([
-    'permissions' => [],
-])
+@props(['permissions'])
 
-<x-ui.modal id="create-role-modal" title="Add New Role" size="lg">
-    <form action="{{ route('api.roles.store') }}" method="POST" id="create-role-form" class="space-y-4">
-        @csrf
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Role Display Title -->
-            <div class="sm:col-span-1">
-                <x-ui.input label="Role Title / Display Name" id="create_display_name" name="display_name" required
-                    placeholder="e.g. Security Officer" wrapperClass="m-0" />
-            </div>
-
-            <!-- Role Slug Identifier -->
-            <div class="sm:col-span-1">
-                <x-ui.input label="Role Key / Identifier" id="create_role_name" name="name" required
-                    placeholder="e.g. security_officer" wrapperClass="m-0" />
-            </div>
-
-            <!-- Description -->
-            <div class="sm:col-span-2">
-                <x-ui.textarea label="Description & Operational Scope" id="create_role_description" name="description"
-                    rows="2"
-                    placeholder="Describe the duties, authorization scope, and responsibilities for this role..."
-                    wrapperClass="m-0" />
-            </div>
-        </div>
-
-        <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200">
-            <x-ui.button type="button" variant="subtle" data-modal-close>
-                Cancel
-            </x-ui.button>
-            <x-ui.button type="submit" variant="primary" icon="plus">
-                Create Role
-            </x-ui.button>
+<x-ui.modal id="create-role-modal" title="Create role" size="lg" wire:ignore.self>
+    <form wire:submit="saveRole" class="space-y-6">
+        <x-features.roles.role-form prefix="create" />
+        @if ($permissions->isNotEmpty())
+            <fieldset class="m-0 min-w-0 border-0 border-t border-slate-200 p-0 pt-4">
+                <legend class="text-sm font-semibold text-slate-950">Initial permissions (optional)</legend>
+                <p class="mb-4 mt-1 text-xs text-slate-600">You can also assign permissions after creating the role.</p>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    @foreach ($permissions as $permission)
+                        <x-ui.checkbox :id="'new-role-permission-'.$permission->id" :label="$permission->display_name" :helper="$permission->module" :value="$permission->id" wire:model="form.permissions" />
+                    @endforeach
+                </div>
+                @error('form.permissions')<p class="text-sm text-red-700" role="alert">{{ $message }}</p>@enderror
+                @error('form.permissions.*')<p class="text-sm text-red-700" role="alert">{{ $message }}</p>@enderror
+            </fieldset>
+        @endif
+        <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+            <x-ui.button variant="subtle" data-modal-close>Cancel</x-ui.button>
+            <x-ui.button type="submit" wire:loading.attr="disabled" wire:target="saveRole">Create role</x-ui.button>
         </div>
     </form>
 </x-ui.modal>

@@ -27,9 +27,8 @@
     $isOpen = $active || $defaultOpen;
 
     $alignmentClasses = match ($align) {
-        'left' => 'left-0 origin-top-left',
-        'right' => 'right-0 origin-top-right',
-        default => 'right-0 origin-top-right',
+        'left' => 'bottom-start',
+        default => 'bottom-end',
     };
 @endphp
 
@@ -37,11 +36,11 @@
     {{-- ========================================================= --}}
     {{-- 1. SIDEBAR COLLAPSIBLE NAVIGATION DROPDOWN ACCORDION --}}
     {{-- ========================================================= --}}
-    <div class="w-full {{ $class }}" data-nav-group data-nav-id="{{ Str::slug($title) }}">
+    <div x-data="uiDropdown(@js($isOpen), true, @js($active))" x-id="['nav-submenu']" {{ $attributes->merge(['class' => 'w-full '.$class]) }} data-ui-dropdown data-nav-group data-nav-id="{{ Str::slug($title) }}">
         <!-- Group Toggle Header Button -->
         <button type="button"
-            class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition duration-150 cursor-pointer border-0 bg-transparent text-left group {{ $active ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}"
-            data-nav-toggle-group aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
+            class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-medium transition duration-150 cursor-pointer border-0 bg-transparent text-left group focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary {{ $active ? 'bg-slate-100 text-slate-900 font-semibold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }}"
+            x-on:click="toggle()" x-bind:aria-expanded="open" x-bind:aria-controls="$id('nav-submenu')" data-nav-toggle-group aria-expanded="{{ $isOpen ? 'true' : 'false' }}">
             <div class="flex items-center gap-3 min-w-0">
                 @if ($icon)
                     <x-ui.icon :name="$icon" :size="18"
@@ -59,28 +58,20 @@
                 @endif
                 <x-ui.icon name="chevron-down" :size="15"
                     class="text-slate-400 transition-transform duration-200 shrink-0 {{ $isOpen ? 'rotate-180' : '' }}"
-                    data-nav-chevron />
+                    x-bind:class="{ 'rotate-180': open }" data-nav-chevron />
             </div>
         </button>
 
         <!-- Submenu Item List -->
-        <div class="pl-4 pr-1 py-1.5 space-y-1 {{ $isOpen ? '' : 'hidden' }}" data-nav-submenu>
+        <div x-show="open" x-cloak x-bind:id="$id('nav-submenu')" class="pl-4 pr-1 py-1.5 space-y-1" data-nav-submenu>
             <ul class="flex flex-col gap-1 list-none p-0 m-0 border-l border-slate-200 pl-3">
                 @if (!empty($items))
                     @foreach ($items as $item)
                         @php
                             $itemActive = $item['active'] ?? (isset($item['href']) && $item['href'] !== '#' && request()->url() === $item['href']);
                         @endphp
-                        <li>
-                            <a href="{{ $item['href'] ?? '#' }}"
-                                class="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-xs font-medium transition duration-150 no-underline {{ $itemActive ? 'text-primary bg-primary/10 font-semibold' : 'text-slate-600 hover:text-primary hover:bg-slate-50' }}">
-                                <span class="truncate">{{ $item['label'] ?? '' }}</span>
-                                @if (isset($item['badge']))
-                                    <x-ui.badge :variant="$item['badgeVariant'] ?? 'neutral'"
-                                        size="sm">{{ $item['badge'] }}</x-ui.badge>
-                                @endif
-                            </a>
-                        </li>
+                        <x-ui.nav-link wire:key="nav-item-{{ Str::slug($title) }}-{{ Str::slug($item['label'] ?? '') }}" variant="subnav" :href="$item['href'] ?? '#'" :label="$item['label'] ?? ''" :active="$itemActive"
+                            :disabled="$item['disabled'] ?? false" :badge="$item['badge'] ?? null" :badgeVariant="$item['badgeVariant'] ?? 'neutral'" />
                     @endforeach
                 @endif
 
@@ -94,16 +85,16 @@
     {{-- ========================================================= --}}
     {{-- 2. FLOATING ACTION / PROFILE / POPUP MENU DROPDOWN --}}
     {{-- ========================================================= --}}
-    <div class="relative inline-block text-left {{ $class }}" data-dropdown>
+    <div x-data="uiDropdown()" x-id="['dropdown']" x-on:click.outside="close()" x-on:keydown="navigate($event)" x-on:ui-overlays-close.window="close()" x-on:ui-dropdown-open.window="if ($event.detail.id !== $id('dropdown')) close()" {{ $attributes->merge(['class' => 'relative inline-block text-left '.$class]) }} data-dropdown data-ui-dropdown>
         <!-- Dropdown Trigger Button / Slot -->
         @if (isset($trigger))
-            <div data-dropdown-toggle class="cursor-pointer">
+            <div x-ref="trigger" x-on:click.stop="toggle()" data-dropdown-toggle class="cursor-pointer">
                 {{ $trigger }}
             </div>
         @else
             <button type="button"
-                class="inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition duration-150 cursor-pointer text-xs font-semibold"
-                data-dropdown-toggle aria-haspopup="true">
+                class="inline-flex min-h-10 items-center justify-center gap-2 px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors duration-150 cursor-pointer text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                x-ref="trigger" x-on:click.stop="toggle()" x-bind:aria-expanded="open" data-dropdown-toggle>
                 @if ($icon)
                     <x-ui.icon :name="$icon" :size="15" class="text-slate-500" />
                 @endif
@@ -113,8 +104,8 @@
         @endif
 
         <!-- Dropdown Menu Floating Panel -->
-        <div class="hidden absolute {{ $alignmentClasses }} mt-2 {{ $width }} rounded-2xl bg-white border border-slate-200 shadow-xl z-50 overflow-hidden divide-y divide-slate-100 transition duration-150"
-            data-dropdown-menu>
+        <div x-ref="menu" x-bind:id="$id('dropdown')" x-bind:class="{ 'hidden': !open }" popover="manual" x-effect="syncOverlay($el, open)" x-anchor.{{ $alignmentClasses }}.fixed.offset.6="$refs.trigger" x-on:click="if ($event.target.closest('a, button')) close()" class="hidden fixed m-0 p-0 {{ $width }} max-w-full max-h-96 rounded-xl bg-white border border-slate-200 shadow-lg z-50 overflow-y-auto divide-y divide-slate-100"
+            data-dropdown-menu data-ui-dropdown-menu>
             <!-- Optional User Identity / Header Section -->
             @if ($headerTitle)
                 <div class="px-4 py-3 bg-slate-50/70 border-b border-slate-100 flex flex-col gap-0.5">
@@ -151,7 +142,7 @@
                         @endphp
                         @if (isset($item['href']))
                             <a href="{{ $item['href'] }}" @if (isset($item['target'])) target="{{ $item['target'] }}" @endif
-                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition duration-150 no-underline cursor-pointer border-0 bg-transparent text-left {{ $itemClasses }}">
+                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition duration-150 no-underline cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary border-0 bg-transparent text-left {{ $itemClasses }}">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     @if (!empty($item['icon']))
                                         <x-ui.icon :name="$item['icon']" :size="15" class="{{ $iconColor }} shrink-0" />
@@ -164,7 +155,7 @@
                             </a>
                         @else
                             <button type="{{ $item['type'] ?? 'button' }}"
-                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition duration-150 no-underline cursor-pointer border-0 bg-transparent text-left {{ $itemClasses }}">
+                                class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium transition duration-150 no-underline cursor-pointer focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary border-0 bg-transparent text-left {{ $itemClasses }}">
                                 <div class="flex items-center gap-2.5 min-w-0">
                                     @if (!empty($item['icon']))
                                         <x-ui.icon :name="$item['icon']" :size="15" class="{{ $iconColor }} shrink-0" />

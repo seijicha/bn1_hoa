@@ -47,7 +47,7 @@ describe('PublicPortalController', function () {
             ->assertSee('Scheduled Water Service Interruption', false);
     });
 
-    it('renders the amenities and rentals page with facilities and availability checker', function () {
+    it('renders the amenities and rentals page with facilities and an honest rental preview', function () {
         $response = get(route('public.amenities'));
 
         $response->assertOk()
@@ -59,9 +59,11 @@ describe('PublicPortalController', function () {
             ->assertSee('Function Hall', false)
             ->assertSee('Basketball Court', false)
             ->assertSee('Covered Court', false)
-            ->assertSee('Check a facility and start a rental request', false)
+            ->assertSee('Plan a facility rental', false)
             ->assertSee('Reservation requirements', false)
-            ->assertSee('Rental guidelines', false);
+            ->assertSee('Rental guidelines', false)
+            ->assertSee('Live availability and online booking are not connected.')
+            ->assertDontSee('Weekends fully booked');
     });
 
     it('renders the contact us page with office info, inquiry form, and FAQs', function () {
@@ -78,9 +80,19 @@ describe('PublicPortalController', function () {
             ->assertSee('SEND AN INQUIRY')
             ->assertSee('Message the HOA office')
             ->assertSee('Send inquiry')
+            ->assertSee('Online inquiries are not available yet')
+            ->assertDontSee('inquiryConfirmationModal')
             ->assertSee('FAQ')
             ->assertSee('Frequently asked questions')
             ->assertSee('Who may become a member of the association?')
             ->assertSee('How much are the monthly association dues and where do I pay?');
     });
+});
+
+it('shows an honest empty state on the homepage when no notices are published', function () {
+    get(route('public.landing'))
+        ->assertOk()
+        ->assertSee('No advisories published yet')
+        ->assertDontSee('Scheduled Water Service Interruption')
+        ->assertDontSee('Enhanced Community Night Patrols');
 });

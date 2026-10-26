@@ -1,51 +1,26 @@
-# Frontend Design Restrictions & Utility Styling
+# Frontend Styling
 
-## 1. Strict Utility-First Policy
+## Generated Tailwind Utilities
+- Use actual Tailwind CSS 4 utilities. The Vite plugin compiles `resources/css/app.css`.
+- Do not add page-specific stylesheets, style blocks, hand-written utility classes, or arbitrary pixel sizing.
+- Use named Tailwind sizes and spacing. Prefer standard classes such as `text-xs`, `max-h-full`, and `h-12`.
+- Use complete literal class maps for dynamic choices; never construct Tailwind names with string fragments.
+- Minimal framework integration CSS such as `[x-cloak]` is permitted. Use semantic native elements for variable values, such as progress indicators.
 
-- All Blade templates, components, and page views must be styled **exclusively using utility classes** from `resources/css/base/utilities.css` (and its modular utilities under `resources/css/base/utilities/`).
-- **NEVER write inline styles (`style="..."`).**
-- **NEVER create new CSS stylesheets or style tags** for individual views, pages, or components.
+## Brand and Status
+- Preserve the current visual identity and brand tokens.
+- Register the project's primary, secondary, accent, and font tokens with Tailwind's theme.
+- Use semantic colors for status and neutral colors for structure.
+- Preserve consistent typography, spacing, control sizes, and responsive layouts across sibling modules.
+- Reuse existing UI and common components rather than duplicating controls.
 
-## 2. Authentic Tailwind-Only Vocabulary (MANDATORY)
-
-- All utility classes must be authentic utilities that **actually exist in official Tailwind CSS**.
-- **DO NOT create custom-made or invented utility classes** (e.g., `.required::after`, `.accent-primary`, `.text-main`, `.text-light`, custom component-like helpers).
-- If a page or component requires specific visual styling, use authentic Tailwind utilities (e.g. `text-slate-800`, `text-slate-600`, `bg-emerald-50`, `border-slate-200`, `accent-emerald-600`).
-- If a visual indicator is required (such as an asterisk for required inputs), compose official Tailwind utilities directly in Blade templates:
-  ```html
-  <!-- Correct -->
-  <label class="block text-sm font-medium text-slate-700">
-      Email Address <span class="text-red-500 ml-0.5" aria-hidden="true">*</span>
-  </label>
-
-  <!-- Incorrect -->
-  <label class="required">Email Address</label>
-  ```
-
-## 3. No Arbitrary Pixel Values & Standard Scale Mapping (MANDATORY)
-
-- **Strict Ban on Arbitrary Pixel / Bracket Values:**
-  - **DO NOT use custom pixel or arbitrary values** in utility classes.
-  - NEVER write fixed/bracket values: `h-[72px]`, `top-[72px]`, `min-h-[100px]`, `max-h-[90vh]`, `w-[350px]`, `p-[13px]`, `text-[10px]`, `text-[11px]`, `text-[13px]`, `text-[0.7rem]`, etc.
-- **Typography Scale Rules (MANDATORY):**
-  - Always use standard named font sizes: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, etc.
-  - For small labels, metadata, captions, roles, and table sub-texts, use `text-xs` or `text-sm`.
-  - Never invent or use custom bracket pixel numbers (`text-[*]`) for font sizes.
-- **Always Map to Nearest Standard Tailwind Utility Scale:**
-  - `h-[72px]` → `h-16` (64px) or `h-18` (72px standard scale)
-  - `top-[72px]` → `top-16` or `top-18`
-  - `min-h-[100px]` → `min-h-24` (96px)
-  - `max-h-[90vh]` → `max-h-screen` or `max-h-full`
-  - `text-[10px]` / `text-[11px]` / `text-[0.7rem]` → `text-xs`
-  - `w-[350px]` → `w-80` or `w-96`
-- **Missing Standard Utilities in Base:**
-  - If a standard Tailwind scale value is missing from `resources/css/base/utilities/`, add only the authentic standard Tailwind scale class (e.g., `.h-18 { height: 4.5rem; }`, `.top-18 { top: 4.5rem; }`, `.min-h-24 { min-height: 6rem; }`).
-  - Never add arbitrary bracketed pixel selectors to CSS modules.
+## Verification
+- Verify desktop/mobile layout, focus, keyboard behavior, error/disabled states, and dropdown/modal visibility.
 
 ## 4. Brand-First Color Tokens vs. Semantic / Neutral Colors
 
-- **Brand-First Utility Tokens (`resources/css/base/variables.css`):**
-  - All UI components (`resources/views/components/ui/`) and layout components (`resources/views/components/layout/`) **MUST use brand theme token utility classes** for all brand-related coloring:
+- **Brand-First Utility Tokens (`resources/css/app.css`):**
+  - All UI components (`resources/components/ui/`) and layout components (`resources/components/layout/`) **MUST use brand theme token utility classes** for all brand-related coloring:
     - Backgrounds: `bg-primary`, `bg-primary-hover`, `bg-primary-light`, `bg-secondary`, `bg-secondary-hover`, `bg-secondary-light`, `bg-accent`, `bg-accent-hover`
     - Typography: `text-primary`, `text-primary-hover`, `text-secondary`, `text-accent`
     - Borders: `border-primary`, `border-secondary`, `border-accent`

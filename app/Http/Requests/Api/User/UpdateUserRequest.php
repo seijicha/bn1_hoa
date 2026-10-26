@@ -28,6 +28,13 @@ class UpdateUserRequest extends FormRequest
         $targetUser = $this->route('user');
         $targetUserId = $targetUser instanceof User ? $targetUser->id : $targetUser;
 
+        return self::rulesFor($targetUserId);
+    }
+
+    /** @return array<string, array<int, mixed>> */
+    public static function rulesFor(int|string|null $targetUserId): array
+    {
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['nullable', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($targetUserId)],

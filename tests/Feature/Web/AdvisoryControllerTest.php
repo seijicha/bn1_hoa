@@ -79,9 +79,9 @@ describe('AdvisoryController Web View Tests', function () {
             ->get(route('admin.advisories.index'))
             ->assertOk()
             ->assertViewIs('features.advisories.index')
-            ->assertSee('Public Advisories & Notices', false)
+            ->assertSee('Public Advisories & Notices')
             ->assertSee('Post Advisory', false)
-            ->assertSee('Total Advisories', false)
-            ->assertSee('Active Published', false);
+            ->assertSee('Total advisories')
+            ->assertSee('Published');
     });
 });

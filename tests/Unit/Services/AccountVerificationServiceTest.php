@@ -9,6 +9,7 @@ use App\Models\AuditLog;
 use App\Models\User;
 use App\Services\AccountVerificationService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
 uses(TestCase::class, RefreshDatabase::class);
@@ -166,4 +167,17 @@ describe('AccountVerificationService Unit Tests', function () {
         expect($auditLog)->not->toBeNull()
             ->and($auditLog->description)->toContain('Applicant To Delete');
     });
+});
+
+it('counts submissions today using Philippine midnight boundaries', function () {
+    $this->travelTo(Carbon::parse('2026-10-23 16:30:00', 'UTC'));
+    $resident = User::factory()->create(['role' => 'resident']);
+    foreach (['2026-10-23 15:59:00', '2026-10-23 16:01:00', '2026-10-24 16:00:00'] as $submittedAt) {
+        AccountVerification::create(['user_id' => $resident->id, 'status' => 'pending', 'submitted_at' => $submittedAt]);
+    }
+
+    $data = app(AccountVerificationService::class)->getManagementData();
+
+    expect($data['metrics']['today'])->toBe(1);
+    $this->travelBack();
 });

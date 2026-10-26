@@ -28,6 +28,13 @@ class UpdateResidentRequest extends FormRequest
         $targetResident = $this->route('resident') ?? $this->route('user');
         $targetResidentId = $targetResident instanceof User ? $targetResident->id : $targetResident;
 
+        return self::rulesFor($targetResidentId);
+    }
+
+    /** @return array<string, array<int, mixed>> */
+    public static function rulesFor(int|string|null $targetResidentId): array
+    {
+
         return [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['nullable', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($targetResidentId)],

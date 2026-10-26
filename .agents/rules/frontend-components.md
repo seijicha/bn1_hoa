@@ -43,7 +43,7 @@
 ## 2. Component-Driven Encapsulation & Prop-Fed Design (MANDATORY)
 
 - **Component Encapsulation Rule:**
-  - All visual cards, metric widgets, and navigation dropdowns must encapsulate their internal layout, spacing, typography, and border treatments inside their dedicated component definition (e.g. `<x-ui.stat-card>`, `<x-ui.nav-dropdown>`, `<x-ui.dropdown>`).
+  - All visual cards, metric widgets, and navigation dropdowns must encapsulate their internal layout, spacing, typography, and border treatments inside their dedicated component definition (e.g. `<x-ui.stat-card>`, `<x-ui.dropdown variant="nav">`, `<x-ui.dropdown>`).
   - **Views and page templates must NEVER write raw card markup, manual flex tiers, or duplicated metric layouts.**
   - **Views strictly feed props** into the component:
     ```blade
@@ -76,7 +76,7 @@
   - Card padding must remain compact and structured (`p-4 sm:p-5`).
 
 - **Navigation & Dropdown Standards:**
-  - **Sidebar Sub-Navigation:** Must use `<x-ui.nav-dropdown>` for collapsible navigation groups (e.g., Transactions, Operations) with active child highlighting.
+  - **Sidebar Sub-Navigation:** Must use `<x-ui.dropdown variant="nav">` for collapsible navigation groups (e.g., Transactions, Operations) with active child highlighting.
   - **Topbar Actions & Profile:** Must use `<x-ui.dropdown>` for profile avatars, notifications, and floating action menus (no inline logout links or bulky bottom-sidebar profile containers).
 
 ## 3. Feature Component Architecture & Naming Conventions (MANDATORY)

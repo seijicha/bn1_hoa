@@ -1,9 +1,24 @@
-/**
- * Barangay Bagong Nayon 1 HOA Service Portal
- * Master Stylesheet
- */
+@import 'tailwindcss';
 
-/* 1. Base Variables, Tokens & Reset */
-@import './base/variables.css';
-@import './base/reset.css';
-@import './base/utilities.css';
+@source '../components';
+@source '../views';
+@source '../js';
+@source '../../app/Livewire';
+
+@theme {
+    --color-primary: #0f764a;
+    --color-primary-hover: #065f46;
+    --color-primary-light: #ecfdf5;
+    --color-secondary: #059669;
+    --color-secondary-hover: #047857;
+    --color-secondary-light: #f0fdf4;
+    --color-accent: #f59e0b;
+    --color-accent-hover: #d97706;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Outfit', 'Inter', ui-sans-serif, sans-serif;
+    --font-serif: 'DM Serif Display', Georgia, serif;
+}
+
+@layer base {
+    [x-cloak] { display: none !important; }
+}

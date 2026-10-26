@@ -28,6 +28,13 @@ class UpdateRoleRequest extends FormRequest
         $targetRole = $this->route('role');
         $targetRoleId = $targetRole instanceof Role ? $targetRole->id : $targetRole;
 
+        return self::rulesFor($targetRoleId);
+    }
+
+    /** @return array<string, array<int, mixed>> */
+    public static function rulesFor(int|string|null $targetRoleId): array
+    {
+
         return [
             'name' => ['required', 'string', 'max:50', 'alpha_dash', Rule::unique('roles', 'name')->ignore($targetRoleId)],
             'display_name' => ['required', 'string', 'max:100'],

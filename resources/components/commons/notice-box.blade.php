@@ -1,32 +1,19 @@
 @props([
     'title' => null,
-    'variant' => 'subtle', // subtle, primary, warning, success, danger, info
+    'variant' => 'subtle',
     'icon' => null,
 ])
 
-@php
-    $variantClasses = match ($variant) {
-        'primary' => 'bg-primary-light text-primary border-primary',
-        'warning' => 'bg-amber-50 text-amber-900 border-amber-200',
-        'success' => 'bg-emerald-50 text-emerald-900 border-emerald-200',
-        'danger' => 'bg-red-50 text-red-900 border-red-200',
-        'info' => 'bg-blue-50 text-blue-900 border-blue-200',
-        default => 'bg-slate-50 text-slate-600 border-slate-200',
-    };
-@endphp
-
-<div {{ $attributes->merge(['class' => 'flex gap-3 p-4 md:px-5 md:py-4 rounded-xl text-sm leading-relaxed my-4 border ' . $variantClasses]) }} data-notice-box>
-    @if ($icon)
-        <div class="shrink-0 flex items-start pt-0.5">
-            <x-ui.icon :name="$icon" :size="20" />
-        </div>
-    @endif
-    <div class="flex-1">
-        @if ($title)
-            <div class="font-bold mb-1 text-slate-800">{{ $title }}</div>
+<x-ui.card :variant="$variant" bodyClass="p-4 sm:p-5" {{ $attributes->merge(['class' => 'my-4 shadow-none']) }} data-notice-box>
+    <div class="flex items-start gap-3 text-sm leading-relaxed">
+        @if ($icon)
+            <x-ui.icon :name="$icon" :size="20" class="mt-0.5 shrink-0" />
         @endif
-        <div>
+        <div class="min-w-0 flex-1">
+            @if ($title)
+                <p class="m-0 mb-1 font-semibold">{{ $title }}</p>
+            @endif
             {{ $slot }}
         </div>
     </div>
-</div>
+</x-ui.card>

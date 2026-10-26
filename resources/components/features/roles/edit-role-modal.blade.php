@@ -1,58 +1,11 @@
-<x-ui.modal id="edit-role-modal" title="Edit Role Details" size="lg">
-    <form action="" method="POST" id="edit-role-form" class="space-y-4">
-        @csrf
-        @method('PUT')
+@props(['role' => null])
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <!-- Role Display Title -->
-            <div class="sm:col-span-1">
-                <x-ui.input
-                    label="Role Title / Display Name"
-                    id="edit_role_display_name"
-                    name="display_name"
-                    required
-                    wrapperClass="m-0"
-                />
-            </div>
-
-            <!-- Role Slug Identifier -->
-            <div class="sm:col-span-1">
-                <x-ui.input
-                    label="Role Key / Identifier"
-                    id="edit_role_name"
-                    name="name"
-                    required
-                    wrapperClass="m-0"
-                />
-            </div>
-
-            <!-- Description -->
-            <div class="sm:col-span-2">
-                <x-ui.textarea
-                    label="Description & Operational Scope"
-                    id="edit_role_description"
-                    name="description"
-                    rows="2"
-                    wrapperClass="m-0"
-                />
-            </div>
-        </div>
-
-        <div class="pt-4 flex items-center justify-end gap-3 border-t border-slate-200">
-            <x-ui.button
-                type="button"
-                variant="subtle"
-                data-modal-close
-            >
-                Cancel
-            </x-ui.button>
-            <x-ui.button
-                type="submit"
-                variant="primary"
-                icon="save"
-            >
-                Save Changes
-            </x-ui.button>
+<x-ui.modal id="edit-role-modal" title="Edit role" wire:ignore.self>
+    <form wire:submit="saveRole" class="space-y-6">
+        <x-features.roles.role-form prefix="edit" :lockedIdentifier="$role && ($role->isSystem() || $role->users()->exists())" />
+        <div class="flex flex-wrap justify-end gap-3 border-t border-slate-200 pt-5">
+            <x-ui.button variant="subtle" data-modal-close>Cancel</x-ui.button>
+            <x-ui.button type="submit" wire:loading.attr="disabled" wire:target="saveRole">Save changes</x-ui.button>
         </div>
     </form>
 </x-ui.modal>

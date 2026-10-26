@@ -4,5 +4,5 @@
 @section('page_title', 'Account Verifications')
 
 @section('content')
-    <x-features.verifications.verification-view :verifications="$verifications" :metrics="$metrics" :streets="$streets" />
+    <livewire:admin.verification-directory />
 @endsection

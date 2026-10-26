@@ -167,4 +167,11 @@ class Advisory extends Model
     {
         return $this->published_at ? $this->published_at->format('F j, Y') : $this->created_at->format('F j, Y');
     }
+
+    public function getPlainContentAttribute(): string
+    {
+        $content = preg_replace('/<\/(?:p|div|li|h[1-6]|ul|ol)>|<br\s*\/?\s*>/i', "\n\n", $this->content);
+
+        return html_entity_decode(strip_tags($content), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    }
 }

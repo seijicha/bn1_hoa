@@ -7,7 +7,7 @@
 
 <div {{ $attributes->merge(['class' => 'w-full overflow-x-auto' . ($bordered ? ' rounded-xl border border-slate-200 bg-white shadow-xs' : '')]) }} data-table-wrapper>
     <table
-        class="w-full min-w-full border-collapse text-sm text-left align-middle"
+        class="w-full min-w-full border-collapse text-sm text-left align-middle tabular-nums"
         data-table
         @if ($striped) data-striped="true" @endif
         @if ($hover) data-hover="true" @endif
@@ -19,7 +19,12 @@
                         @php
                             $headerText = is_array($header) ? ($header['label'] ?? '') : $header;
                             $isAction = is_string($headerText) && in_array(strtolower(trim($headerText)), ['action', 'actions', 'status / action', 'status/action']);
-                            $alignClass = (is_array($header) && isset($header['align'])) ? "text-{$header['align']}" : ($isAction ? 'text-right' : 'text-left');
+                            $alignClass = match (is_array($header) ? ($header['align'] ?? null) : null) {
+                                'center' => 'text-center',
+                                'right' => 'text-right',
+                                'left' => 'text-left',
+                                default => $isAction ? 'text-right' : 'text-left',
+                            };
                         @endphp
                         <th scope="col" class="px-3.5 py-3 text-slate-700 font-bold text-xs uppercase tracking-wider {{ $alignClass }} first:pl-4 sm:first:pl-5 last:pr-4 sm:last:pr-5 first:rounded-tl-xl last:rounded-tr-xl">
                             {{ $headerText }}
@@ -28,7 +33,7 @@
                 </tr>
             </thead>
         @endif
-        <tbody class="divide-y divide-slate-100 bg-white">
+        <tbody class="divide-y divide-slate-100 bg-white {{ $striped ? '*:even:bg-slate-50' : '' }} {{ $hover ? '*:hover:bg-slate-50' : '' }}">
             {{ $slot }}
         </tbody>
     </table>

@@ -17,22 +17,10 @@ class PermissionSeeder extends Seeder
         $permissions = [
             // 1. Finance
             [
-                'name' => 'finance.cashier',
-                'display_name' => 'Counter Cashier & POS',
-                'module' => 'Finance',
-                'description' => 'Process over-the-counter payments and collections at the HOA office.',
-            ],
-            [
                 'name' => 'finance.receipts',
                 'display_name' => 'Official Receipts (OR) Issuance',
                 'module' => 'Finance',
                 'description' => 'Generate, print, and void official HOA payment receipts.',
-            ],
-            [
-                'name' => 'finance.ledger',
-                'display_name' => 'Dues & Arrears Ledger',
-                'module' => 'Finance',
-                'description' => 'Review homeowner monthly assessments, penalty calculations, and ledger histories.',
             ],
             [
                 'name' => 'finance.reports',
@@ -57,22 +45,16 @@ class PermissionSeeder extends Seeder
 
             // 3. Facilities
             [
+                'name' => 'facilities.manage',
+                'display_name' => 'Facilities & Availability Management',
+                'module' => 'Facilities',
+                'description' => 'Create community facilities, configure rental rates, and set date/time reservation availability.',
+            ],
+            [
                 'name' => 'facilities.calendar',
                 'display_name' => 'Reservation Calendar',
                 'module' => 'Facilities',
                 'description' => 'View amenity booking schedules and check date availability.',
-            ],
-            [
-                'name' => 'facilities.court',
-                'display_name' => 'Covered Court Bookings',
-                'module' => 'Facilities',
-                'description' => 'Manage basketball court reservations, tournament schedules, and lighting fees.',
-            ],
-            [
-                'name' => 'facilities.hall_park',
-                'display_name' => 'Multi-Purpose Hall & Park Rentals',
-                'module' => 'Facilities',
-                'description' => 'Process clubhouse rentals, event permits, and park usage requests.',
             ],
 
             // 4. Governance

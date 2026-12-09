@@ -21,6 +21,7 @@
         'blue', 'info' => 'bg-blue-50 text-blue-600',
         'purple' => 'bg-purple-50 text-purple-600',
         'red', 'danger' => 'bg-red-50 text-red-700',
+        'rose' => 'bg-rose-50 text-rose-600',
         'slate', 'neutral' => 'bg-slate-100 text-slate-600',
         default => 'bg-blue-50 text-blue-600',
     };
@@ -33,11 +34,11 @@
     };
 @endphp
 
-<div {{ $attributes->merge(['class' => 'bg-white border border-slate-200/90 rounded-xl p-4 sm:p-5 shadow-xs hover:border-slate-300 transition duration-150 flex items-center justify-between gap-3.5']) }} data-stat-card>
+<div {{ $attributes->merge(['class' => 'bg-white border border-slate-200/80 rounded-xl p-4 sm:p-5 shadow-xs hover:border-slate-300 hover:shadow-sm transition-all duration-200 flex items-center justify-between gap-3.5']) }} data-stat-card>
     <!-- Left Column: Title, Value & Subtext/Trend -->
     <div class="flex-1 min-w-0">
         <!-- Title / Header Label -->
-        <p class="min-h-8 text-xs font-semibold uppercase tracking-wider leading-4 text-slate-600 m-0">
+        <p class="min-h-8 text-xs font-semibold uppercase tracking-wider leading-4 text-slate-500 m-0">
             {{ $title }}
         </p>
 

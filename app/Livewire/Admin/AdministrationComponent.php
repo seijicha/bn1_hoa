@@ -34,6 +34,14 @@ abstract class AdministrationComponent extends Component
         $this->normalizePageSize();
     }
 
+    public function dehydrate(): void
+    {
+        if ($this->notice !== '') {
+            $this->dispatch('ui-notify', type: 'success', message: $this->notice);
+            $this->notice = '';
+        }
+    }
+
     public function updated(string $property): void
     {
         if ($property === 'perPage' || in_array($property, static::FILTERS, true)) {

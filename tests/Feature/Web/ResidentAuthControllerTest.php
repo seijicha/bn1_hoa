@@ -41,7 +41,7 @@ describe('ResidentAuthController', function () {
             ->assertSee('Username or Email Address')
             ->assertSee('Password')
             ->assertSee('Sign In')
-            ->assertSee('Online password reset is not available.')
+            ->assertSee(route('password.request'))
             ->assertSee('Show password')
             ->assertSee(route('login.submit'))
             ->assertSee(route('register'))
@@ -112,7 +112,7 @@ describe('ResidentAuthController', function () {
             'password' => 'ResidentSecret123!',
         ]);
 
-        $response->assertRedirect(route('public.landing'));
+        $response->assertRedirect(route('portal.dashboard'));
         expect(Auth::check())->toBeTrue()
             ->and(Auth::user()->id)->toBe($this->approvedResident->id);
     });

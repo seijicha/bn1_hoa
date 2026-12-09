@@ -5,11 +5,17 @@ use App\Http\Controllers\Api\AdminAuthController;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\FacilityController;
+use App\Http\Controllers\Api\FacilityReservationController;
+use App\Http\Controllers\Api\OfficialReceiptController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Auth\GoogleAuthController;
 use App\Http\Controllers\Auth\ResidentAuthController;
+use App\Http\Controllers\Auth\ResidentPasswordResetController;
 use App\Http\Controllers\PublicPortalController;
+use App\Http\Controllers\Web\ResidentPortalController;
 use App\Http\Controllers\Web\VerificationDocumentController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +38,15 @@ Route::controller(PublicPortalController::class)->group(function () {
     Route::get('/amenities', 'amenities')->name('public.amenities');
     Route::get('/amenities/guidelines', 'amenities'); // Alias for backward compatibility
     Route::get('/contact', 'contact')->name('public.contact');
+    Route::post('/contact/inquiries', 'submitInquiry')
+        ->middleware('throttle:5,1')
+        ->name('public.contact.inquiry');
+});
+
+// Google OAuth Sign-In Routes (Residents & Administrators)
+Route::controller(GoogleAuthController::class)->prefix('auth/google')->name('auth.google.')->group(function () {
+    Route::get('/callback', 'callback')->name('callback');
+    Route::get('/{portal}', 'redirect')->whereIn('portal', ['resident', 'admin'])->name('redirect');
 });
 
 // Resident Authentication & Registration Routes
@@ -41,6 +56,24 @@ Route::controller(ResidentAuthController::class)->group(function () {
     Route::get('/register', 'showRegisterForm')->name('register');
     Route::post('/register', 'register')->name('register.submit');
     Route::post('/logout', 'logout')->name('logout');
+});
+
+// Resident Password Reset Routes
+Route::controller(ResidentPasswordResetController::class)->group(function () {
+    Route::get('/forgot-password', 'showForgotForm')->name('password.request');
+    Route::post('/forgot-password', 'sendResetLink')->middleware('throttle:5,1')->name('password.email');
+    Route::get('/reset-password/{token}', 'showResetForm')->name('password.reset');
+    Route::post('/reset-password', 'reset')->name('password.update');
+});
+
+// Protected Resident Portal Area
+Route::middleware('resident')->prefix('portal')->name('portal.')->controller(ResidentPortalController::class)->group(function () {
+    Route::get('/', 'dashboard');
+    Route::get('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/receipts', 'receipts')->name('receipts.index');
+    Route::get('/reservations', 'reservations')->name('reservations.index');
+    Route::get('/inquiries', 'inquiries')->name('inquiries.index');
+    Route::get('/profile', 'profile')->name('profile.index');
 });
 
 // Admin Authentication Routes
@@ -92,5 +125,25 @@ Route::middleware('admin')->group(function () {
     Route::get('/advisories/manage', [AdvisoryController::class, 'index'])
         ->middleware('permission:governance.advisories')
         ->name('admin.advisories.index');
+
+    // Online Community Inquiries Management View Page (RBAC: governance.advisories)
+    Route::view('/inquiries', 'admin.inquiries.index')
+        ->middleware('permission:governance.advisories')
+        ->name('admin.inquiries.index');
+
+    // Facilities & Availability Management View Page (RBAC: facilities.manage)
+    Route::get('/facilities', [FacilityController::class, 'index'])
+        ->middleware('permission:facilities.manage')
+        ->name('admin.facilities.index');
+
+    // Facility Reservation Calendar View Page (RBAC: facilities.calendar)
+    Route::get('/facilities/calendar', [FacilityReservationController::class, 'index'])
+        ->middleware('permission:facilities.calendar')
+        ->name('admin.reservations.index');
+
+    // Official Receipts (OR) View Page (RBAC: finance.receipts)
+    Route::get('/finance/receipts', [OfficialReceiptController::class, 'index'])
+        ->middleware('permission:finance.receipts')
+        ->name('admin.receipts.index');
 
 });

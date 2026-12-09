@@ -33,10 +33,10 @@
     };
 @endphp
 
-<x-ui.card :bodyClass="$hasCategories ? 'p-4 sm:p-5 space-y-4' : 'p-3'" overflow="visible"
+<x-ui.card :bodyClass="$hasCategories ? 'p-4 sm:p-5 flex flex-col gap-4' : ($stacked ? 'p-4 sm:p-5' : 'p-3')" overflow="visible"
     {{ $attributes->whereDoesntStartWith(['wire:model', 'wire:submit'])->merge(['class' => $hasCategories ? 'mb-8 sm:mb-10' : '']) }} data-search-filter-card>
     <form @if ($formId) id="{{ $formId }}" @endif method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}" action="{{ $resolvedAction }}"
-        class="m-0 {{ $hasCategories ? 'space-y-4' : ($stacked ? 'grid grid-cols-1 gap-4 sm:grid-cols-4' : 'flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center') }}"
+        class="m-0 {{ $hasCategories ? 'flex flex-col gap-4' : ($stacked ? 'grid grid-cols-1 gap-4 sm:grid-cols-4' : 'flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center') }}"
         {{ $formAttributes }} data-search-filter-form @if ($nativeSubmit) x-data="searchFilterForm" x-on:change="submit()" x-on:input.debounce.350ms="search($event)" @endif
         @if ($hasCategories && $action === null && !count($formAttributes->getAttributes())) x-data x-on:submit.prevent @endif>
         @if (strtoupper($method) === 'POST')

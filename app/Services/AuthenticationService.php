@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Contracts\User as SocialiteUser;
 
 class AuthenticationService
 {
@@ -154,5 +155,131 @@ class AuthenticationService
         $request->session()->regenerateToken();
 
         return $user;
+    }
+
+    /**
+     * Authenticate an existing resident or administrator using a verified Google OAuth account.
+     *
+     * @return array{
+     *     status: 'authenticated'|'pending_approval'|'not_registered'|'forbidden'|'inactive',
+     *     user: ?User,
+     *     message: string
+     * }
+     */
+    public function authenticateWithGoogle(SocialiteUser $googleUser, string $portal, Request $request): array
+    {
+        $googleId = (string) $googleUser->getId();
+        $email = strtolower(trim((string) $googleUser->getEmail()));
+        $avatar = $googleUser->getAvatar();
+
+        if ($email === '') {
+            return [
+                'status' => 'forbidden',
+                'user' => null,
+                'message' => 'Your Google account did not return a verified email address.',
+            ];
+        }
+
+        $user = User::query()
+            ->where('google_id', $googleId)
+            ->orWhereRaw('LOWER(email) = ?', [$email])
+            ->first();
+
+        if ($portal === 'admin') {
+            if (! $user || ! $user->isAdmin()) {
+                AuditLogger::log(
+                    action: 'auth.google_admin_denied',
+                    description: "Denied Google admin sign-in attempt for '{$email}'.",
+                    module: 'Authentication',
+                );
+
+                return [
+                    'status' => 'forbidden',
+                    'user' => null,
+                    'message' => 'Access restricted. No authorized staff or administrator account matches that Google email.',
+                ];
+            }
+
+            if (! $user->is_active) {
+                return [
+                    'status' => 'inactive',
+                    'user' => $user,
+                    'message' => 'Your administrative account has been deactivated. Please contact the HOA administrator.',
+                ];
+            }
+
+            $user->forceFill([
+                'google_id' => $googleId,
+                'google_avatar' => $avatar,
+                'last_login_at' => now(),
+                'last_login_ip' => $request->ip(),
+            ])->save();
+
+            Auth::login($user, true);
+            $request->session()->regenerate();
+
+            AuditLogger::log(
+                action: 'auth.admin_google_login',
+                description: "Administrator '{$user->name}' signed in to the administrative console with Google.",
+                module: 'Authentication',
+                auditable: $user,
+                user: $user,
+            );
+
+            return [
+                'status' => 'authenticated',
+                'user' => $user,
+                'message' => "Welcome back, {$user->name}!",
+            ];
+        }
+
+        // Resident portal flow
+        if (! $user) {
+            return [
+                'status' => 'not_registered',
+                'user' => null,
+                'message' => 'No resident account matches that Gmail address yet. Complete your residency registration below.',
+            ];
+        }
+
+        if (! $user->isResident()) {
+            return [
+                'status' => 'forbidden',
+                'user' => null,
+                'message' => 'This Google account is registered as HOA staff/administrator. Please use the Admin Console sign-in.',
+            ];
+        }
+
+        if (! $user->is_active) {
+            return [
+                'status' => 'pending_approval',
+                'user' => $user,
+                'message' => 'Your account registration is pending HOA administrator approval. You will receive access once approved.',
+            ];
+        }
+
+        $user->forceFill([
+            'google_id' => $googleId,
+            'google_avatar' => $avatar,
+            'last_login_at' => now(),
+            'last_login_ip' => $request->ip(),
+        ])->save();
+
+        Auth::login($user, true);
+        $request->session()->regenerate();
+
+        AuditLogger::log(
+            action: 'auth.resident_google_login',
+            description: "Resident '{$user->name}' signed in to the resident portal with Google.",
+            module: 'Authentication',
+            auditable: $user,
+            user: $user,
+        );
+
+        return [
+            'status' => 'authenticated',
+            'user' => $user,
+            'message' => "Welcome back, {$user->name}!",
+        ];
     }
 }

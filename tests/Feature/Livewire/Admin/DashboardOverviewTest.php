@@ -100,12 +100,12 @@ it('denies dashboard refresh after account deactivation', function () {
     $component->call('$refresh')->assertForbidden();
 });
 
-it('denies guests residents guards and inactive administrative accounts', function (?string $role, bool $active) {
+it('denies guests residents and inactive administrative accounts', function (?string $role, bool $active) {
     if ($role) {
         Livewire::actingAs(User::factory()->create(['role' => $role, 'is_active' => $active]));
     }
     Livewire::test(DashboardOverview::class)->assertForbidden();
-})->with([[null, true], ['resident', true], ['guard', true], ['admin', false]]);
+})->with([[null, true], ['resident', true], ['admin', false]]);
 
 it('orders recent activity by its recorded time rather than insertion order', function () {
     $admin = User::factory()->admin()->create();

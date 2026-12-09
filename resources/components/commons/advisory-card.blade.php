@@ -33,7 +33,7 @@
     </div>
 
     <!-- Title & Summary -->
-    <h3 class="font-serif text-xl sm:text-2xl font-bold text-slate-900 leading-snug mb-2.5 mt-0 text-balance">{{ $title }}</h3>
+    <h3 class="font-sans text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-snug mb-2.5 mt-0 text-balance">{{ $title }}</h3>
     <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
         {{ $summary ?: $slot }}
     </p>

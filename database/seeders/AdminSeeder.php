@@ -40,19 +40,6 @@ class AdminSeeder extends Seeder
                 'is_active' => true,
                 'email_verified_at' => now(),
             ],
-            [
-                'name' => 'Gate 1 Security Officer',
-                'username' => 'guard',
-                'email' => 'guard@bagongnayon1hoa.org',
-                'mobile_number' => '09173456789',
-                'house_no' => 'Gate 1 Guardhouse',
-                'street_name' => 'Sampaguita St.',
-                'residency_type' => 'homeowner',
-                'password' => Hash::make('Password123!'),
-                'role' => User::ROLE_GUARD,
-                'is_active' => true,
-                'email_verified_at' => now(),
-            ],
         ];
 
         foreach ($users as $userData) {

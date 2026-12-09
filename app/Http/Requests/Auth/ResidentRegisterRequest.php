@@ -27,7 +27,7 @@ class ResidentRegisterRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'max:255'],
             'username' => ['required', 'string', 'alpha_dash', 'min:3', 'max:50', 'unique:users,username'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
+            'email' => ['required', 'string', 'email:rfc', 'max:255', 'unique:users,email'],
             'mobile_number' => ['nullable', 'string', 'max:25'],
             'house_no' => ['required', 'string', 'max:50'],
             'street_name' => ['required', 'string', 'max:150'],
@@ -49,6 +49,8 @@ class ResidentRegisterRequest extends FormRequest
     {
         return [
             'username.unique' => 'This username is already taken by another resident.',
+            'email.required' => 'A valid personal email address is required so we can send your verification updates, booking receipts, advisories, and password resets.',
+            'email.email' => 'Please enter a valid personal email address.',
             'email.unique' => 'An account with this email address already exists in the system.',
             'password.confirmed' => 'The password confirmation does not match.',
             'proof_of_residency.max' => 'Proof of residency document must not exceed 5MB.',

@@ -28,11 +28,9 @@ class ResidentAuthController extends Controller
         if (Auth::check()) {
             /** @var User $user */
             $user = Auth::user();
-            if ($user->isAdmin()) {
-                return redirect()->route('admin.dashboard');
+            if ($user->isResident()) {
+                return redirect()->route('portal.dashboard');
             }
-
-            return redirect()->route('public.landing');
         }
 
         return view('public.auth.login.index');
@@ -44,7 +42,11 @@ class ResidentAuthController extends Controller
     public function showRegisterForm(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->route('public.landing');
+            /** @var User $user */
+            $user = Auth::user();
+            if ($user->isResident()) {
+                return redirect()->route('portal.dashboard');
+            }
         }
 
         return view('public.auth.register.index');
@@ -76,7 +78,7 @@ class ResidentAuthController extends Controller
                 ->with('success', "Welcome back, {$user->name}!");
         }
 
-        return redirect()->intended(route('public.landing'))
+        return redirect()->intended(route('portal.dashboard'))
             ->with('success', "Welcome back, {$user->name}!");
     }
 

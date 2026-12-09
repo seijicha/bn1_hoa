@@ -43,7 +43,7 @@ describe('AdminAuthController', function () {
         ]);
     });
 
-    it('renders the dedicated executive admin login page for guests', function () {
+    it('renders the dedicated executive admin login page for guests without shell components', function () {
         $response = get(route('admin.login'));
 
         $response->assertOk()
@@ -52,7 +52,12 @@ describe('AdminAuthController', function () {
             ->assertSee('Username or Official Email')
             ->assertSee('Password')
             ->assertSee('Remember me')
-            ->assertSee('Sign In');
+            ->assertSee('Sign In')
+            ->assertDontSee('data-public-navbar', false)
+            ->assertDontSee('data-public-footer', false)
+            ->assertDontSee('data-admin-topbar', false)
+            ->assertDontSee('data-admin-sidebar', false)
+            ->assertDontSee('aria-label="Main Navigation"', false);
     });
 
     it('redirects already authenticated admin from login to dashboard', function () {

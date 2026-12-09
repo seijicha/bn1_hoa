@@ -95,6 +95,29 @@ test('public navigation closes at the desktop breakpoint and only returns focus 
     } finally { globalThis.window = previousWindow; }
 });
 
+test('public navigation tracks scroll elevation and removes its scroll listener on destroy', () => {
+    const previousWindow = globalThis.window;
+    const { media } = mediaContext();
+    const scrollHandlers = new Set();
+    globalThis.window = {
+        scrollY: 0,
+        matchMedia: () => media,
+        addEventListener: (event, handler) => { if (event === 'scroll') scrollHandlers.add(handler); },
+        removeEventListener: (event, handler) => { if (event === 'scroll') scrollHandlers.delete(handler); },
+    };
+    try {
+        const nav = providers().get('publicNav')();
+        nav.init();
+        assert.equal(nav.scrolled, false);
+        assert.equal(scrollHandlers.size, 1);
+        globalThis.window.scrollY = 24;
+        scrollHandlers.forEach(handler => handler());
+        assert.equal(nav.scrolled, true);
+        nav.destroy();
+        assert.equal(scrollHandlers.size, 0);
+    } finally { globalThis.window = previousWindow; }
+});
+
 test('active navigation stays expanded and saves its own group when invoked from a child', () => {
     const previousDocument = globalThis.document;
     globalThis.document = { cookie: 'bn1_hoa_sidebar_state=' + encodeURIComponent(JSON.stringify({ residents: false, finance: true })) };

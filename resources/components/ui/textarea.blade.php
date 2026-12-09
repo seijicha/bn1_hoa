@@ -8,6 +8,7 @@
     'disabled' => false,
     'error' => null,
     'helper' => null,
+    'wrapperClass' => 'mb-4',
 ])
 
 @php
@@ -18,12 +19,12 @@
     $messageId = $inputId.($hasError ? '-error' : '-helper');
     $describedBy = trim(($attributes->get('aria-describedby') ?? '').' '.(($hasError || $helper) ? $messageId : ''));
     $stateClasses = $hasError
-        ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-        : 'border-slate-300 hover:border-slate-400 focus:border-primary focus:ring-primary/20';
-    $textareaClasses = "w-full px-3 py-2 text-sm leading-relaxed text-slate-800 bg-white border rounded-lg min-h-24 resize-y shadow-xs transition-colors duration-150 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100 placeholder:text-slate-500 caret-primary motion-reduce:transition-none {$stateClasses}";
+        ? 'border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20'
+        : 'border-slate-300 bg-white hover:border-slate-400 focus:border-primary focus:ring-primary/20';
+    $textareaClasses = "w-full px-3.5 py-2.5 text-sm leading-relaxed text-slate-800 border rounded-lg min-h-24 resize-y shadow-xs transition-colors duration-150 focus:outline-none focus:ring-2 disabled:opacity-60 disabled:cursor-not-allowed disabled:bg-slate-100/80 placeholder:text-slate-400 caret-primary motion-reduce:transition-none {$stateClasses}";
 @endphp
 
-<div class="mb-4" data-textarea-wrapper>
+<div class="{{ $wrapperClass }}" data-textarea-wrapper>
     @if ($label)
         <label for="{{ $inputId }}" class="block text-sm font-semibold text-slate-700 mb-1.5">
             {{ $label }}

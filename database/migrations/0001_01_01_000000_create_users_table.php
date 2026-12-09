@@ -16,6 +16,8 @@ return new class extends Migration
             $table->string('name');
             $table->string('username')->unique()->nullable();
             $table->string('email')->unique();
+            $table->string('google_id')->unique()->nullable();
+            $table->string('google_avatar')->nullable();
             $table->string('mobile_number', 25)->nullable();
             $table->string('house_no', 50)->nullable();
             $table->string('street_name', 150)->nullable();

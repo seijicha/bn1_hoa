@@ -139,6 +139,35 @@ describe('AdvisoryService Unit Tests', function () {
             ->and($audit->description)->toContain('New Drainage Project Advisory');
     });
 
+    it('generates a unique reference_code when max(id) + 1 already exists', function () {
+        $year = now()->format('Y');
+        $existing = Advisory::create([
+            'reference_code' => sprintf('adv-%s-%03d', $year, 2),
+            'title' => 'Seeded High Ref Notice',
+            'slug' => 'seeded-high-ref-notice',
+            'category' => 'general',
+            'summary' => 'Existing notice occupying the next sequential code.',
+            'content' => 'Content',
+            'affected_areas' => 'General',
+            'issuing_office' => 'HOA Office',
+            'status' => Advisory::STATUS_PUBLISHED,
+            'published_at' => now(),
+        ]);
+
+        $created = $this->service->create([
+            'title' => 'Next Advisory Without Collision',
+            'category' => 'general',
+            'summary' => 'Should skip already-taken reference code.',
+            'content' => 'Details',
+            'affected_areas' => 'General Community',
+            'issuing_office' => 'HOA Administration Office',
+            'status' => Advisory::STATUS_PUBLISHED,
+        ], $this->admin->id);
+
+        expect($created->reference_code)->not->toBe($existing->reference_code)
+            ->and($created->reference_code)->toBe(sprintf('adv-%s-%03d', $year, 3));
+    });
+
     it('toggles pin priority on an advisory and creates audit log', function () {
         $advisory = Advisory::create([
             'reference_code' => 'adv-2026-301',

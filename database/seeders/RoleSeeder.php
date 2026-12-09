@@ -27,26 +27,15 @@ class RoleSeeder extends Seeder
                 'display_name' => 'HOA Staff',
                 'description' => 'Day-to-day administrative support, resident record maintenance, and operational management.',
                 'permissions' => [
-                    'finance.cashier',
                     'finance.receipts',
-                    'finance.ledger',
                     'finance.reports',
                     'residents.directory',
                     'residents.verifications',
+                    'facilities.manage',
                     'facilities.calendar',
-                    'facilities.court',
-                    'facilities.hall_park',
                     'governance.advisories',
                     'administration.users',
                     'administration.roles',
-                ],
-            ],
-            [
-                'name' => 'guard',
-                'display_name' => 'Security Guard',
-                'description' => 'Gate access verification, visitor log monitoring, and community security checks.',
-                'permissions' => [
-                    'governance.advisories',
                 ],
             ],
             [
@@ -54,7 +43,6 @@ class RoleSeeder extends Seeder
                 'display_name' => 'Resident',
                 'description' => 'Community homeowner, tenant, or dependent with access to personal dues, requests, and announcements.',
                 'permissions' => [
-                    'finance.ledger',
                     'facilities.calendar',
                     'governance.advisories',
                 ],

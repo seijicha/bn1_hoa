@@ -40,7 +40,7 @@ class UpdateUserRequest extends FormRequest
             'username' => ['nullable', 'string', 'max:50', 'alpha_dash', Rule::unique('users', 'username')->ignore($targetUserId)],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($targetUserId)],
             'mobile_number' => ['nullable', 'string', 'max:25', 'regex:/^(09|\+639)\d{9}$/'],
-            'role' => ['required', 'string', Rule::in([User::ROLE_ADMIN, User::ROLE_STAFF, User::ROLE_GUARD, User::ROLE_RESIDENT])],
+            'role' => ['required', 'string', Rule::in([User::ROLE_ADMIN, User::ROLE_STAFF, User::ROLE_RESIDENT])],
             'residency_type' => ['nullable', 'string', Rule::in(['homeowner', 'tenant', 'dependent'])],
             'house_no' => ['nullable', 'string', 'max:50'],
             'street_name' => ['nullable', 'string', 'max:150'],

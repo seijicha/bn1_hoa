@@ -63,22 +63,30 @@
         </button>
 
         <!-- Submenu Item List -->
-        <div x-show="open" x-cloak x-bind:id="$id('nav-submenu')" class="pl-4 pr-1 py-1.5 space-y-1" data-nav-submenu>
-            <ul class="flex flex-col gap-1 list-none p-0 m-0 border-l border-slate-200 pl-3">
-                @if (!empty($items))
-                    @foreach ($items as $item)
-                        @php
-                            $itemActive = $item['active'] ?? (isset($item['href']) && $item['href'] !== '#' && request()->url() === $item['href']);
-                        @endphp
-                        <x-ui.nav-link wire:key="nav-item-{{ Str::slug($title) }}-{{ Str::slug($item['label'] ?? '') }}" variant="subnav" :href="$item['href'] ?? '#'" :label="$item['label'] ?? ''" :active="$itemActive"
-                            :disabled="$item['disabled'] ?? false" :badge="$item['badge'] ?? null" :badgeVariant="$item['badgeVariant'] ?? 'neutral'" />
-                    @endforeach
-                @endif
+        <div x-bind:id="$id('nav-submenu')"
+            x-bind:class="open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"
+            x-bind:inert="!open"
+            class="grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none {{ $isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0' }}"
+            data-nav-submenu>
+            <div class="overflow-hidden">
+                <div class="pl-4 pr-1 py-1.5 space-y-1">
+                    <ul class="flex flex-col gap-1 list-none p-0 m-0 border-l border-slate-200 pl-3">
+                        @if (!empty($items))
+                            @foreach ($items as $item)
+                                @php
+                                    $itemActive = $item['active'] ?? (isset($item['href']) && $item['href'] !== '#' && request()->url() === $item['href']);
+                                @endphp
+                                <x-ui.nav-link wire:key="nav-item-{{ Str::slug($title) }}-{{ Str::slug($item['label'] ?? '') }}" variant="subnav" :href="$item['href'] ?? '#'" :label="$item['label'] ?? ''" :active="$itemActive"
+                                    :disabled="$item['disabled'] ?? false" :badge="$item['badge'] ?? null" :badgeVariant="$item['badgeVariant'] ?? 'neutral'" />
+                            @endforeach
+                        @endif
 
-                @if (isset($slot) && trim($slot))
-                    {{ $slot }}
-                @endif
-            </ul>
+                        @if (isset($slot) && trim($slot))
+                            {{ $slot }}
+                        @endif
+                    </ul>
+                </div>
+            </div>
         </div>
     </div>
 @else
@@ -99,12 +107,12 @@
                     <x-ui.icon :name="$icon" :size="15" class="text-slate-500" />
                 @endif
                 <span>{{ $title ?: 'Options' }}</span>
-                <x-ui.icon name="chevron-down" :size="14" class="text-slate-400" />
+                <x-ui.icon name="chevron-down" :size="14" class="text-slate-400 transition-transform duration-200" x-bind:class="{ 'rotate-180': open }" />
             </button>
         @endif
 
         <!-- Dropdown Menu Floating Panel -->
-        <div x-ref="menu" x-bind:id="$id('dropdown')" x-bind:class="{ 'hidden': !open }" popover="manual" x-effect="syncOverlay($el, open)" x-anchor.{{ $alignmentClasses }}.fixed.offset.6="$refs.trigger" x-on:click="if ($event.target.closest('a, button')) close()" class="hidden fixed m-0 p-0 {{ $width }} max-w-full max-h-96 rounded-xl bg-white border border-slate-200 shadow-lg z-50 overflow-y-auto divide-y divide-slate-100"
+        <div x-ref="menu" x-bind:id="$id('dropdown')" x-bind:class="{ 'hidden': !open }" popover="manual" x-effect="syncOverlay($el, open)" x-anchor.{{ $alignmentClasses }}.fixed.offset.6="$refs.trigger" x-on:click="if ($event.target.closest('a, button')) close()" class="hidden fixed m-0 p-0 {{ $width }} max-w-full max-h-96 rounded-xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-xl z-50 overflow-y-auto divide-y divide-slate-100 whitespace-normal"
             data-dropdown-menu data-ui-dropdown-menu>
             <!-- Optional User Identity / Header Section -->
             @if ($headerTitle)
@@ -132,7 +140,7 @@
                             $itemClasses = match ($itemVariant) {
                                 'danger' => 'text-red-600 hover:bg-red-50 font-semibold',
                                 'success' => 'text-emerald-600 hover:bg-emerald-50 font-semibold',
-                                default => !empty($item['active']) ? 'text-primary bg-slate-50 font-semibold' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50',
+                                default => !empty($item['active']) ? 'text-primary bg-primary-light font-semibold' : 'text-slate-700 hover:text-slate-900 hover:bg-slate-50',
                             };
                             $iconColor = match ($itemVariant) {
                                 'danger' => 'text-red-500',
@@ -173,7 +181,9 @@
 
             <!-- Custom Slot Content (Forms, Custom Actions, etc.) -->
             @if (isset($slot) && trim($slot))
-                {{ $slot }}
+                <div class="flex flex-col">
+                    {{ $slot }}
+                </div>
             @endif
         </div>
     </div>

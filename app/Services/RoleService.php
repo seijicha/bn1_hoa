@@ -24,12 +24,14 @@ class RoleService
      */
     public function getRoleManagementData(?string $activeRoleSlug = null): array
     {
-        $roles = Role::withCount(['users', 'permissions'])->get();
+        $roles = Role::withCount(['users', 'permissions'])
+            ->where('name', '!=', User::ROLE_RESIDENT)
+            ->get();
         $allPermissions = Permission::orderBy('id')->get();
         $groupedPermissions = $allPermissions->groupBy('module');
 
         $activeRole = null;
-        if ($activeRoleSlug) {
+        if ($activeRoleSlug && $activeRoleSlug !== User::ROLE_RESIDENT) {
             $activeRole = Role::with('permissions')->where('name', $activeRoleSlug)->first();
         }
 
@@ -40,7 +42,7 @@ class RoleService
         $metrics = [
             'total_roles' => $roles->count(),
             'total_permissions' => $allPermissions->count(),
-            'assigned_users' => User::count(),
+            'assigned_users' => User::where('role', '!=', User::ROLE_RESIDENT)->count(),
             'modules_count' => $groupedPermissions->count(),
         ];
 

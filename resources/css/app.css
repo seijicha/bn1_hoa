@@ -21,4 +21,19 @@
 
 @layer base {
     [x-cloak] { display: none !important; }
+
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+        #printable-receipt-voucher, #printable-receipt-voucher * {
+            visibility: visible;
+        }
+        #printable-receipt-voucher {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+        }
+    }
 }

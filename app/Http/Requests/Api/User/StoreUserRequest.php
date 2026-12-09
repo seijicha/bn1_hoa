@@ -30,7 +30,7 @@ class StoreUserRequest extends FormRequest
             'username' => ['nullable', 'string', 'max:50', 'alpha_dash', 'unique:users,username'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
             'mobile_number' => ['nullable', 'string', 'max:25', 'regex:/^(09|\+639)\d{9}$/'],
-            'role' => ['required', 'string', Rule::in([User::ROLE_ADMIN, User::ROLE_STAFF, User::ROLE_GUARD, User::ROLE_RESIDENT])],
+            'role' => ['required', 'string', Rule::in([User::ROLE_ADMIN, User::ROLE_STAFF, User::ROLE_RESIDENT])],
             'residency_type' => ['nullable', 'string', Rule::in(['homeowner', 'tenant', 'dependent'])],
             'house_no' => ['nullable', 'string', 'max:50'],
             'street_name' => ['nullable', 'string', 'max:150'],

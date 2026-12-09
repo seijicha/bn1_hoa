@@ -19,7 +19,7 @@
                         ? 'border-primary text-primary font-semibold'
                         : 'border-transparent text-slate-600 hover:text-slate-900 hover:border-slate-300 font-medium';
                     $badgeClasses = $isActive
-                        ? 'bg-primary/10 text-primary font-semibold'
+                        ? 'bg-primary-light text-primary font-semibold'
                         : 'bg-slate-100 text-slate-600 font-medium group-hover:bg-slate-200 group-hover:text-slate-800';
                 @endphp
 

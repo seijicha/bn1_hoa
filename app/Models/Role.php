@@ -61,6 +61,6 @@ class Role extends Model
      */
     public function isSystem(): bool
     {
-        return in_array($this->name, ['admin', 'staff', 'guard', 'resident'], true);
+        return in_array($this->name, ['admin', 'staff', 'resident'], true);
     }
 }

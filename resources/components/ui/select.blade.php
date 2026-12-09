@@ -20,10 +20,10 @@
     $selectId = $attributes->get('id', $fieldName ?? 'select-'.Illuminate\Support\Str::uuid());
     $messageId = $selectId.($hasError ? '-error' : '-helper');
     $describedBy = trim(($attributes->get('aria-describedby') ?? '').' '.(($hasError || $helper) ? $messageId : ''));
-    $triggerClasses = $size === 'sm' ? 'min-h-8 px-2.5 py-1.5 text-xs' : 'min-h-10 px-3 py-2 text-sm';
+    $triggerClasses = $size === 'sm' ? 'min-h-8 px-2.5 py-1.5 text-xs' : 'min-h-10 px-3.5 py-2.5 text-sm';
     $stateClasses = $hasError
-        ? 'border-red-500 focus:border-red-500 focus:ring-red-500/20'
-        : 'border-slate-300 hover:border-slate-400 focus:border-primary focus:ring-primary/20';
+        ? 'border-red-500 bg-red-50/20 focus:border-red-500 focus:ring-red-500/20'
+        : 'border-slate-300 bg-white hover:border-slate-400 focus:border-primary focus:ring-primary/20';
 
     // Parse options from slot or prop
     $parsedOptions = [];
@@ -137,7 +137,7 @@
             popover="manual" x-effect="syncOverlay($el, open)"
             x-anchor.{{ $placement === 'top' ? 'top-start' : 'bottom-start' }}.fixed.offset.6="$refs.trigger"
             x-bind:style="{ width: menuWidth + 'px' }"
-            class="fixed z-50 m-0 bg-white border border-slate-200 rounded-xl shadow-lg p-1 max-h-60 overflow-y-auto overflow-x-hidden space-y-0.5"
+            class="fixed z-50 m-0 bg-white/95 backdrop-blur-xs border border-slate-200/90 rounded-xl shadow-xl p-1.5 max-h-60 overflow-y-auto overflow-x-hidden space-y-0.5"
             role="listbox"
             aria-labelledby="{{ $selectId }}-trigger"
             data-custom-select-menu
@@ -145,7 +145,7 @@
             @foreach($parsedOptions as $opt)
                 <div
                     x-on:click="choose(@js($opt['value']))"
-                    x-bind:class="value === @js($opt['value']) ? 'bg-primary/10 text-primary font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'"
+                    x-bind:class="value === @js($opt['value']) ? 'bg-primary-light text-primary font-semibold' : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'"
                     class="flex items-center justify-between gap-2 py-2 {{ $size === 'sm' ? 'px-2.5 text-xs whitespace-nowrap' : 'px-3 text-sm' }} rounded-lg font-medium cursor-pointer transition-colors duration-150 select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary aria-disabled:opacity-50 aria-disabled:cursor-not-allowed"
                     role="option"
                     tabindex="-1"

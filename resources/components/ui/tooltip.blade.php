@@ -28,7 +28,7 @@
             x-ref="tip" x-bind:id="$id('tooltip')"
             x-show="open" x-cloak
             popover="manual" x-effect="syncOverlay($el, open)" x-anchor.{{ $positionClasses }}.fixed.offset.6="$root"
-            class="fixed m-0 z-50 w-max max-w-64 whitespace-normal break-words rounded-lg bg-slate-900 border-0 shadow-lg px-2.5 py-1.5 text-xs font-medium text-white leading-relaxed"
+            class="fixed m-0 z-50 w-max max-w-64 whitespace-normal break-words rounded-lg bg-slate-900 border border-slate-800 shadow-xl px-2.5 py-1.5 text-xs font-medium text-white leading-relaxed"
         >
             {{ $text }}
         </div>

@@ -76,7 +76,7 @@ class AdminLoginRequest extends FormRequest
         }
 
         // Enforce administrative or staff role restriction for admin portal
-        if (! in_array($user->role, [User::ROLE_ADMIN, User::ROLE_STAFF, User::ROLE_GUARD], true)) {
+        if (! in_array($user->role, [User::ROLE_ADMIN, User::ROLE_STAFF], true)) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

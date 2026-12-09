@@ -3,7 +3,7 @@
 <x-ui.modal id="advisoryDetailsModal" title="Community advisory" size="lg" wire:ignore.self>
     @if ($advisory)
         <x-ui.badge :variant="$advisory->category === 'emergency' ? 'danger' : 'primary'">{{ $advisory->category_label }}</x-ui.badge>
-        <h2 id="modalTitle" class="mb-3 mt-4 font-serif text-2xl sm:text-3xl font-bold leading-tight text-slate-900">{{ $advisory->title }}</h2>
+        <h2 id="modalTitle" class="mb-3 mt-4 font-sans text-2xl sm:text-3xl font-bold tracking-tight leading-tight text-slate-900">{{ $advisory->title }}</h2>
         <p class="mb-6 text-xs sm:text-sm leading-relaxed text-slate-600">Reference {{ $advisory->reference_code }} · Posted {{ $advisory->formatted_date }} · {{ $advisory->issuing_office }}</p>
         <div class="whitespace-pre-line text-sm sm:text-base leading-relaxed text-slate-700">{{ $content }}</div>
         <x-commons.notice-box variant="primary">

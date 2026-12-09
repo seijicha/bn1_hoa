@@ -78,13 +78,13 @@ class AuditLogSeeder extends Seeder
                 'auditable_type' => Role::class,
                 'auditable_id' => 2,
                 'old_values' => [
-                    'permissions' => ['finance.cashier', 'finance.receipts', 'residents.directory'],
+                    'permissions' => ['finance.receipts', 'residents.directory'],
                 ],
                 'new_values' => [
                     'permissions' => [
-                        'finance.cashier', 'finance.receipts', 'finance.ledger', 'finance.reports',
+                        'finance.receipts', 'finance.reports',
                         'residents.directory', 'residents.verifications',
-                        'facilities.calendar', 'facilities.court', 'facilities.hall_park',
+                        'facilities.manage', 'facilities.calendar',
                         'governance.advisories',
                         'administration.users', 'administration.roles',
                     ],
@@ -188,14 +188,14 @@ class AuditLogSeeder extends Seeder
                 'user_role' => 'admin',
                 'action' => 'role.update',
                 'module' => 'Administration',
-                'description' => "Updated security role 'Security Guard'.",
+                'description' => "Updated security role 'HOA Staff'.",
                 'auditable_type' => Role::class,
-                'auditable_id' => 3,
+                'auditable_id' => 2,
                 'old_values' => [
-                    'description' => 'Gate access verification and logs.',
+                    'description' => 'Administrative support and resident record maintenance.',
                 ],
                 'new_values' => [
-                    'description' => 'Gate access verification, visitor log monitoring, and community security checks.',
+                    'description' => 'Day-to-day administrative support, resident record maintenance, and operational management.',
                 ],
                 'ip_address' => '192.168.1.10',
                 'user_agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130.0.0.0 Safari/537.36',

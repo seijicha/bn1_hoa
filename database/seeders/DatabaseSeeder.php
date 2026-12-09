@@ -21,6 +21,9 @@ class DatabaseSeeder extends Seeder
             ResidentSeeder::class,
             AccountVerificationSeeder::class,
             AdvisorySeeder::class,
+            FacilitySeeder::class,
+            FacilityReservationSeeder::class,
+            OfficialReceiptSeeder::class,
             AuditLogSeeder::class,
         ]);
     }

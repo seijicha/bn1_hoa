@@ -93,7 +93,7 @@ describe('UserController', function () {
             'username' => 'new_officer',
             'email' => 'officer@bagongnayon1hoa.org',
             'mobile_number' => '09171239999',
-            'role' => User::ROLE_GUARD,
+            'role' => User::ROLE_STAFF,
             'password' => 'Password123!',
             'password_confirmation' => 'Password123!',
             'is_active' => '1',
@@ -107,7 +107,7 @@ describe('UserController', function () {
         assertDatabaseHas('users', [
             'email' => 'officer@bagongnayon1hoa.org',
             'username' => 'new_officer',
-            'role' => User::ROLE_GUARD,
+            'role' => User::ROLE_STAFF,
             'is_active' => true,
         ]);
     });

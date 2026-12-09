@@ -16,7 +16,6 @@
         rel="stylesheet">
 
     <!-- CSS & JS Assets -->
-    @livewireStyles
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
 </head>

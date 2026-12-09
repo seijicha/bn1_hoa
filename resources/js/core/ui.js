@@ -249,4 +249,207 @@ export function registerUiComponents(Alpine) {
             });
         },
     }));
+
+    const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const pad2 = n => String(n).padStart(2, '0');
+    const todayIso = () => {
+        const now = new Date();
+        return `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(now.getDate())}`;
+    };
+
+    Alpine.data('uiDatePicker', (config = {}) => ({
+        open: false,
+        mode: config.mode === 'datetime' ? 'datetime' : 'date',
+        min: config.min || '',
+        max: config.max || '',
+        required: Boolean(config.required),
+        value: '',
+        disabled: false,
+        viewYear: new Date().getFullYear(),
+        viewMonth: new Date().getMonth(),
+        timeHour12: 9,
+        timeMinute: 0,
+        timePeriod: 'AM',
+        modelName: null,
+        observer: null,
+        resetHandler: null,
+        syncOverlay,
+        init() {
+            this.sync();
+            this.observer = new MutationObserver(() => this.syncFromModel());
+            this.observer.observe(this.$refs.native, { attributes: true });
+            this.resetHandler = () => this.$nextTick(() => this.sync());
+            this.$refs.native.form?.addEventListener('reset', this.resetHandler);
+            const model = Array.from(this.$refs.native.attributes).find(attr => attr.name.startsWith('wire:model'));
+            this.modelName = model?.value ?? null;
+            if (model) this.$watch('$wire.' + model.value, () => this.$nextTick(() => this.syncFromModel()));
+            const alpineModel = this.$refs.native.getAttribute('x-model');
+            if (alpineModel) this.$watch(alpineModel, () => this.$nextTick(() => this.sync()));
+            this.$nextTick(() => this.syncFromModel());
+        },
+        destroy() {
+            this.observer?.disconnect();
+            this.$refs.native.form?.removeEventListener('reset', this.resetHandler);
+        },
+        sync() {
+            const native = this.$refs.native;
+            this.value = native.value || '';
+            this.disabled = native.disabled;
+            if (native.min) this.min = native.min.slice(0, 10);
+            if (native.max) this.max = native.max.slice(0, 10);
+            this.parseValueIntoView();
+            if (this.disabled) this.close();
+        },
+        syncFromModel() {
+            if (this.modelName) {
+                const val = this.$wire.$get(this.modelName);
+                if (val !== undefined) this.$refs.native.value = val ?? '';
+            }
+            this.sync();
+        },
+        parseValueIntoView() {
+            const datePart = this.selectedDate;
+            if (/^\d{4}-\d{2}-\d{2}$/.test(datePart)) {
+                const [y, m] = datePart.split('-').map(Number);
+                this.viewYear = y;
+                this.viewMonth = m - 1;
+            }
+            if (this.mode === 'datetime' && this.value.includes('T')) {
+                const timePart = this.value.split('T')[1] || '';
+                const [hStr, mStr] = timePart.split(':');
+                const h24 = parseInt(hStr, 10);
+                const mins = parseInt(mStr, 10);
+                if (!Number.isNaN(h24)) {
+                    this.timePeriod = h24 >= 12 ? 'PM' : 'AM';
+                    this.timeHour12 = h24 % 12 === 0 ? 12 : h24 % 12;
+                }
+                if (!Number.isNaN(mins)) {
+                    this.timeMinute = mins;
+                }
+            }
+        },
+        get selectedDate() {
+            return this.value ? this.value.slice(0, 10) : '';
+        },
+        get monthLabel() {
+            return `${MONTH_NAMES[this.viewMonth]} ${this.viewYear}`;
+        },
+        get displayValue() {
+            const datePart = this.selectedDate;
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) return '';
+            const [y, m, d] = datePart.split('-').map(Number);
+            const formattedDate = `${SHORT_MONTHS[m - 1]} ${d}, ${y}`;
+            if (this.mode !== 'datetime') return formattedDate;
+            return `${formattedDate} · ${pad2(this.timeHour12)}:${pad2(this.timeMinute)} ${this.timePeriod}`;
+        },
+        get calendarCells() {
+            const firstDow = new Date(this.viewYear, this.viewMonth, 1).getDay();
+            const daysInMonth = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
+            const today = todayIso();
+            const cells = [];
+            for (let i = 0; i < firstDow; i++) cells.push(null);
+            for (let day = 1; day <= daysInMonth; day++) {
+                const iso = `${this.viewYear}-${pad2(this.viewMonth + 1)}-${pad2(day)}`;
+                const disabled = (this.min && iso < this.min) || (this.max && iso > this.max);
+                cells.push({
+                    iso,
+                    day,
+                    isToday: iso === today,
+                    isSelected: iso === this.selectedDate,
+                    disabled: Boolean(disabled),
+                });
+            }
+            while (cells.length % 7 !== 0) cells.push(null);
+            return cells;
+        },
+        toggle() {
+            this.sync();
+            if (this.disabled) return;
+            this.open = !this.open;
+            if (this.open) this.$dispatch('ui-date-open', { id: this.$refs.native.id });
+        },
+        close(focus = false) {
+            this.open = false;
+            if (focus) this.$refs.trigger?.focus();
+        },
+        prevMonth() {
+            if (this.viewMonth === 0) {
+                this.viewMonth = 11;
+                this.viewYear -= 1;
+            } else {
+                this.viewMonth -= 1;
+            }
+        },
+        nextMonth() {
+            if (this.viewMonth === 11) {
+                this.viewMonth = 0;
+                this.viewYear += 1;
+            } else {
+                this.viewMonth += 1;
+            }
+        },
+        commit(newValue) {
+            const native = this.$refs.native;
+            if (native.disabled) return;
+            const changed = native.value !== newValue;
+            native.value = newValue;
+            this.value = newValue;
+            if (changed) {
+                native.dispatchEvent(new Event('input', { bubbles: true }));
+                native.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        },
+        buildDateTime(dateIso) {
+            let h24 = this.timeHour12 % 12;
+            if (this.timePeriod === 'PM') h24 += 12;
+            return `${dateIso}T${pad2(h24)}:${pad2(this.timeMinute)}`;
+        },
+        selectDay(cell) {
+            if (!cell || cell.disabled) return;
+            if (this.mode === 'datetime') {
+                this.commit(this.buildDateTime(cell.iso));
+            } else {
+                this.commit(cell.iso);
+                this.close(true);
+            }
+        },
+        updateTime() {
+            const baseDate = /^\d{4}-\d{2}-\d{2}$/.test(this.selectedDate) ? this.selectedDate : todayIso();
+            this.commit(this.buildDateTime(baseDate));
+        },
+        setHour(h) {
+            this.timeHour12 = Number(h);
+            this.updateTime();
+        },
+        setMinute(m) {
+            this.timeMinute = Number(m);
+            this.updateTime();
+        },
+        setPeriod(p) {
+            this.timePeriod = p;
+            this.updateTime();
+        },
+        selectToday() {
+            const iso = todayIso();
+            if ((this.min && iso < this.min) || (this.max && iso > this.max)) return;
+            const now = new Date();
+            this.viewYear = now.getFullYear();
+            this.viewMonth = now.getMonth();
+            if (this.mode === 'datetime') {
+                this.timePeriod = now.getHours() >= 12 ? 'PM' : 'AM';
+                this.timeHour12 = now.getHours() % 12 === 0 ? 12 : now.getHours() % 12;
+                this.timeMinute = now.getMinutes();
+                this.commit(this.buildDateTime(iso));
+            } else {
+                this.commit(iso);
+                this.close(true);
+            }
+        },
+        clear() {
+            if (this.required) return;
+            this.commit('');
+            this.close(true);
+        },
+    }));
 }

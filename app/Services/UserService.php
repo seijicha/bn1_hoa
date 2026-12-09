@@ -28,7 +28,7 @@ class UserService
             $roleMetrics[$role->name] = User::where('role', $role->name)->count();
         }
 
-        $staffTotal = User::whereIn('role', ['admin', 'staff', 'guard'])->count();
+        $staffTotal = User::whereIn('role', ['admin', 'staff'])->count();
         $metrics = array_merge([
             'total' => User::count(),
             'all' => User::count(),

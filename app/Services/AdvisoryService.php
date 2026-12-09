@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Mail\CommunityAdvisoryMail;
 use App\Models\Advisory;
+use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class AdvisoryService
@@ -127,8 +130,13 @@ class AdvisoryService
 
         if (empty($data['reference_code'])) {
             $year = now()->format('Y');
-            $latestId = Advisory::max('id') ?? 0;
-            $data['reference_code'] = sprintf('adv-%s-%03d', $year, $latestId + 1);
+            $counter = (int) (Advisory::max('id') ?? 0) + 1;
+            $code = sprintf('adv-%s-%03d', $year, $counter);
+            while (Advisory::where('reference_code', $code)->exists()) {
+                $counter++;
+                $code = sprintf('adv-%s-%03d', $year, $counter);
+            }
+            $data['reference_code'] = $code;
         }
 
         if (empty($data['slug'])) {
@@ -163,6 +171,10 @@ class AdvisoryService
             ]),
         );
 
+        if ($advisory->status === Advisory::STATUS_PUBLISHED) {
+            $this->notifyActiveResidents($advisory);
+        }
+
         return $advisory;
     }
 
@@ -173,6 +185,7 @@ class AdvisoryService
      */
     public function update(Advisory $advisory, array $data): Advisory
     {
+        $wasPublished = $advisory->status === Advisory::STATUS_PUBLISHED;
         $oldValues = $advisory->only([
             'reference_code', 'title', 'category', 'status', 'is_pinned', 'is_urgent', 'summary', 'issuing_office',
         ]);
@@ -214,6 +227,10 @@ class AdvisoryService
             oldValues: $oldValues,
             newValues: $newValues,
         );
+
+        if (! $wasPublished && $advisory->status === Advisory::STATUS_PUBLISHED) {
+            $this->notifyActiveResidents($advisory);
+        }
 
         return $advisory;
     }
@@ -291,6 +308,39 @@ class AdvisoryService
             newValues: ['status' => $status],
         );
 
+        if ($oldStatus !== Advisory::STATUS_PUBLISHED && $status === Advisory::STATUS_PUBLISHED) {
+            $this->notifyActiveResidents($advisory);
+        }
+
         return $advisory;
+    }
+
+    /**
+     * Queue community advisory emails to all active residents with an email address in BCC batches.
+     */
+    protected function notifyActiveResidents(Advisory $advisory): void
+    {
+        User::query()
+            ->residents()
+            ->where('is_active', true)
+            ->whereNotNull('email')
+            ->where('email', '!=', '')
+            ->select(['id', 'email'])
+            ->chunkById(50, function ($residents) use ($advisory): void {
+                $emails = $residents->pluck('email')
+                    ->filter(fn (?string $email): bool => is_string($email) && filter_var($email, FILTER_VALIDATE_EMAIL) !== false)
+                    ->unique()
+                    ->values()
+                    ->all();
+
+                if ($emails === []) {
+                    return;
+                }
+
+                Mail::bcc($emails)->queue(new CommunityAdvisoryMail(
+                    advisory: $advisory,
+                    recipientName: 'BN1 HOA Resident',
+                ));
+            });
     }
 }

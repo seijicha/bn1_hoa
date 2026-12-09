@@ -8,6 +8,7 @@ use App\Livewire\Forms\PermissionForm;
 use App\Livewire\Forms\RoleForm;
 use App\Models\Permission;
 use App\Models\Role;
+use App\Models\User;
 use App\Services\RoleService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -38,7 +39,10 @@ class RoleDirectory extends AdministrationComponent
     public function selectRole(string $slug): void
     {
         $this->actor();
-        $this->activeRoleSlug = Role::where('name', $slug)->firstOrFail()->name;
+        $this->activeRoleSlug = Role::where('name', $slug)
+            ->where('name', '!=', User::ROLE_RESIDENT)
+            ->firstOrFail()
+            ->name;
         $this->notice = '';
         $this->resetValidation();
     }
@@ -155,7 +159,13 @@ class RoleDirectory extends AdministrationComponent
 
     protected function permissionRole(): Role
     {
-        return ($this->activeRoleSlug !== '' ? Role::where('name', $this->activeRoleSlug) : Role::query())->lockForUpdate()->firstOrFail();
+        $query = Role::query()->where('name', '!=', User::ROLE_RESIDENT);
+
+        if ($this->activeRoleSlug !== '') {
+            $query->where('name', $this->activeRoleSlug);
+        }
+
+        return $query->lockForUpdate()->firstOrFail();
     }
 
     public function render(): View

@@ -2,13 +2,13 @@
     <!-- Hero Header Banner -->
     <x-commons.page-hero
         tag="CONTACT US"
-        title="Reach the HOA office, the<br>guardhouse, or a specific<br>department"
-        subtitle="Walk in during office hours, call the hotlines, or email the HOA office. Emergency and security lines are answered 24 hours a day."
+        title="Reach the HOA office or a<br>specific department"
+        subtitle="Walk in during office hours, call our hotlines, or email the HOA office for community inquiries and assistance."
     />
 
-    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-20">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20">
         <!-- 1. 4-Column Quick Contact Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 sm:mb-16">
             <!-- Card 1: Office Address -->
             <x-ui.card bodyClass="p-6 flex flex-col">
                 <div class="text-accent mb-4 inline-flex items-center">
@@ -16,7 +16,7 @@
                 </div>
                 <h3 class="font-serif text-lg font-bold text-slate-900 mb-3 leading-snug">Office address</h3>
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
-                    HOA Administration Building, Sampaguita St. cor. Ilang-Ilang St., Bagong Nayon 1, Brgy. Mayamot, Antipolo City, Rizal 1870
+                    BN1HOA OFFICE, Cluster I, Bagong Nayon 1, Antipolo, 1870 Rizal
                 </p>
             </x-ui.card>
 
@@ -39,7 +39,7 @@
                 </div>
                 <h3 class="font-serif text-lg font-bold text-slate-900 mb-3 leading-snug">Email</h3>
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
-                    <a href="mailto:admin@bagongnayon1hoa.org" class="break-all text-primary underline underline-offset-4">admin@bagongnayon1hoa.org</a>
+                    <a href="mailto:bagongnayon1hoa@gmail.com" class="break-all text-primary underline underline-offset-4">bagongnayon1hoa@gmail.com</a>
                 </p>
             </x-ui.card>
 
@@ -52,8 +52,7 @@
                 <p class="text-sm leading-relaxed text-slate-600 m-0">
                     Monday &ndash; Friday: 8:00 AM &ndash; 5:00 PM<br>
                     Saturday: 8:00 AM &ndash; 12:00 NN<br>
-                    Sunday &amp; Holidays: Closed<br>
-                    <span class="text-slate-400 text-xs">(Guardhouse open 24/7)</span>
+                    Sunday &amp; Holidays: Closed
                 </p>
             </x-ui.card>
         </div>
@@ -61,41 +60,44 @@
         <!-- 2. Split 2-Column Section: Inquiry Form & FAQs -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
             <!-- Left: Message the HOA office form -->
-            <x-ui.card bodyClass="p-6 sm:p-9" id="contact-inquiry">
+            <x-ui.card bodyClass="p-6 sm:p-8 lg:p-9" id="contact-inquiry">
                 <div class="mb-6">
-                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">SEND AN INQUIRY</div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 mb-2 leading-tight">Message the HOA office</h2>
-                    <p class="text-sm leading-normal text-slate-500 m-0">
-                        Inquiries are answered within two working days. For urgent matters, please call the guardhouse hotline instead.
+                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">SEND AN INQUIRY</div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 mb-2 leading-snug">Message the HOA office</h2>
+                    <p class="text-sm leading-relaxed text-slate-600 m-0">
+                        Inquiries are answered within two working days. For urgent matters, please call the HOA office hotline instead.
                     </p>
                 </div>
 
-                <x-commons.notice-box variant="info" icon="info" title="Online inquiries are not available yet" class="mb-5">
-                    Please email or call the HOA office. This form does not send a message or create an inquiry ticket.
-                </x-commons.notice-box>
-                <form id="publicInquiryForm" x-data x-on:submit.prevent class="space-y-4">
-                    <x-ui.input id="inq_name" name="name" label="Full name" required disabled wrapperClass="m-0" />
-                    <div class="grid gap-4 sm:grid-cols-2">
-                        <x-ui.input id="inq_email" name="email" type="email" label="Email address" required disabled wrapperClass="m-0" />
-                        <x-ui.input id="inq_phone" name="phone" type="tel" label="Contact number" disabled wrapperClass="m-0" />
+                @if (session('success'))
+                    <x-commons.notice-box variant="primary" icon="check-circle" title="Inquiry received" class="m-0 mb-5">
+                        {{ session('success') }}
+                    </x-commons.notice-box>
+                @endif
+
+                <form id="publicInquiryForm" method="POST" action="{{ route('public.contact.inquiry') }}" class="flex flex-col gap-5">
+                    @csrf
+                    <x-ui.input id="inq_name" name="name" label="Full name" :value="auth()->user()?->name" placeholder="Juan Dela Cruz" required wrapperClass="m-0" />
+                    <div class="grid gap-4 sm:grid-cols-2 items-start">
+                        <x-ui.input id="inq_email" name="email" type="email" label="Email address" :value="auth()->user()?->email" placeholder="juan@example.com" required wrapperClass="m-0" />
+                        <x-ui.input id="inq_phone" name="phone" type="tel" label="Contact number" :value="auth()->user()?->mobile_number" placeholder="0917 000 0000" wrapperClass="m-0" />
                     </div>
-                    <x-ui.select id="inq_topic" name="topic" label="Topic" required disabled wrapperClass="m-0" :options="['General inquiry', 'Dues & billing', 'Facility rental', 'Maintenance / public works', 'Community suggestion']" />
-                    <x-ui.textarea id="inq_message" name="message" label="Message" rows="4" required disabled />
-                    <div class="flex flex-wrap items-center gap-3">
-                        <x-ui.button id="submitInquiryBtn" type="submit" icon="send" disabled>Send inquiry</x-ui.button>
-                        <x-ui.button href="mailto:admin@bagongnayon1hoa.org" variant="outline" icon="mail">Email the HOA office</x-ui.button>
+                    <x-ui.select id="inq_topic" name="topic" label="Topic" required wrapperClass="m-0" :selected="old('topic', 'General inquiry')" :options="\App\Models\CommunityInquiry::TOPICS" />
+                    <x-ui.textarea id="inq_message" name="message" label="Message" placeholder="Share the details of your inquiry so the HOA office can assist you..." rows="4" required wrapperClass="m-0" />
+                    <div class="pt-1">
+                        <x-ui.button id="submitInquiryBtn" type="submit" icon="send">Send inquiry</x-ui.button>
                     </div>
                 </form>
             </x-ui.card>
 
             <!-- Right: Frequently Asked Questions Accordion -->
-            <x-ui.card bodyClass="p-6 sm:p-9" id="community-faqs">
-                <div class="mb-5">
-                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-1.5">FAQ</div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 leading-tight">Frequently asked questions</h2>
+            <x-ui.card bodyClass="p-6 sm:p-8 lg:p-9" id="community-faqs">
+                <div class="mb-4">
+                    <div class="text-xs font-bold text-secondary uppercase tracking-widest mb-2">FAQ</div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 m-0 leading-snug">Frequently asked questions</h2>
                 </div>
 
-                <div class="flex flex-col mt-2 divide-y divide-slate-200" id="faqAccordion">
+                <div class="flex flex-col divide-y divide-slate-200" id="faqAccordion">
                     <x-commons.accordion-item question="Who may become a member of the association?">
                         All registered homeowners, title holders, and legitimate long-term residents of Barangay Bagong Nayon 1 are eligible for association membership upon submission of property documentation and registration with the HOA Secretariat.
                     </x-commons.accordion-item>
@@ -105,11 +107,11 @@
                     </x-commons.accordion-item>
 
                     <x-commons.accordion-item question="How far in advance should I reserve a facility?">
-                        Facility reservations (Clubhouse, Basketball Court, Function Hall) should be booked at least 7 to 14 days in advance to ensure availability and proper scheduling confirmation.
+                        Facility reservations (Covered Court, Multipurpose Hall) should be booked at least 7 to 14 days in advance to ensure availability and proper scheduling confirmation.
                     </x-commons.accordion-item>
 
                     <x-commons.accordion-item question="What do I do during an emergency inside the community?">
-                        Immediately contact the 24/7 Guardhouse hotline at 0917 845 2210 / (02) 8123 4567, or call the local Antipolo emergency dispatch and barangay security outposts for rapid response.
+                        Immediately contact the HOA office hotline at 0917 845 2210 / (02) 8123 4567, or call the local Antipolo emergency dispatch and barangay outposts for rapid response.
                     </x-commons.accordion-item>
 
                     <x-commons.accordion-item question="Can non-residents rent the community facilities?">

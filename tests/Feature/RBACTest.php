@@ -29,7 +29,7 @@ describe('Role-Based Access Control (RBAC)', function () {
         ]);
 
         $this->staffRole = Role::where('name', 'staff')->firstOrFail();
-        $this->guardRole = Role::where('name', 'guard')->firstOrFail();
+        $this->residentRole = Role::where('name', 'resident')->firstOrFail();
 
         $this->staff = User::factory()->create([
             'name' => 'HOA Staff Officer',
@@ -37,15 +37,6 @@ describe('Role-Based Access Control (RBAC)', function () {
             'email' => 'staff_rbac@bagongnayon1hoa.org',
             'password' => Hash::make('Password123!'),
             'role' => User::ROLE_STAFF,
-            'is_active' => true,
-        ]);
-
-        $this->guard = User::factory()->create([
-            'name' => 'Gate Security Guard',
-            'username' => 'guard_rbac',
-            'email' => 'guard_rbac@bagongnayon1hoa.org',
-            'password' => Hash::make('Password123!'),
-            'role' => User::ROLE_GUARD,
             'is_active' => true,
         ]);
 
@@ -113,15 +104,7 @@ describe('Role-Based Access Control (RBAC)', function () {
             ->assertJsonPath('message', 'Forbidden. You do not have the required permission: administration.users');
     });
 
-    it('blocks security guards and residents from accessing administrative API endpoints', function () {
-        actingAs($this->guard)
-            ->getJson('/api/users')
-            ->assertForbidden();
-
-        actingAs($this->guard)
-            ->getJson('/api/roles')
-            ->assertForbidden();
-
+    it('blocks residents from accessing administrative API endpoints', function () {
         actingAs($this->resident)
             ->getJson('/api/users')
             ->assertForbidden()
@@ -135,17 +118,17 @@ describe('Role-Based Access Control (RBAC)', function () {
 
     it('allows permission synchronization via API route /api/roles/{role}/permissions', function () {
         $rolesPerm = Permission::where('name', 'administration.roles')->firstOrFail();
-        $financePerm = Permission::where('name', 'finance.cashier')->firstOrFail();
+        $financePerm = Permission::where('name', 'finance.receipts')->firstOrFail();
 
         $response = actingAs($this->admin)
-            ->postJson("/api/roles/{$this->guardRole->id}/permissions", [
+            ->postJson("/api/roles/{$this->residentRole->id}/permissions", [
                 'permissions' => [$financePerm->id],
             ]);
 
         $response->assertOk()
             ->assertJsonPath('success', true);
 
-        expect($this->guardRole->fresh()->hasPermission('finance.cashier'))->toBeTrue();
+        expect($this->residentRole->fresh()->hasPermission('finance.receipts'))->toBeTrue();
     });
 
     it('enforces web route protection with 403 when user lacks permission', function () {

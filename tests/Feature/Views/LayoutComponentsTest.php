@@ -24,10 +24,7 @@ it('keeps current admin navigation identifiable and unfinished destinations unav
     expect($current)->toHaveCount(1);
     expect($current->item(0)->getAttribute('href'))->toBe(route('admin.users.index'));
     $unavailable = $query->query('//*[@id="admin-sidebar"]//a[@aria-disabled="true"]');
-    expect($unavailable)->toHaveCount(7);
-    foreach ($unavailable as $link) {
-        expect($link->hasAttribute('href'))->toBeFalse();
-    }
+    expect($unavailable)->toHaveCount(0);
 });
 
 it('only renders modules granted to a staff role', function () {
@@ -40,17 +37,23 @@ it('only renders modules granted to a staff role', function () {
     $html = Blade::render('<x-layout.admin-sidebar />');
 
     expect($html)->toContain('Homeowners &amp; Tenants', route('admin.residents.index'))
-        ->not->toContain('Account Verifications', 'User Management', 'Board Resolutions', 'Counter Cashier');
+        ->not->toContain('Account Verifications', 'User Management', 'Board Resolutions', 'Official Receipts (OR)');
 });
 
-it('renders the portal shell without nonexistent resident routes or admin links', function () {
+it('renders the portal shell with resident portal routes and without admin links', function () {
     $resident = User::factory()->make(['role' => User::ROLE_RESIDENT]);
     $this->actingAs($resident);
 
     $html = view('layouts.app')->render();
 
-    expect($html)->toContain('Resident services are not available online yet.', 'Community advisories', route('public.contact'))
-        ->not->toContain('href="/bookings"', 'href="/vehicles"', 'href="/pets"', 'href="/documents"', '>Admin Console<');
+    expect($html)->toContain(
+        route('portal.dashboard'),
+        route('portal.reservations.index'),
+        route('portal.receipts.index'),
+        route('portal.profile.index'),
+        'Community advisories',
+        route('public.contact')
+    )->not->toContain('href="/bookings"', 'href="/vehicles"', 'href="/pets"', 'href="/documents"', '>Admin Console<');
     $document = new DOMDocument;
     @$document->loadHTML($html);
     expect($document->getElementById('main-content')->getAttribute('tabindex'))->toBe('-1');
@@ -87,8 +90,8 @@ it('marks current public navigation and retains real footer contact destinations
     @$document->loadHTML($response->getContent());
     $query = new DOMXPath($document);
     expect($query->query('//nav[@aria-label="Main Navigation"]/a[@aria-current="page"]')->item(0)->getAttribute('href'))->toBe(route('public.about'));
-    expect($query->query('//a[@href="tel:09197761188"]'))->toHaveCount(1);
-    expect($query->query('//footer//a[@href="mailto:admin@bagongnayon1hoa.org"]'))->toHaveCount(1);
+    expect($query->query('//a[@href="tel:09197761188"]'))->toHaveCount(0);
+    expect($query->query('//footer//a[@href="mailto:bagongnayon1hoa@gmail.com"]'))->toHaveCount(1);
     expect($query->query('//a[@href="#main-content"]'))->toHaveCount(1);
 });
 

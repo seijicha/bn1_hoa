@@ -13,10 +13,9 @@ it('keeps aggregate staff counts separate from role tab counts', function () {
     $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
     Role::create(['name' => 'staff', 'display_name' => 'HOA Staff']);
     User::factory()->create(['role' => 'staff']);
-    User::factory()->create(['role' => 'guard']);
 
     Livewire::actingAs($admin)->test(UserDirectory::class)
-        ->assertViewHas('metrics', fn ($metrics) => $metrics['staff'] === 1 && $metrics['staff_total'] === 3);
+        ->assertViewHas('metrics', fn ($metrics) => $metrics['staff'] === 1 && $metrics['staff_total'] === 2);
 });
 
 it('creates and updates accounts through shared validation and audited services', function () {

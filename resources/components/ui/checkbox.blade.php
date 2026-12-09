@@ -19,7 +19,7 @@
 @endphp
 
 <div class="inline-flex flex-col items-start gap-1.5">
-    <label class="inline-flex min-h-8 items-center gap-2 cursor-pointer text-sm text-slate-700 select-none has-disabled:cursor-not-allowed has-disabled:opacity-60" data-checkbox>
+    <label class="inline-flex min-h-8 items-center gap-2.5 cursor-pointer text-sm font-medium text-slate-700 select-none has-disabled:cursor-not-allowed has-disabled:opacity-60" data-checkbox>
         <input
             type="checkbox"
             name="{{ $name }}"

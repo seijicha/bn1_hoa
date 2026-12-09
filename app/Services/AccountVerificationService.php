@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace App\Services;
 
+use App\Mail\AccountVerifiedMail;
 use App\Models\AccountVerification;
 use App\Models\User;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class AccountVerificationService
@@ -162,7 +164,16 @@ class AccountVerificationService
                 newValues: $newValues,
             );
 
-            return $verification->fresh(['user', 'reviewer']);
+            $freshVerification = $verification->fresh(['user', 'reviewer']);
+
+            if ($freshVerification->user && ! empty($freshVerification->user->email)) {
+                Mail::to($freshVerification->user->email)->queue(new AccountVerifiedMail(
+                    resident: $freshVerification->user,
+                    verification: $freshVerification,
+                ));
+            }
+
+            return $freshVerification;
         });
     }
 

@@ -248,8 +248,8 @@ describe('ResidentController API & Web Endpoints', function () {
 
 it('rejects nonresident targets through every resident account endpoint', function (string $operation) {
     $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
-    $target = User::factory()->create(['role' => 'guard', 'is_active' => true]);
-    $payload = ['name' => 'Guard must remain unchanged', 'email' => $target->email, 'residency_type' => 'homeowner', 'house_no' => 'Gate 1', 'street_name' => 'Camia St.', 'is_active' => false];
+    $target = User::factory()->create(['role' => 'staff', 'is_active' => true]);
+    $payload = ['name' => 'Staff must remain unchanged', 'email' => $target->email, 'residency_type' => 'homeowner', 'house_no' => 'HOA Office', 'street_name' => 'Camia St.', 'is_active' => false];
     $this->actingAs($admin);
 
     $response = match ($operation) {
@@ -259,7 +259,7 @@ it('rejects nonresident targets through every resident account endpoint', functi
         'status' => $this->patchJson(route('api.residents.toggle-status', $target)),
     };
     $response->assertNotFound();
-    expect($target->fresh()->role)->toBe('guard');
+    expect($target->fresh()->role)->toBe('staff');
     expect($target->fresh()->is_active)->toBeTrue();
-    expect($target->fresh()->name)->not->toBe('Guard must remain unchanged');
+    expect($target->fresh()->name)->not->toBe('Staff must remain unchanged');
 })->with(['show', 'update', 'delete', 'status']);

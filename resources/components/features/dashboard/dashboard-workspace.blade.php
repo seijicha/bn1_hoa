@@ -3,7 +3,7 @@
 <div class="space-y-6" data-dashboard>
     <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
         <div>
-            <h1 class="m-0 text-2xl font-bold tracking-tight text-slate-950">{{ $actor->role === 'admin' ? 'Dashboard' : 'Staff workspace' }}</h1>
+            <h1 class="m-0 font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">{{ $actor->role === 'admin' ? 'Dashboard' : 'Staff workspace' }}</h1>
             <p class="mb-0 mt-2 text-sm leading-relaxed text-slate-600">Welcome, {{ $actor->name }}. {{ now('Asia/Manila')->format('l, M j, Y') }} · Philippine time</p>
         </div>
         <div class="flex flex-wrap gap-3">
@@ -13,7 +13,7 @@
     </div>
     <p class="m-0 text-sm text-slate-600" wire:loading.delay role="status">Refreshing overview…</p>
     @if (count($metrics))
-        <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             @foreach ($metrics as $metric)
                 <x-ui.stat-card wire:key="metric-{{ $loop->index }}" :title="$metric['title']" :value="$metric['value']" :icon="$metric['icon']" :variant="$metric['variant']" compact>
                     <p class="m-0 text-xs leading-relaxed text-slate-600">{{ $metric['context'] }}</p>

@@ -47,7 +47,7 @@ class AdvisorySeeder extends Seeder
                 'affected_areas' => 'Phases 1, 2, 3 & 4 Perimeter Roads',
                 'schedule_details' => 'Nightly, 10:00 PM – 5:00 AM',
                 'summary' => 'The HOA Security Committee has deployed coordinated roving patrols and updated perimeter lighting for nighttime community safety.',
-                'content' => "<p class='font-semibold text-slate-800 mb-2'>Beginning September 2026, the HOA Security Committee has instituted coordinated roving nighttime patrols across all sectors.</p><p class='mb-2'>Security personnel will conduct hourly roving checks along major thoroughfares, parks, and outer perimeters from 10:00 PM to 5:00 AM.</p><p class='mb-2'>Residents are requested to ensure street-facing exterior lights are operational and to report any unusual activity to the 24/7 security guardhouse hotline.</p><p class='mb-0'>For security inquiries or emergencies, please contact the Guardhouse Dispatch at (02) 8696-1234 or email security@bagongnayon1hoa.org.</p>",
+                'content' => "<p class='font-semibold text-slate-800 mb-2'>Beginning September 2026, the HOA Peace &amp; Order Committee has coordinated neighborhood safety rounds with Barangay Bagong Nayon 1 tanods across all sectors.</p><p class='mb-2'>Community safety marshals will conduct hourly checks along major thoroughfares and parks from 10:00 PM to 5:00 AM.</p><p class='mb-2'>Residents are requested to ensure street-facing exterior lights are operational and to report any unusual activity to the HOA office or barangay hotline.</p><p class='mb-0'>For community safety inquiries, please contact the HOA Administration Office at (02) 8123 4567 or email admin@bagongnayon1hoa.org.</p>",
             ],
             [
                 'reference_code' => 'adv-2026-039',
@@ -75,7 +75,7 @@ class AdvisorySeeder extends Seeder
                 'affected_areas' => 'Narra Avenue (Between Blocks 4 and 9)',
                 'schedule_details' => 'September 20 – 24, 2026, 8:00 AM – 5:00 PM daily',
                 'summary' => 'One-lane traffic will be in effect on Narra Avenue during asphalt overlay and drainage desilting works. Please follow posted detours.',
-                'content' => "<p class='font-semibold text-slate-800 mb-2'>Road resurfacing and drainage clearing works will commence on Narra Avenue beginning September 20, 2026.</p><p class='mb-2'>One-lane alternating traffic will be implemented. Security guards and marshals will direct traffic at both ends of the construction zone.</p><p class='mb-2'>Street parking along Narra Avenue will be strictly prohibited for the duration of the project. Vehicles parked in the work zone will be towed to the designated holding area.</p><p class='mb-0'>Residents of Blocks 4 through 9 are advised to use the Acacia Street detour during peak morning and afternoon hours.</p>",
+                'content' => "<p class='font-semibold text-slate-800 mb-2'>Road resurfacing and drainage clearing works will commence on Narra Avenue beginning September 20, 2026.</p><p class='mb-2'>One-lane alternating traffic will be implemented. Barangay traffic marshals will direct traffic at both ends of the construction zone.</p><p class='mb-2'>Street parking along Narra Avenue will be strictly prohibited for the duration of the project. Vehicles parked in the work zone will be towed to the designated holding area.</p><p class='mb-0'>Residents of Blocks 4 through 9 are advised to use the Acacia Street detour during peak morning and afternoon hours.</p>",
             ],
             [
                 'reference_code' => 'adv-2026-037',
@@ -131,7 +131,7 @@ class AdvisorySeeder extends Seeder
                 'affected_areas' => 'Main Perimeter, Gate 1, Gate 2, and All Intersections',
                 'schedule_details' => 'Completed August 1, 2026 (Operational)',
                 'summary' => 'The high-definition CCTV security network covering 32 village intersections and all entry gates is now fully operational.',
-                'content' => "<p class='font-semibold text-slate-800 mb-2'>The Board is pleased to announce the completion of the Phase 2 Village Security Infrastructure Project.</p><p class='mb-2'>Thirty-two (32) new high-definition IP cameras equipped with night-vision and automatic license plate recognition (ALPR) have been installed.</p><p class='mb-2'>All cameras are monitored 24/7 from the central Security Operations Command Center at the Main Gate Guardhouse.</p><p class='mb-0'>Incident footage requests may be filed at the Security Office by authorized homeowners within 14 days of an occurrence.</p>",
+                'content' => "<p class='font-semibold text-slate-800 mb-2'>The Board is pleased to announce the completion of the Phase 2 Community CCTV Infrastructure Project.</p><p class='mb-2'>Thirty-two (32) new high-definition night-vision cameras have been installed along main community thoroughfares.</p><p class='mb-2'>All cameras are monitored from the HOA Administration Office in coordination with the Barangay Peace and Order desk.</p><p class='mb-0'>Incident footage requests may be filed at the HOA Administration Office by authorized homeowners within 14 days of an occurrence.</p>",
             ],
             [
                 'reference_code' => 'adv-2026-042',

@@ -97,16 +97,6 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the user is a Security Guard.
-     */
-    public function guard(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'role' => User::ROLE_GUARD,
-        ]);
-    }
-
-    /**
      * Indicate that the user is a Resident.
      */
     public function resident(): static

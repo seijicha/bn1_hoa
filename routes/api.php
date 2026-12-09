@@ -3,6 +3,9 @@
 use App\Http\Controllers\Api\AccountVerificationController;
 use App\Http\Controllers\Api\AdvisoryController;
 use App\Http\Controllers\Api\AuditLogController;
+use App\Http\Controllers\Api\FacilityController;
+use App\Http\Controllers\Api\FacilityReservationController;
+use App\Http\Controllers\Api\OfficialReceiptController;
 use App\Http\Controllers\Api\ResidentController;
 use App\Http\Controllers\Api\RoleController;
 use App\Http\Controllers\Api\UserController;
@@ -86,6 +89,41 @@ Route::middleware(['web', 'admin'])->group(function () {
             'show' => 'api.advisories.show',
             'update' => 'api.advisories.update',
             'destroy' => 'api.advisories.destroy',
+        ]);
+    });
+
+    // Facilities & Availability Management (RBAC: facilities.manage)
+    Route::middleware('permission:facilities.manage')->group(function () {
+        Route::patch('facilities/{facility}/availability', [FacilityController::class, 'updateAvailability'])->name('api.facilities.availability');
+        Route::patch('facilities/{facility}/toggle-reservation', [FacilityController::class, 'toggleReservation'])->name('api.facilities.toggle-reservation');
+        Route::apiResource('facilities', FacilityController::class)->names([
+            'index' => 'api.facilities.index',
+            'store' => 'api.facilities.store',
+            'show' => 'api.facilities.show',
+            'update' => 'api.facilities.update',
+            'destroy' => 'api.facilities.destroy',
+        ]);
+    });
+
+    // Facility Reservation Calendar & Bookings (RBAC: facilities.calendar)
+    Route::middleware('permission:facilities.calendar')->group(function () {
+        Route::patch('facility-reservations/{facilityReservation}/status', [FacilityReservationController::class, 'setStatus'])->name('api.facility-reservations.set-status');
+        Route::apiResource('facility-reservations', FacilityReservationController::class)->names([
+            'index' => 'api.facility-reservations.index',
+            'store' => 'api.facility-reservations.store',
+            'show' => 'api.facility-reservations.show',
+            'update' => 'api.facility-reservations.update',
+            'destroy' => 'api.facility-reservations.destroy',
+        ]);
+    });
+
+    // Official Receipts (OR) Management (RBAC: finance.receipts)
+    Route::middleware('permission:finance.receipts')->group(function () {
+        Route::post('official-receipts/{officialReceipt}/void', [OfficialReceiptController::class, 'void'])->name('api.official-receipts.void');
+        Route::apiResource('official-receipts', OfficialReceiptController::class)->only(['index', 'store', 'show'])->names([
+            'index' => 'api.official-receipts.index',
+            'store' => 'api.official-receipts.store',
+            'show' => 'api.official-receipts.show',
         ]);
     });
 

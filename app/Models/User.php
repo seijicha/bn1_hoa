@@ -21,8 +21,6 @@ class User extends Authenticatable
 
     public const ROLE_STAFF = 'staff';
 
-    public const ROLE_GUARD = 'guard';
-
     public const ROLE_RESIDENT = 'resident';
 
     /**
@@ -34,6 +32,8 @@ class User extends Authenticatable
         'name',
         'username',
         'email',
+        'google_id',
+        'google_avatar',
         'mobile_number',
         'house_no',
         'street_name',
@@ -121,14 +121,6 @@ class User extends Authenticatable
     }
 
     /**
-     * Determine if the user is a Security Guard at the gate/kiosk.
-     */
-    public function isGuard(): bool
-    {
-        return $this->role === self::ROLE_GUARD;
-    }
-
-    /**
      * Determine if the user is a Homeowner or Resident.
      */
     public function isResident(): bool
@@ -144,7 +136,6 @@ class User extends Authenticatable
         return match ($this->role) {
             self::ROLE_ADMIN => 'Administrator',
             self::ROLE_STAFF => 'HOA Staff',
-            self::ROLE_GUARD => 'Security Guard',
             default => 'Resident',
         };
     }
@@ -177,6 +168,36 @@ class User extends Authenticatable
     public function advisories(): HasMany
     {
         return $this->hasMany(Advisory::class, 'author_id');
+    }
+
+    /**
+     * Get all community facilities created by the user.
+     *
+     * @return HasMany<Facility, $this>
+     */
+    public function facilities(): HasMany
+    {
+        return $this->hasMany(Facility::class, 'created_by');
+    }
+
+    /**
+     * Get all facility reservations booked for this user.
+     *
+     * @return HasMany<FacilityReservation, $this>
+     */
+    public function facilityReservations(): HasMany
+    {
+        return $this->hasMany(FacilityReservation::class, 'user_id');
+    }
+
+    /**
+     * Get all official receipts issued for this user.
+     *
+     * @return HasMany<OfficialReceipt, $this>
+     */
+    public function officialReceipts(): HasMany
+    {
+        return $this->hasMany(OfficialReceipt::class, 'user_id');
     }
 
     /**

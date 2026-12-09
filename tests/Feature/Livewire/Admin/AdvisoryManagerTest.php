@@ -116,7 +116,7 @@ it('denies unauthenticated inactive and unauthorized advisory management', funct
         Livewire::actingAs(User::factory()->create(['role' => $role, 'is_active' => $active]));
     }
     Livewire::test(AdvisoryManager::class)->assertForbidden();
-})->with([[null, true], ['resident', true], ['guard', true], ['staff', true], ['admin', false]]);
+})->with([[null, true], ['resident', true], ['staff', true], ['admin', false]]);
 
 it('edits legacy advisory HTML as readable paragraphs without changing the record on open', function () {
     $notice = managedAdvisory(['content' => '<p>First &amp; second</p><p>Follow the instructions.</p>']);

@@ -26,9 +26,9 @@
         <div class="relative inline-flex items-center">
             <input type="checkbox" role="switch" id="{{ $inputId }}" name="{{ $name }}" value="{{ $value }}" @required($required) @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif @if ($hasError) data-invalid="true" aria-invalid="true" @endif {{ $checked ? 'checked' : '' }} {{ $disabled ? 'disabled' : '' }} {{ $attributes->except(['id', 'aria-describedby'])->merge(['class' => 'sr-only peer']) }} data-toggle-input />
             <div
-                class="w-11 h-6 bg-slate-300 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-checked:bg-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-60 transition duration-150 relative">
+                class="w-11 h-6 bg-slate-300/80 rounded-full peer-focus-visible:ring-2 peer-focus-visible:ring-primary peer-focus-visible:ring-offset-2 peer-checked:bg-primary peer-disabled:cursor-not-allowed peer-disabled:opacity-60 transition-colors duration-200 relative">
                 <span
-                    class="absolute top-0.5 left-0.5 bg-white w-5 h-5 rounded-full transition-transform duration-150 shadow-sm group-has-checked/toggle:translate-x-5 block"></span>
+                    class="absolute top-0.5 left-0.5 bg-white w-5 h-5 rounded-full transition-transform duration-200 ease-out shadow-xs ring-1 ring-black/5 group-has-checked/toggle:translate-x-5 block"></span>
             </div>
         </div>
         @if ($label || $slot->isNotEmpty())

@@ -34,7 +34,7 @@
             <address class="space-y-4 text-sm not-italic leading-relaxed text-white/90">
                 <div class="flex items-start gap-3">
                     <x-ui.icon name="map-pin" :size="18" class="mt-0.5 shrink-0" />
-                    <span>HOA Administration Building,<br>Sampaguita St. cor. Ilang-Ilang St.,<br>Bagong Nayon 1, Brgy. Mayamot,<br>Antipolo City, Rizal 1870</span>
+                    <span>BN1HOA OFFICE,<br>Cluster I, Bagong Nayon 1,<br>Antipolo, 1870 Rizal</span>
                 </div>
                 <div class="flex items-start gap-3">
                     <x-ui.icon name="phone" :size="18" class="mt-0.5 shrink-0" />
@@ -43,8 +43,8 @@
                         <a href="tel:09178452210" class="text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">0917 845 2210</a>
                     </div>
                 </div>
-                <a href="mailto:admin@bagongnayon1hoa.org" class="flex items-start gap-3 text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
-                    <x-ui.icon name="mail" :size="18" class="mt-0.5 shrink-0" /><span class="min-w-0 break-all">admin@bagongnayon1hoa.org</span>
+                <a href="mailto:bagongnayon1hoa@gmail.com" class="flex items-start gap-3 text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">
+                    <x-ui.icon name="mail" :size="18" class="mt-0.5 shrink-0" /><span class="min-w-0 break-all">bagongnayon1hoa@gmail.com</span>
                 </a>
             </address>
         </div>
@@ -53,14 +53,13 @@
             <dl class="m-0 space-y-4 text-sm leading-relaxed">
                 <div><dt class="font-medium">Monday &ndash; Friday</dt><dd class="m-0 text-white/90">8:00 AM &ndash; 5:00 PM</dd></div>
                 <div><dt class="font-medium">Saturday</dt><dd class="m-0 text-white/90">8:00 AM &ndash; 12:00 NN</dd></div>
-                <div><dt class="font-medium">Sunday &amp; Holidays</dt><dd class="m-0 text-white/90">Closed (Guardhouse open 24/7)</dd></div>
+                <div><dt class="font-medium">Sunday &amp; Holidays</dt><dd class="m-0 text-white/90">Closed</dd></div>
             </dl>
         </div>
     </div>
     <div class="border-t border-white/15">
         <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-xs leading-relaxed text-white/90 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
             <span>&copy; {{ now()->year }} Bagong Nayon 1 Homeowners Association, Inc. All rights reserved.</span>
-            <a href="tel:09197761188" class="text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-white">Emergency Hotline: <strong>0919 776 1188</strong> (BN1 Emergency Response Team)</a>
         </div>
     </div>
 </footer>

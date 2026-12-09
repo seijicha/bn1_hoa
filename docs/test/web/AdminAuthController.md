@@ -2,8 +2,8 @@
 
 **Target Under Test:** `app/Http/Controllers/Admin/AdminAuthController.php`  
 **Test File:** `tests/Feature/Web/Admin/AdminAuthControllerTest.php`  
-**Execution Timestamp:** 2026-10-01 20:17:39 (UTC+8)  
-**Environment:** PHP 8.2 | Laravel 12.0 | DB: SQLite (:memory:)  
+**Execution Timestamp:** 2026-10-28 16:51:50 (UTC+8)  
+**Environment:** PHP 8.5 | Laravel 12.0 | DB: SQLite (:memory:)  
 **Test Type:** Feature (Web / Controller / RBAC Authentication)
 
 ---
@@ -11,7 +11,7 @@
 ## Test Execution Command
 
 ```bash
-php artisan test --filter=AdminAuthControllerTest
+vendor/bin/pest tests/Feature/Web/Admin/AdminAuthControllerTest.php tests/Feature/Web/ResidentAuthControllerTest.php
 ```
 
 ---
@@ -20,23 +20,24 @@ php artisan test --filter=AdminAuthControllerTest
 
 | Metric | Result |
 |---|---|
-| **Total Tests** | 12 |
-| **Passed** | 12 |
+| **Total Tests** | 13 |
+| **Passed** | 13 |
 | **Failed** | 0 |
-| **Total Assertions** | 46 |
-| **Duration** | 0.99s |
+| **Total Assertions** | 56 |
+| **Duration** | 1.1s |
 | **Status** | ✅ PASS |
 
 ---
 
 ## Test Case Breakdown & Assertions
 
-### 1. Dedicated Admin Login View Rendering (`showLoginForm`)
-- **Goal:** Verify the dedicated executive administrative login screen renders with 200 OK and custom executive branding distinct from the resident portal.
+### 1. Dedicated Admin Login View Rendering Without Shell (`showLoginForm`)
+- **Goal:** Verify the dedicated administrative login screen renders with 200 OK without shell components (no guest navbar top bar, no footer, no admin sidebar or topbar).
 - **Assertions:**
   - [x] Assert HTTP 200 OK
-  - [x] Assert View is `admin.auth.login`
-  - [x] Assert sees `Admin Portal`, `Username or Email`, `Password`, `Remember me`, `Sign In`
+  - [x] Assert View is `features.auth.login.index`
+  - [x] Assert sees `Welcome!`, `Username or Official Email`, `Password`, `Remember me`, `Sign In`
+  - [x] Assert does not see `data-public-navbar`, `data-public-footer`, `data-admin-topbar`, `data-admin-sidebar`, `aria-label="Main Navigation"`
 - **Result:** Pass ✅
 
 

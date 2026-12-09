@@ -1,7 +1,7 @@
 export function registerLayoutComponents(Alpine) {
     Alpine.data('layoutShell', () => ({
         sidebarOpen: false,
-        desktop: false,
+        desktop: typeof window !== 'undefined' && Boolean(window.matchMedia?.('(min-width: 64rem)')?.matches),
         trigger: null,
         media: null,
         onBreakpoint: null,
@@ -32,19 +32,30 @@ export function registerLayoutComponents(Alpine) {
 
     Alpine.data('publicNav', () => ({
         open: false,
+        scrolled: false,
         media: null,
         onBreakpoint: null,
+        onScroll: null,
         init() {
             this.media = window.matchMedia('(min-width: 64rem)');
             this.onBreakpoint = event => { if (event.matches) this.close(); };
             this.media.addEventListener('change', this.onBreakpoint);
+            this.onScroll = () => { this.scrolled = (window.scrollY || 0) > 8; };
+            this.onScroll();
+            window.addEventListener?.('scroll', this.onScroll, { passive: true });
         },
         close(returnFocus = false) {
             const wasOpen = this.open;
             this.open = false;
             if (wasOpen && returnFocus) this.$refs.toggle.focus();
         },
-        destroy() { this.media?.removeEventListener('change', this.onBreakpoint); },
+        destroy() {
+            this.media?.removeEventListener('change', this.onBreakpoint);
+            if (this.onScroll) {
+                window.removeEventListener?.('scroll', this.onScroll);
+                this.onScroll = null;
+            }
+        },
     }));
 
     Alpine.data('layoutClock', () => ({

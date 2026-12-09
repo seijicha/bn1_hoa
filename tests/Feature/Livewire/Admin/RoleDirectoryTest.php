@@ -56,7 +56,7 @@ it('saves individual and module permissions without dropping unrelated assignmen
     $role = Role::create(['name' => 'staff', 'display_name' => 'HOA Staff']);
     $first = Permission::create(['name' => 'residents.directory', 'display_name' => 'Directory', 'module' => 'Residents']);
     $second = Permission::create(['name' => 'residents.verifications', 'display_name' => 'Verifications', 'module' => 'Residents']);
-    $other = Permission::create(['name' => 'finance.ledger', 'display_name' => 'Ledger', 'module' => 'Finance']);
+    $other = Permission::create(['name' => 'finance.receipts', 'display_name' => 'Receipts', 'module' => 'Finance']);
     $role->permissions()->attach($other);
     $component = Livewire::actingAs($admin)->withQueryParams(['active_role' => 'staff'])->test(RoleDirectory::class)
         ->call('togglePermission', $first->id, true)->assertHasNoErrors()->assertSee('Permissions saved.');
@@ -113,3 +113,18 @@ it('denies role access to unauthenticated inactive and unprivileged actors', fun
     }
     Livewire::test(RoleDirectory::class)->assertForbidden();
 })->with([[null, true], ['resident', true], ['staff', true], ['admin', false]]);
+
+it('excludes the resident role from the roles and permissions matrix', function () {
+    $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+    Role::create(['name' => 'admin', 'display_name' => 'Administrator']);
+    Role::create(['name' => 'staff', 'display_name' => 'HOA Staff']);
+    Role::create(['name' => 'resident', 'display_name' => 'Resident / Homeowner']);
+
+    Livewire::actingAs($admin)->test(RoleDirectory::class)
+        ->assertSee('Administrator')
+        ->assertSee('HOA Staff')
+        ->assertDontSee('Resident / Homeowner')
+        ->assertViewHas('roles', fn ($roles) => $roles->pluck('name')->doesntContain('resident'))
+        ->call('selectRole', 'resident')
+        ->assertNotFound();
+});

@@ -20,6 +20,20 @@ it('streams only the recorded private proof with safe response headers', functio
         ->assertHeader('Cache-Control', 'no-store, private')->assertStreamedContent('%PDF-1.7 resident proof');
 });
 
+it('streams proofs from the configured s3 disk when filesystems default is s3', function () {
+    config()->set('filesystems.default', 's3');
+    Storage::fake('s3');
+    Storage::disk('s3')->put('proofs_of_residency/r2-proof.pdf', '%PDF-1.7 r2 resident proof');
+    $admin = User::factory()->create(['role' => 'admin', 'is_active' => true]);
+    $resident = User::factory()->create(['role' => 'resident']);
+    $ticket = AccountVerification::create(['user_id' => $resident->id, 'status' => 'pending', 'document_path' => 'proofs_of_residency/r2-proof.pdf', 'submitted_at' => now()]);
+
+    $this->actingAs($admin)->get(route('admin.verifications.document', $ticket))
+        ->assertOk()->assertHeader('Content-Type', 'application/pdf')
+        ->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeader('Content-Security-Policy', 'sandbox')
+        ->assertHeader('Cache-Control', 'no-store, private')->assertStreamedContent('%PDF-1.7 r2 resident proof');
+});
+
 it('allows an active staff reviewer with the verification permission to view proofs', function () {
     Storage::fake('local');
     Storage::disk('local')->put('proofs_of_residency/photo.png', 'image bytes');

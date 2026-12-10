@@ -23,7 +23,7 @@ class VerificationDocumentController extends Controller
         $extension = strtolower(pathinfo($path, PATHINFO_EXTENSION));
         $contentTypes = ['pdf' => 'application/pdf', 'png' => 'image/png', 'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg'];
 
-        return Storage::disk('local')->response($path, 'residency-proof-'.$verification->id.'.'.$extension, [
+        return Storage::disk($service->proofDocumentDisk())->response($path, 'residency-proof-'.$verification->id.'.'.$extension, [
             'Cache-Control' => 'private, no-store', 'X-Content-Type-Options' => 'nosniff',
             'Content-Type' => $contentTypes[$extension], 'Content-Security-Policy' => 'sandbox',
         ]);

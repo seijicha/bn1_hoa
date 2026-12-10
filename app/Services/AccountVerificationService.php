@@ -264,16 +264,32 @@ class AccountVerificationService
         return self::STREETS;
     }
 
+    public function proofDocumentDisk(): string
+    {
+        return (string) config('filesystems.default', 'local');
+    }
+
     public function proofDocumentPath(AccountVerification $verification): ?string
     {
         $path = $verification->document_path;
         if (! is_string($path) || ! str_starts_with($path, 'proofs_of_residency/') || str_contains($path, "\0") || str_contains($path, '..') || str_contains($path, '\\') || ! in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'pdf'], true)) {
             return null;
         }
-        $disk = Storage::disk('local');
-        $root = realpath($disk->path(''));
-        $file = realpath($disk->path($path));
-        if (! $root || ! $file || ! is_file($file) || ! str_starts_with(str_replace('\\', '/', $file), rtrim(str_replace('\\', '/', $root), '/').'/')) {
+
+        $diskName = $this->proofDocumentDisk();
+        $disk = Storage::disk($diskName);
+
+        if (config("filesystems.disks.{$diskName}.driver") === 'local') {
+            $root = realpath($disk->path(''));
+            $file = realpath($disk->path($path));
+            if (! $root || ! $file || ! is_file($file) || ! str_starts_with(str_replace('\\', '/', $file), rtrim(str_replace('\\', '/', $root), '/').'/')) {
+                return null;
+            }
+
+            return $path;
+        }
+
+        if (! $disk->exists($path)) {
             return null;
         }
 

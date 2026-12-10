@@ -72,7 +72,10 @@ class AuthenticationService
 
         $proofPath = null;
         if ($request->hasFile('proof_of_residency')) {
-            $proofPath = $request->file('proof_of_residency')->store('proofs_of_residency', 'local');
+            $proofPath = $request->file('proof_of_residency')->store(
+                'proofs_of_residency',
+                (string) config('filesystems.default', 'local'),
+            );
         }
 
         $user = User::create([

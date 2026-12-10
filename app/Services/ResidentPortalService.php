@@ -580,7 +580,10 @@ class ResidentPortalService
         }
 
         return DB::transaction(function () use ($resident, $documentType, $document): AccountVerification {
-            $path = $document->store('proofs_of_residency', 'local');
+            $path = $document->store(
+                'proofs_of_residency',
+                (string) config('filesystems.default', 'local'),
+            );
 
             $resident->update([
                 'proof_of_residency_path' => $path,

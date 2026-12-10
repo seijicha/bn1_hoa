@@ -266,8 +266,10 @@ export function registerUiComponents(Alpine) {
         required: Boolean(config.required),
         value: '',
         disabled: false,
+        viewMode: 'days',
         viewYear: new Date().getFullYear(),
         viewMonth: new Date().getMonth(),
+        yearPageStart: Math.floor(new Date().getFullYear() / 12) * 12,
         timeHour12: 9,
         timeMinute: 0,
         timePeriod: 'AM',
@@ -333,7 +335,38 @@ export function registerUiComponents(Alpine) {
             return this.value ? this.value.slice(0, 10) : '';
         },
         get monthLabel() {
-            return `${MONTH_NAMES[this.viewMonth]} ${this.viewYear}`;
+            return MONTH_NAMES[this.viewMonth];
+        },
+        get yearRangeLabel() {
+            return `${this.yearPageStart} – ${this.yearPageStart + 11}`;
+        },
+        get monthOptions() {
+            const minYm = this.min ? this.min.slice(0, 7) : '';
+            const maxYm = this.max ? this.max.slice(0, 7) : '';
+            return SHORT_MONTHS.map((label, index) => {
+                const ym = `${this.viewYear}-${pad2(index + 1)}`;
+                const disabled = (minYm && ym < minYm) || (maxYm && ym > maxYm);
+                return {
+                    index,
+                    label,
+                    isSelected: index === this.viewMonth,
+                    disabled: Boolean(disabled),
+                };
+            });
+        },
+        get yearOptions() {
+            const minYear = this.min ? parseInt(this.min.slice(0, 4), 10) : null;
+            const maxYear = this.max ? parseInt(this.max.slice(0, 4), 10) : null;
+            const years = [];
+            for (let y = this.yearPageStart; y < this.yearPageStart + 12; y++) {
+                const disabled = (minYear !== null && y < minYear) || (maxYear !== null && y > maxYear);
+                years.push({
+                    year: y,
+                    isSelected: y === this.viewYear,
+                    disabled,
+                });
+            }
+            return years;
         },
         get displayValue() {
             const datePart = this.selectedDate;
@@ -371,7 +404,41 @@ export function registerUiComponents(Alpine) {
         },
         close(focus = false) {
             this.open = false;
+            this.viewMode = 'days';
             if (focus) this.$refs.trigger?.focus();
+        },
+        toggleMonths() {
+            this.viewMode = this.viewMode === 'months' ? 'days' : 'months';
+        },
+        toggleYears() {
+            this.yearPageStart = Math.floor(this.viewYear / 12) * 12;
+            this.viewMode = this.viewMode === 'years' ? 'days' : 'years';
+        },
+        selectMonth(monthIndex) {
+            this.viewMonth = monthIndex;
+            this.viewMode = 'days';
+        },
+        selectYear(year) {
+            this.viewYear = year;
+            this.viewMode = 'days';
+        },
+        stepPrev() {
+            if (this.viewMode === 'years') {
+                this.yearPageStart -= 12;
+            } else if (this.viewMode === 'months') {
+                this.viewYear -= 1;
+            } else {
+                this.prevMonth();
+            }
+        },
+        stepNext() {
+            if (this.viewMode === 'years') {
+                this.yearPageStart += 12;
+            } else if (this.viewMode === 'months') {
+                this.viewYear += 1;
+            } else {
+                this.nextMonth();
+            }
         },
         prevMonth() {
             if (this.viewMonth === 0) {

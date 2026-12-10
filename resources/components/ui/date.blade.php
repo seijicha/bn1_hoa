@@ -116,55 +116,126 @@
             role="dialog"
             aria-label="Choose date"
         >
-            <!-- Month Header -->
-            <div class="flex items-center justify-between mb-3">
+            <!-- Month & Clickable Year Header -->
+            <div class="flex items-center justify-between gap-1 mb-3">
                 <button
                     type="button"
-                    x-on:click="prevMonth()"
-                    aria-label="Previous month"
-                    class="size-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                    x-on:click="stepPrev()"
+                    aria-label="Previous"
+                    class="size-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
                 >
                     <x-ui.icon name="chevron-left" :size="15" />
                 </button>
-                <span class="text-sm font-bold text-slate-900" x-text="monthLabel"></span>
+
+                <div class="flex items-center justify-center gap-1 min-w-0">
+                    <template x-if="viewMode !== 'years'">
+                        <div class="flex items-center gap-1">
+                            <button
+                                type="button"
+                                x-on:click="toggleMonths()"
+                                x-bind:class="viewMode === 'months' ? 'bg-primary-light text-primary' : 'text-slate-900 hover:bg-slate-100'"
+                                class="rounded-lg px-2 py-1 text-sm font-bold cursor-pointer transition-colors"
+                                x-text="monthLabel"
+                                title="Choose month"
+                            ></button>
+                            <button
+                                type="button"
+                                x-on:click="toggleYears()"
+                                class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-sm font-bold text-slate-900 hover:bg-slate-100 cursor-pointer transition-colors"
+                                title="Choose year"
+                            >
+                                <span x-text="viewYear"></span>
+                                <x-ui.icon name="chevron-down" :size="13" class="text-slate-400" />
+                            </button>
+                        </div>
+                    </template>
+                    <template x-if="viewMode === 'years'">
+                        <button
+                            type="button"
+                            x-on:click="toggleYears()"
+                            class="rounded-lg bg-primary-light px-2.5 py-1 text-sm font-bold text-primary cursor-pointer transition-colors"
+                            x-text="yearRangeLabel"
+                        ></button>
+                    </template>
+                </div>
+
                 <button
                     type="button"
-                    x-on:click="nextMonth()"
-                    aria-label="Next month"
-                    class="size-8 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
+                    x-on:click="stepNext()"
+                    aria-label="Next"
+                    class="size-8 shrink-0 inline-flex items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer transition-colors"
                 >
                     <x-ui.icon name="chevron-right" :size="15" />
                 </button>
             </div>
 
-            <!-- Weekday Labels -->
-            <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400 mb-1.5">
-                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+            <!-- Days View -->
+            <div x-show="viewMode === 'days'">
+                <!-- Weekday Labels -->
+                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400 mb-1.5">
+                    <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                </div>
+
+                <!-- Calendar Day Grid -->
+                <div class="grid grid-cols-7 gap-1">
+                    <template x-for="(cell, idx) in calendarCells" :key="cell ? cell.iso : `empty-${idx}`">
+                        <div>
+                            <template x-if="!cell">
+                                <span class="block h-8"></span>
+                            </template>
+                            <template x-if="cell">
+                                <button
+                                    type="button"
+                                    x-on:click="selectDay(cell)"
+                                    x-bind:disabled="cell.disabled"
+                                    x-bind:class="{
+                                        'bg-primary text-white shadow-xs cursor-pointer': cell.isSelected && !cell.disabled,
+                                        'bg-slate-100 text-slate-300 line-through cursor-not-allowed': cell.disabled,
+                                        'text-slate-800 hover:bg-primary-light hover:text-primary cursor-pointer': !cell.isSelected && !cell.disabled,
+                                        'ring-1 ring-primary/40': cell.isToday && !cell.isSelected && !cell.disabled
+                                    }"
+                                    class="h-8 w-full rounded-lg text-xs font-semibold flex items-center justify-center transition-colors"
+                                    x-text="cell.day"
+                                ></button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
             </div>
 
-            <!-- Calendar Day Grid -->
-            <div class="grid grid-cols-7 gap-1">
-                <template x-for="(cell, idx) in calendarCells" :key="cell ? cell.iso : `empty-${idx}`">
-                    <div>
-                        <template x-if="!cell">
-                            <span class="block h-8"></span>
-                        </template>
-                        <template x-if="cell">
-                            <button
-                                type="button"
-                                x-on:click="selectDay(cell)"
-                                x-bind:disabled="cell.disabled"
-                                x-bind:class="{
-                                    'bg-primary text-white shadow-xs cursor-pointer': cell.isSelected && !cell.disabled,
-                                    'bg-slate-100 text-slate-300 line-through cursor-not-allowed': cell.disabled,
-                                    'text-slate-800 hover:bg-primary-light hover:text-primary cursor-pointer': !cell.isSelected && !cell.disabled,
-                                    'ring-1 ring-primary/40': cell.isToday && !cell.isSelected && !cell.disabled
-                                }"
-                                class="h-8 w-full rounded-lg text-xs font-semibold flex items-center justify-center transition-colors"
-                                x-text="cell.day"
-                            ></button>
-                        </template>
-                    </div>
+            <!-- Months Picker Grid -->
+            <div x-show="viewMode === 'months'" class="grid grid-cols-3 gap-1.5 py-1">
+                <template x-for="m in monthOptions" :key="m.index">
+                    <button
+                        type="button"
+                        x-on:click="selectMonth(m.index)"
+                        x-bind:disabled="m.disabled"
+                        x-bind:class="{
+                            'bg-primary text-white shadow-xs cursor-pointer': m.isSelected && !m.disabled,
+                            'bg-slate-100 text-slate-300 cursor-not-allowed': m.disabled,
+                            'text-slate-800 hover:bg-primary-light hover:text-primary cursor-pointer': !m.isSelected && !m.disabled
+                        }"
+                        class="h-9 rounded-lg text-xs font-semibold transition-colors"
+                        x-text="m.label"
+                    ></button>
+                </template>
+            </div>
+
+            <!-- Years Picker Grid -->
+            <div x-show="viewMode === 'years'" class="grid grid-cols-3 gap-1.5 py-1">
+                <template x-for="y in yearOptions" :key="y.year">
+                    <button
+                        type="button"
+                        x-on:click="selectYear(y.year)"
+                        x-bind:disabled="y.disabled"
+                        x-bind:class="{
+                            'bg-primary text-white shadow-xs cursor-pointer': y.isSelected && !y.disabled,
+                            'bg-slate-100 text-slate-300 cursor-not-allowed': y.disabled,
+                            'text-slate-800 hover:bg-primary-light hover:text-primary cursor-pointer': !y.isSelected && !y.disabled
+                        }"
+                        class="h-9 rounded-lg text-xs font-semibold tabular-nums transition-colors"
+                        x-text="y.year"
+                    ></button>
                 </template>
             </div>
 

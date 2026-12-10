@@ -604,14 +604,15 @@
                         </div>
 
                         <!-- Embedded Interactive Map Viewport -->
-                        <div class="relative w-full h-80 sm:h-96 lg:min-h-96 flex-1 bg-slate-100 overflow-hidden">
+                        <div class="relative w-full h-80 sm:h-96 lg:h-auto lg:min-h-96 lg:flex-1 bg-slate-100 overflow-hidden">
                             <iframe
                                 src="https://maps.google.com/maps?q=BN1HOA+OFFICE%2C+Antipolo%2C+Rizal&t=m&z=18&ie=UTF8&iwloc=&output=embed"
                                 x-bind:src="embedUrl"
                                 x-on:load="onFrameLoad()"
+                                width="100%"
+                                height="100%"
                                 title="Interactive map of Bagong Nayon 1, Antipolo, Rizal"
-                                class="absolute inset-x-0 -top-[185px] w-full h-[calc(100%+370px)] border-0 block"
-                                loading="lazy"
+                                class="absolute inset-0 w-full h-full lg:inset-x-0 lg:bottom-auto lg:-top-[185px] lg:h-[calc(100%+370px)] border-0 block"
                                 allowfullscreen
                                 referrerpolicy="no-referrer-when-downgrade"></iframe>
 

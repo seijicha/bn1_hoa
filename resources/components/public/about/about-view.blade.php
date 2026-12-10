@@ -159,7 +159,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 lg:mt-0">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <!-- Left Sticky Visual Chronicle Stage -->
-                <div class="lg:col-span-6 lg:sticky lg:top-24 lg:self-start" data-chronicle-stage>
+                <div class="hidden lg:block lg:col-span-6 lg:sticky lg:top-24 lg:self-start" data-chronicle-stage>
                     <x-ui.card variant="elevated" overflow="hidden" bodyClass="p-0"
                         class="w-full lg:max-w-lg lg:mx-auto rounded-2xl border-slate-200/80">
                         <!-- Framed Photographic Stage -->
@@ -310,6 +310,14 @@
                                         </div>
                                     </div>
 
+                                    <!-- Mobile Timeline Image -->
+                                    <div class="lg:hidden relative aspect-16/10 overflow-hidden rounded-xl bg-primary-hover border border-slate-200/80">
+                                        <img src="{{ asset($milestone['image']) }}" alt="{{ $milestone['imageAlt'] }}"
+                                            class="h-full w-full object-cover {{ $milestone['imagePosition'] }}"
+                                            loading="{{ $index === 0 ? 'eager' : 'lazy' }}">
+                                        <div class="absolute inset-0 bg-accent/15 mix-blend-multiply pointer-events-none" aria-hidden="true"></div>
+                                    </div>
+
                                     <p class="text-sm sm:text-base leading-relaxed text-slate-600 m-0 max-w-prose">
                                         {{ $milestone['description'] }}
                                     </p>
@@ -358,7 +366,7 @@
                     class="border-t-2 border-white/80 my-0 w-full origin-left transition-transform duration-700 ease-out motion-reduce:transition-none motion-reduce:transform-none" />
 
                 <div class="flex flex-col sm:flex-row items-center py-8 sm:py-10 md:py-12 gap-6 sm:gap-10 md:gap-14">
-                    <div class="flex items-center justify-center shrink-0">
+                    <div class="flex items-center justify-center shrink-0 self-start sm:self-center">
                         <x-ui.icon name="asterisk" :size="80" :strokeWidth="2.5" x-bind:class="{
                                 'rotate-45 text-accent': activeCharter === 'vision',
                                 'rotate-0 text-white/80': activeCharter !== 'vision'
@@ -407,7 +415,7 @@
                             coming home to.
                         </p>
                     </div>
-                    <div class="flex items-center justify-center shrink-0">
+                    <div class="flex items-center justify-center shrink-0 self-end sm:self-center">
                         <x-ui.icon name="asterisk" :size="80" :strokeWidth="2.5" x-bind:class="{
                                 'rotate-45 text-accent': activeCharter === 'mission',
                                 'rotate-0 text-white/80': activeCharter !== 'mission'

@@ -19,13 +19,15 @@
 ])
 
 @php
-    $resolvedAction = $action ?? url()->current();
-    $cleanResetUrl = $resetUrl ?? (request()->has('per_page') ? request()->fullUrlWithQuery([$searchName => null, 'role' => null, 'status' => null, 'type' => null, 'category' => null, 'module' => null, 'action' => null, 'date_from' => null, 'date_to' => null, 'page' => 1]) : $resolvedAction);
+    $isLivewireRequest = request()->hasHeader('X-Livewire') || str_contains(url()->current(), '/livewire');
+    $resolvedAction = $action ?? ($isLivewireRequest ? url()->previous() : url()->current());
+    $cleanResetUrl = $resetUrl ?? (! $isLivewireRequest && request()->has('per_page') ? request()->fullUrlWithQuery([$searchName => null, 'role' => null, 'status' => null, 'type' => null, 'category' => null, 'module' => null, 'action' => null, 'date_from' => null, 'date_to' => null, 'page' => 1]) : $resolvedAction);
     $modelAttributes = $attributes->whereStartsWith('wire:model');
     $formAttributes = $attributes->whereStartsWith('wire:submit');
+    $isLivewireForm = count($modelAttributes->getAttributes()) > 0 || count($formAttributes->getAttributes()) > 0 || $resetAction !== null;
     $resolvedSearchValue = $searchValue ?? (count($modelAttributes->getAttributes()) ? null : request($searchName));
     $hasCategories = !empty($categories);
-    $nativeSubmit = $autoSubmit && !$hasCategories && !count($modelAttributes->getAttributes()) && !count($formAttributes->getAttributes());
+    $nativeSubmit = $autoSubmit && !$hasCategories && !$isLivewireForm;
     $filterGridClasses = match ($filterColumns) {
         2 => 'order-3 grid min-w-0 grid-cols-1 gap-3 sm:col-span-4 sm:grid-cols-2',
         3 => 'order-3 grid min-w-0 grid-cols-1 gap-3 sm:col-span-4 sm:grid-cols-2 xl:grid-cols-3',
@@ -38,7 +40,7 @@
     <form @if ($formId) id="{{ $formId }}" @endif method="{{ strtoupper($method) === 'POST' ? 'POST' : 'GET' }}" action="{{ $resolvedAction }}"
         class="m-0 {{ $hasCategories ? 'flex flex-col gap-4' : ($stacked ? 'grid grid-cols-1 gap-4 sm:grid-cols-4' : 'flex flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-center') }}"
         {{ $formAttributes }} data-search-filter-form @if ($nativeSubmit) x-data="searchFilterForm" x-on:change="submit()" x-on:input.debounce.350ms="search($event)" @endif
-        @if ($hasCategories && $action === null && !count($formAttributes->getAttributes())) x-data x-on:submit.prevent @endif>
+        @if ((($hasCategories && $action === null) || $isLivewireForm) && !count($formAttributes->getAttributes())) x-data x-on:submit.prevent @endif>
         @if (strtoupper($method) === 'POST')
             @csrf
         @endif

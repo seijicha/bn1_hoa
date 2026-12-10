@@ -12,6 +12,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use InvalidArgumentException;
+use Throwable;
 
 class OfficialReceiptService
 {
@@ -141,13 +142,19 @@ class OfficialReceiptService
             ->value('or_number');
 
         if (! $latest) {
-            return "{$prefix}1001";
+            $nextNumber = 1001;
+        } else {
+            $numericPart = (int) substr($latest, strlen($prefix));
+            $nextNumber = $numericPart + 1;
         }
 
-        $numericPart = (int) substr($latest, strlen($prefix));
-        $nextNumber = $numericPart + 1;
+        $candidate = sprintf('%s%04d', $prefix, $nextNumber);
+        while (OfficialReceipt::where('or_number', $candidate)->exists()) {
+            $nextNumber++;
+            $candidate = sprintf('%s%04d', $prefix, $nextNumber);
+        }
 
-        return sprintf('%s%04d', $prefix, $nextNumber);
+        return $candidate;
     }
 
     /**
@@ -157,8 +164,8 @@ class OfficialReceiptService
      */
     public function create(array $data, int $issuedById): OfficialReceipt
     {
-        return DB::transaction(function () use ($data, $issuedById) {
-            $orNumber = ! empty($data['or_number']) ? trim($data['or_number']) : $this->generateNextOrNumber();
+        $receipt = DB::transaction(function () use ($data, $issuedById): OfficialReceipt {
+            $orNumber = ! empty($data['or_number']) ? trim((string) $data['or_number']) : $this->generateNextOrNumber();
 
             // Auto-fill address from selected resident user if missing
             $userId = ! empty($data['user_id']) ? (int) $data['user_id'] : null;
@@ -175,12 +182,12 @@ class OfficialReceiptService
 
             $receipt = OfficialReceipt::create([
                 'or_number' => $orNumber,
-                'payor_name' => trim($data['payor_name']),
+                'payor_name' => trim((string) $data['payor_name']),
                 'user_id' => $userId,
                 'house_no' => $houseNo,
                 'street_name' => $streetName,
                 'category' => $data['category'],
-                'facility_reservation_id' => $data['facility_reservation_id'] ?? null,
+                'facility_reservation_id' => ! empty($data['facility_reservation_id']) ? (int) $data['facility_reservation_id'] : null,
                 'amount' => $data['amount'],
                 'payment_method' => $data['payment_method'],
                 'reference_number' => $data['reference_number'] ?? null,
@@ -221,16 +228,22 @@ class OfficialReceiptService
                 ]
             );
 
-            $recipient = $receipt->user ?? $receipt->facilityReservation?->resident;
-            if ($recipient && ! empty($recipient->email)) {
+            return $receipt->load(['user', 'issuedBy', 'facilityReservation.facility', 'facilityReservation.resident']);
+        });
+
+        $recipient = $receipt->user ?? $receipt->facilityReservation?->resident;
+        if ($recipient && is_string($recipient->email) && filter_var($recipient->email, FILTER_VALIDATE_EMAIL)) {
+            try {
                 Mail::to($recipient->email)->queue(new FacilityBookingReceiptMail(
                     reservation: $receipt->facilityReservation,
                     receipt: $receipt,
                 ));
+            } catch (Throwable $exception) {
+                report($exception);
             }
+        }
 
-            return $receipt->load(['user', 'issuedBy', 'facilityReservation.facility']);
-        });
+        return $receipt;
     }
 
     /**

@@ -96,11 +96,12 @@ class OfficialReceiptManager extends AdministrationComponent
         $reservation = collect($data['reservations'])->firstWhere('id', (int) $reservationId);
 
         if ($reservation) {
+            $this->form->fields['user_id'] = $reservation->user_id ? (string) $reservation->user_id : '';
             $this->form->fields['category'] = OfficialReceipt::CATEGORY_FACILITY_RENTAL;
             $this->form->fields['amount'] = (string) $reservation->total_amount;
             $this->form->fields['payor_name'] = $reservation->booked_by_name;
-            $this->form->fields['house_no'] = $reservation->house_no;
-            $this->form->fields['street_name'] = $reservation->street_name;
+            $this->form->fields['house_no'] = $reservation->house_no ?? '';
+            $this->form->fields['street_name'] = $reservation->street_name ?? '';
             $this->form->fields['notes'] = "Payment for reservation '{$reservation->event_title}' [{$reservation->reference_code}] at {$reservation->facility?->name}.";
         }
     }

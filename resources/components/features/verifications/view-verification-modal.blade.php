@@ -118,7 +118,6 @@
     </div>
     @endif
     <x-slot:footer>
-        <x-ui.button variant="subtle" data-modal-close>Close</x-ui.button>
         @if ($verification && $verification->user?->isResident())
             @if (!$verification->isRejected())<x-ui.button variant="white"
             wire:click="confirmReview({{ $verification->id }}, 'reject')">Reject</x-ui.button>@endif

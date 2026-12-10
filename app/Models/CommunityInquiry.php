@@ -6,6 +6,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class CommunityInquiry extends Model
 {
@@ -62,6 +64,65 @@ class CommunityInquiry extends Model
     public function repliedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'replied_by');
+    }
+
+    /**
+     * Chronological follow-up replies exchanged between HOA admins and the resident.
+     *
+     * @return HasMany<CommunityInquiryReply, $this>
+     */
+    public function replies(): HasMany
+    {
+        return $this->hasMany(CommunityInquiryReply::class, 'community_inquiry_id')
+            ->orderBy('created_at')
+            ->orderBy('id');
+    }
+
+    /**
+     * Determine whether the HOA office has replied to this inquiry at least once.
+     */
+    public function hasAdminReply(): bool
+    {
+        if (is_string($this->admin_reply) && trim($this->admin_reply) !== '') {
+            return true;
+        }
+
+        if ($this->relationLoaded('replies')) {
+            return $this->replies->contains(fn (CommunityInquiryReply $reply): bool => $reply->isFromAdmin());
+        }
+
+        return $this->replies()->where('sender_type', CommunityInquiryReply::SENDER_ADMIN)->exists();
+    }
+
+    /**
+     * Return all chronological replies, falling back to the legacy admin_reply column when no reply rows exist.
+     *
+     * @return Collection<int, CommunityInquiryReply>
+     */
+    public function getConversationRepliesAttribute(): Collection
+    {
+        $replies = $this->relationLoaded('replies')
+            ? $this->replies
+            : $this->replies()->with('user')->get();
+
+        if ($replies->isNotEmpty()) {
+            return $replies;
+        }
+
+        if (is_string($this->admin_reply) && trim($this->admin_reply) !== '') {
+            $legacy = new CommunityInquiryReply([
+                'community_inquiry_id' => $this->id,
+                'user_id' => $this->replied_by,
+                'sender_type' => CommunityInquiryReply::SENDER_ADMIN,
+                'sender_name' => $this->repliedBy?->name ?? 'BN1 HOA Administration',
+                'message' => $this->admin_reply,
+            ]);
+            $legacy->created_at = $this->replied_at ?? $this->updated_at;
+
+            return collect([$legacy]);
+        }
+
+        return collect();
     }
 
     public static function generateReferenceCode(): string

@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
@@ -30,6 +32,31 @@ class AppServiceProvider extends ServiceProvider
 
         Blade::anonymousComponentPath(resource_path('components'));
         View::addLocation(resource_path('components'));
+
+        ResetPassword::toMailUsing(function (object $notifiable, string $token): MailMessage {
+            $email = method_exists($notifiable, 'getEmailForPasswordReset')
+                ? $notifiable->getEmailForPasswordReset()
+                : ($notifiable->email ?? '');
+
+            $resetUrl = url(route('password.reset', [
+                'token' => $token,
+                'email' => $email,
+            ], false));
+
+            $broker = config('auth.defaults.passwords', 'users');
+            $expireMinutes = (int) config("auth.passwords.{$broker}.expire", 60);
+            $recipientName = is_string($notifiable->name ?? null) && trim($notifiable->name) !== ''
+                ? $notifiable->name
+                : 'Homeowner';
+
+            return (new MailMessage)
+                ->subject('Reset Password — Barangay Bagong Nayon 1 HOA')
+                ->view('emails.password-reset', [
+                    'recipientName' => $recipientName,
+                    'resetUrl' => $resetUrl,
+                    'expireMinutes' => $expireMinutes,
+                ]);
+        });
 
         Gate::before(function (User $user, string $ability) {
             if ($user->role === User::ROLE_ADMIN) {

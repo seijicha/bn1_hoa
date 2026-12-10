@@ -201,23 +201,50 @@
                     <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ $selectedInquiry->message }}</div>
                 </div>
 
-                <!-- Official HOA Reply -->
-                <div class="flex flex-col gap-1.5">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">HOA Office Reply</span>
-                    @if ($selectedInquiry->admin_reply)
-                        <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
-                            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-2.5 mb-3">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
-                                    <x-ui.icon name="corner-up-left" :size="14" class="text-emerald-600" />
-                                    {{ $selectedInquiry->repliedBy?->name ?? 'BN1 HOA Administration' }}
-                                </span>
-                                @if ($selectedInquiry->replied_at)
-                                    <span class="text-xs text-emerald-700">
-                                        {{ $selectedInquiry->replied_at->timezone('Asia/Manila')->format('M d, Y h:i A') }}
-                                    </span>
+                <!-- Conversation Thread -->
+                @php
+                    $threadReplies = $selectedInquiry->conversation_replies;
+                @endphp
+                <div class="flex flex-col gap-2.5">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                        {{ $threadReplies->count() > 1 ? 'Conversation History' : 'HOA Office Reply' }}
+                    </span>
+
+                    @if ($threadReplies->isNotEmpty())
+                        <div class="flex flex-col gap-3">
+                            @foreach ($threadReplies as $reply)
+                                @if ($reply->isFromAdmin())
+                                    <div wire:key="portal-reply-{{ $reply->id ?? $loop->index }}" class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/80 pb-2.5 mb-2.5">
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                                                <x-ui.icon name="corner-up-left" :size="14" class="text-emerald-600" />
+                                                {{ $reply->sender_name }}
+                                            </span>
+                                            @if ($reply->created_at)
+                                                <span class="text-xs text-emerald-700">
+                                                    {{ $reply->created_at->timezone('Asia/Manila')->format('M d, Y h:i A') }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <p class="m-0 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ $reply->message }}</p>
+                                    </div>
+                                @else
+                                    <div wire:key="portal-reply-{{ $reply->id ?? $loop->index }}" class="rounded-xl border border-slate-200 bg-slate-50/80 p-4">
+                                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5 mb-2.5">
+                                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700">
+                                                <x-ui.icon name="user" :size="14" class="text-slate-500" />
+                                                You ({{ $reply->sender_name }})
+                                            </span>
+                                            @if ($reply->created_at)
+                                                <span class="text-xs text-slate-500">
+                                                    {{ $reply->created_at->timezone('Asia/Manila')->format('M d, Y h:i A') }}
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <p class="m-0 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ $reply->message }}</p>
+                                    </div>
                                 @endif
-                            </div>
-                            <p class="m-0 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ $selectedInquiry->admin_reply }}</p>
+                            @endforeach
                         </div>
                     @else
                         <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-sm text-slate-600">
@@ -225,6 +252,35 @@
                         </div>
                     @endif
                 </div>
+
+                @if ($selectedInquiry->hasAdminReply())
+                    <!-- Resident Follow-Up Reply Form -->
+                    <form wire:submit="sendReply" class="flex flex-col gap-3 border-t border-slate-200 pt-4">
+                        <x-ui.textarea
+                            id="portal-inquiry-reply"
+                            name="replyMessage"
+                            label="Send a follow-up reply"
+                            placeholder="Write your follow-up message to the HOA office..."
+                            rows="3"
+                            required
+                            wire:model="replyMessage"
+                            wrapperClass="m-0"
+                        />
+                        <div class="flex items-center justify-between gap-3 flex-wrap">
+                            <span class="text-xs text-slate-500">
+                                @if ($selectedInquiry->status === \App\Models\CommunityInquiry::STATUS_RESOLVED)
+                                    Replying will reopen this inquiry as In Progress for the HOA office.
+                                @else
+                                    Your reply will be added to this inquiry thread for HOA review.
+                                @endif
+                            </span>
+                            <x-ui.button type="submit" size="sm" icon="send" wire:loading.attr="disabled" wire:target="sendReply">
+                                <span wire:loading.remove wire:target="sendReply">Send Reply</span>
+                                <span wire:loading wire:target="sendReply">Sending&hellip;</span>
+                            </x-ui.button>
+                        </div>
+                    </form>
+                @endif
             </div>
         @else
             <p class="m-0 text-sm text-slate-600">The selected inquiry is not available.</p>

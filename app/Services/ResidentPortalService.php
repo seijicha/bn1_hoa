@@ -7,6 +7,7 @@ namespace App\Services;
 use App\Models\AccountVerification;
 use App\Models\Advisory;
 use App\Models\CommunityInquiry;
+use App\Models\CommunityInquiryReply;
 use App\Models\Facility;
 use App\Models\FacilityReservation;
 use App\Models\OfficialReceipt;
@@ -272,8 +273,69 @@ class ResidentPortalService
     public function findInquiryForResident(User $resident, int $inquiryId): ?CommunityInquiry
     {
         return $this->residentInquiriesQuery($resident)
-            ->with('repliedBy')
+            ->with(['repliedBy', 'replies.user'])
             ->find($inquiryId);
+    }
+
+    /**
+     * Append a resident follow-up reply to an already-replied community inquiry.
+     *
+     * @throws ValidationException
+     */
+    public function replyToInquiryForResident(User $resident, int $inquiryId, string $message): CommunityInquiryReply
+    {
+        $replyText = trim($message);
+
+        return DB::transaction(function () use ($resident, $inquiryId, $replyText): CommunityInquiryReply {
+            $inquiry = $this->residentInquiriesQuery($resident)
+                ->with('repliedBy')
+                ->lockForUpdate()
+                ->findOrFail($inquiryId);
+
+            if (! $inquiry->hasAdminReply()) {
+                throw ValidationException::withMessages([
+                    'replyMessage' => 'You can reply once the HOA office has responded to your inquiry.',
+                ]);
+            }
+
+            if ($inquiry->replies()->doesntExist() && is_string($inquiry->admin_reply) && trim($inquiry->admin_reply) !== '') {
+                $initialReply = new CommunityInquiryReply([
+                    'community_inquiry_id' => $inquiry->id,
+                    'user_id' => $inquiry->replied_by,
+                    'sender_type' => CommunityInquiryReply::SENDER_ADMIN,
+                    'sender_name' => $inquiry->repliedBy?->name ?? 'BN1 HOA Administration',
+                    'message' => $inquiry->admin_reply,
+                ]);
+                $initialReply->created_at = $inquiry->replied_at ?? $inquiry->updated_at ?? now();
+                $initialReply->updated_at = $initialReply->created_at;
+                $initialReply->save();
+            }
+
+            $reply = $inquiry->replies()->create([
+                'user_id' => $resident->id,
+                'sender_type' => CommunityInquiryReply::SENDER_RESIDENT,
+                'sender_name' => $resident->name,
+                'message' => $replyText,
+            ]);
+
+            $oldStatus = $inquiry->status;
+            if ($inquiry->status === CommunityInquiry::STATUS_RESOLVED) {
+                $inquiry->update([
+                    'status' => CommunityInquiry::STATUS_IN_PROGRESS,
+                ]);
+            }
+
+            AuditLogger::log(
+                action: 'community_inquiry.resident_reply',
+                description: "Resident {$resident->name} replied to inquiry [{$inquiry->reference_code}].",
+                module: 'Inquiries',
+                auditable: $inquiry,
+                oldValues: ['status' => $oldStatus],
+                newValues: ['status' => $inquiry->status, 'reply_id' => $reply->id],
+            );
+
+            return $reply;
+        });
     }
 
     /**

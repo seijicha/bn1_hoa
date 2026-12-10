@@ -6,6 +6,7 @@ namespace App\Livewire\Portal;
 
 use App\Services\ResidentPortalService;
 use Illuminate\Contracts\View\View;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 
@@ -25,6 +26,8 @@ class ResidentInquiries extends PortalComponent
     #[Locked]
     public ?int $selectedInquiryId = null;
 
+    public string $replyMessage = '';
+
     public function viewInquiry(int $inquiryId, ResidentPortalService $portalService): void
     {
         $resident = $this->resident();
@@ -37,7 +40,45 @@ class ResidentInquiries extends PortalComponent
         }
 
         $this->selectedInquiryId = $inquiry->id;
+        $this->replyMessage = '';
+        $this->resetValidation('replyMessage');
         $this->dispatch('ui-modal-open', id: 'view-inquiry-modal');
+    }
+
+    public function sendReply(ResidentPortalService $portalService): void
+    {
+        $resident = $this->resident();
+
+        if (! $this->selectedInquiryId) {
+            return;
+        }
+
+        $validated = $this->validate([
+            'replyMessage' => ['required', 'string', 'min:3', 'max:2000'],
+        ], [
+            'replyMessage.required' => 'Please enter your reply before sending.',
+            'replyMessage.min' => 'Your reply must be at least 3 characters.',
+        ]);
+
+        try {
+            $portalService->replyToInquiryForResident(
+                $resident,
+                $this->selectedInquiryId,
+                $validated['replyMessage'],
+            );
+        } catch (ValidationException $e) {
+            foreach ($e->errors() as $key => $messages) {
+                foreach ($messages as $message) {
+                    $this->addError($key, $message);
+                }
+            }
+
+            return;
+        }
+
+        $this->replyMessage = '';
+        $this->resetValidation('replyMessage');
+        $this->dispatch('ui-notify', type: 'success', message: 'Your follow-up reply has been sent to the HOA office.');
     }
 
     public function render(ResidentPortalService $portalService): View

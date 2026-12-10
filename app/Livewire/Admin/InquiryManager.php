@@ -6,6 +6,7 @@ namespace App\Livewire\Admin;
 
 use App\Mail\CommunityInquiryReplyMail;
 use App\Models\CommunityInquiry;
+use App\Models\CommunityInquiryReply;
 use App\Services\AuditLogger;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
@@ -83,12 +84,32 @@ class InquiryManager extends AdministrationComponent
             ? CommunityInquiry::STATUS_RESOLVED
             : ($inquiry->status === CommunityInquiry::STATUS_OPEN ? CommunityInquiry::STATUS_IN_PROGRESS : $inquiry->status);
 
-        DB::transaction(function () use ($inquiry, $replyText, $responder, $oldStatus, $nextStatus): void {
+        DB::transaction(function () use ($inquiry, $replyText, $responder, $responderName, $oldStatus, $nextStatus): void {
+            if ($inquiry->replies()->doesntExist() && is_string($inquiry->admin_reply) && trim($inquiry->admin_reply) !== '') {
+                $legacy = new CommunityInquiryReply([
+                    'community_inquiry_id' => $inquiry->id,
+                    'user_id' => $inquiry->replied_by,
+                    'sender_type' => CommunityInquiryReply::SENDER_ADMIN,
+                    'sender_name' => $inquiry->repliedBy?->name ?? 'BN1 HOA Administration',
+                    'message' => $inquiry->admin_reply,
+                ]);
+                $legacy->created_at = $inquiry->replied_at ?? $inquiry->updated_at ?? now();
+                $legacy->updated_at = $legacy->created_at;
+                $legacy->save();
+            }
+
             $inquiry->update([
                 'admin_reply' => $replyText,
                 'replied_by' => $responder?->id,
                 'replied_at' => now(),
                 'status' => $nextStatus,
+            ]);
+
+            $inquiry->replies()->create([
+                'user_id' => $responder?->id,
+                'sender_type' => CommunityInquiryReply::SENDER_ADMIN,
+                'sender_name' => $responderName,
+                'message' => $replyText,
             ]);
 
             AuditLogger::log(
@@ -216,7 +237,7 @@ class InquiryManager extends AdministrationComponent
         ];
 
         $selectedInquiry = $this->selectedInquiryId
-            ? CommunityInquiry::with(['user', 'repliedBy'])->find($this->selectedInquiryId)
+            ? CommunityInquiry::with(['user', 'repliedBy', 'replies.user'])->find($this->selectedInquiryId)
             : null;
 
         $inquiries = $query->paginate($this->perPage)

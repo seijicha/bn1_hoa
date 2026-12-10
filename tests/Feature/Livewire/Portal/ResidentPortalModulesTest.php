@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\Admin\InquiryManager;
 use App\Livewire\Portal\PublicAmenities;
 use App\Livewire\Portal\ResidentDashboard;
 use App\Livewire\Portal\ResidentInquiries;
@@ -362,6 +363,61 @@ describe('Resident Portal Tier 1 Livewire Modules', function () {
             ->assertHasNoErrors();
 
         expect(FacilityReservation::where('event_title', 'Next Community Event')->exists())->toBeTrue();
+    });
+
+    it('allows a resident to send a follow-up reply to an already replied inquiry and reopens resolved inquiries', function () {
+        $admin = User::factory()->admin()->create(['name' => 'Secretary Reyes']);
+
+        $repliedInquiry = CommunityInquiry::create([
+            'reference_code' => 'INQ-2026-0201',
+            'user_id' => $this->resident->id,
+            'name' => $this->resident->name,
+            'email' => $this->resident->email,
+            'topic' => 'Facility rental',
+            'message' => 'Are extra chairs available for our event?',
+            'admin_reply' => 'Yes, up to 40 extra monoblock chairs can be requested.',
+            'replied_by' => $admin->id,
+            'replied_at' => now()->subHour(),
+            'status' => CommunityInquiry::STATUS_RESOLVED,
+        ]);
+
+        $unrepliedInquiry = CommunityInquiry::create([
+            'reference_code' => 'INQ-2026-0202',
+            'user_id' => $this->resident->id,
+            'name' => $this->resident->name,
+            'email' => $this->resident->email,
+            'topic' => 'General inquiry',
+            'message' => 'What time does the office open on Saturday?',
+            'status' => CommunityInquiry::STATUS_OPEN,
+        ]);
+
+        // Resident cannot reply before HOA responds
+        Livewire::actingAs($this->resident)
+            ->test(ResidentInquiries::class)
+            ->call('viewInquiry', $unrepliedInquiry->id)
+            ->set('replyMessage', 'Just checking in again.')
+            ->call('sendReply')
+            ->assertHasErrors(['replyMessage']);
+
+        // Resident can send a follow-up reply once HOA has replied
+        Livewire::actingAs($this->resident)
+            ->test(ResidentInquiries::class)
+            ->call('viewInquiry', $repliedInquiry->id)
+            ->set('replyMessage', 'Thank you! Please include 20 extra chairs for our booking.')
+            ->call('sendReply')
+            ->assertHasNoErrors()
+            ->assertSee('Thank you! Please include 20 extra chairs for our booking.');
+
+        $repliedInquiry->refresh();
+        expect($repliedInquiry->status)->toBe(CommunityInquiry::STATUS_IN_PROGRESS)
+            ->and($repliedInquiry->replies()->count())->toBe(2);
+
+        // Admin sees the resident follow-up in the conversation thread
+        Livewire::actingAs($admin)
+            ->test(InquiryManager::class)
+            ->call('viewInquiry', $repliedInquiry->id)
+            ->assertSee('Yes, up to 40 extra monoblock chairs can be requested.')
+            ->assertSee('Thank you! Please include 20 extra chairs for our booking.');
     });
 
     it('updates resident profile, password, and allows verification resubmission when rejected', function () {

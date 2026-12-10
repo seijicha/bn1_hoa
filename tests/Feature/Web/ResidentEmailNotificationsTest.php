@@ -16,6 +16,7 @@ use App\Services\FacilityReservationService;
 use App\Services\OfficialReceiptService;
 use App\Services\ResidentPortalService;
 use Carbon\Carbon;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\ResetPassword as ResetPasswordNotification;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -350,5 +351,14 @@ describe('Resident Email Notifications & Password Reset', function () {
             ->toContain('Official Payment Receipt')
             ->toContain('OR-2026-0099')
             ->toContain('Open Resident Portal');
+
+        $resetMail = (new ResetPassword('test-reset-token-123'))->toMail($this->resident);
+        $resetHtml = view($resetMail->view, $resetMail->viewData)->render();
+        expect($resetMail->subject)->toBe('Reset Password — Barangay Bagong Nayon 1 HOA')
+            ->and($resetHtml)
+            ->toContain('Password Reset Request')
+            ->toContain('Liza Bautista')
+            ->toContain('test-reset-token-123')
+            ->toContain('BN1HOA Office, Cluster I, Bagong Nayon 1, Antipolo, 1870 Rizal');
     });
 });

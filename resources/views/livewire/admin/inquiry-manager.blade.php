@@ -214,19 +214,38 @@
                     <div class="rounded-xl bg-slate-50 px-4 py-3.5 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ trim($selectedInquiry->message) }}</div>
                 </div>
 
-                <!-- Previous Admin Reply (if already replied) -->
-                @if ($selectedInquiry->admin_reply)
-                    <div class="flex flex-col gap-2">
-                        <div class="flex flex-wrap items-center justify-between gap-2">
-                            <span class="text-xs font-semibold uppercase tracking-wider text-primary">Latest HOA Reply</span>
-                            <span class="text-xs text-slate-500">
-                                {{ $selectedInquiry->repliedBy?->name ?? 'HOA Admin' }}
-                                @if ($selectedInquiry->replied_at)
-                                    &middot; {{ $selectedInquiry->replied_at->timezone('Asia/Manila')->format('M j, Y · g:i A') }}
-                                @endif
-                            </span>
+                <!-- Conversation Thread (HOA & Resident Replies) -->
+                @php
+                    $adminThreadReplies = $selectedInquiry->conversation_replies;
+                @endphp
+                @if ($adminThreadReplies->isNotEmpty())
+                    <div class="flex flex-col gap-3">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                            {{ $adminThreadReplies->count() > 1 ? 'Conversation Thread' : 'Latest HOA Reply' }}
                         </div>
-                        <div class="rounded-xl bg-primary-light/60 px-4 py-3.5 text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ trim($selectedInquiry->admin_reply) }}</div>
+                        @foreach ($adminThreadReplies as $reply)
+                            @if ($reply->isFromAdmin())
+                                <div wire:key="admin-reply-{{ $reply->id ?? $loop->index }}" class="flex flex-col gap-1.5 rounded-xl bg-primary-light/60 px-4 py-3.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span class="font-semibold text-primary">{{ $reply->sender_name }} (HOA)</span>
+                                        @if ($reply->created_at)
+                                            <span class="text-slate-500">{{ $reply->created_at->timezone('Asia/Manila')->format('M j, Y · g:i A') }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ trim($reply->message) }}</div>
+                                </div>
+                            @else
+                                <div wire:key="admin-reply-{{ $reply->id ?? $loop->index }}" class="flex flex-col gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5">
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span class="font-semibold text-slate-800">{{ $reply->sender_name }} (Resident Follow-up)</span>
+                                        @if ($reply->created_at)
+                                            <span class="text-slate-500">{{ $reply->created_at->timezone('Asia/Manila')->format('M j, Y · g:i A') }}</span>
+                                        @endif
+                                    </div>
+                                    <div class="text-sm leading-relaxed text-slate-800 whitespace-pre-line">{{ trim($reply->message) }}</div>
+                                </div>
+                            @endif
+                        @endforeach
                     </div>
                 @endif
 
